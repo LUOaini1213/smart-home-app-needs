@@ -1,0 +1,399 @@
+{
+ "fetched_total": 12091,
+ "in_window": 10494,
+ "low_star": 5930,
+ "sampled": 1411,
+ "newest": "2026-12-28",
+ "parts": {
+  "explore": 100,
+  "blind": 200,
+  "choose": 150,
+  "rest": 961
+ },
+ "cells": [
+  {
+   "app": "tapo",
+   "country": "us",
+   "in_window": 350,
+   "low_star": 115,
+   "sampled": 45,
+   "oldest": "2026-07-07"
+  },
+  {
+   "app": "tapo",
+   "country": "gb",
+   "in_window": 350,
+   "low_star": 118,
+   "sampled": 45,
+   "oldest": "2026-02-21"
+  },
+  {
+   "app": "tapo",
+   "country": "au",
+   "in_window": 166,
+   "low_star": 29,
+   "sampled": 29,
+   "oldest": "2025-01-01"
+  },
+  {
+   "app": "tapo",
+   "country": "de",
+   "in_window": 400,
+   "low_star": 109,
+   "sampled": 45,
+   "oldest": "2025-06-29"
+  },
+  {
+   "app": "tapo",
+   "country": "sg",
+   "in_window": 118,
+   "low_star": 29,
+   "sampled": 29,
+   "oldest": "2025-01-08"
+  },
+  {
+   "app": "tapo",
+   "country": "my",
+   "in_window": 275,
+   "low_star": 45,
+   "sampled": 45,
+   "oldest": "2025-01-03"
+  },
+  {
+   "app": "eufy",
+   "country": "us",
+   "in_window": 450,
+   "low_star": 418,
+   "sampled": 45,
+   "oldest": "2026-09-18"
+  },
+  {
+   "app": "eufy",
+   "country": "gb",
+   "in_window": 500,
+   "low_star": 416,
+   "sampled": 45,
+   "oldest": "2025-10-27"
+  },
+  {
+   "app": "eufy",
+   "country": "au",
+   "in_window": 200,
+   "low_star": 176,
+   "sampled": 45,
+   "oldest": "2025-03-24"
+  },
+  {
+   "app": "eufy",
+   "country": "de",
+   "in_window": 400,
+   "low_star": 327,
+   "sampled": 45,
+   "oldest": "2025-11-28"
+  },
+  {
+   "app": "eufy",
+   "country": "sg",
+   "in_window": 16,
+   "low_star": 15,
+   "sampled": 15,
+   "oldest": "2025-04-19"
+  },
+  {
+   "app": "eufy",
+   "country": "my",
+   "in_window": 12,
+   "low_star": 11,
+   "sampled": 11,
+   "oldest": "2025-01-09"
+  },
+  {
+   "app": "ring",
+   "country": "us",
+   "in_window": 300,
+   "low_star": 234,
+   "sampled": 45,
+   "oldest": "2026-11-03"
+  },
+  {
+   "app": "ring",
+   "country": "gb",
+   "in_window": 450,
+   "low_star": 344,
+   "sampled": 45,
+   "oldest": "2026-04-08"
+  },
+  {
+   "app": "ring",
+   "country": "au",
+   "in_window": 185,
+   "low_star": 130,
+   "sampled": 45,
+   "oldest": "2025-01-05"
+  },
+  {
+   "app": "ring",
+   "country": "de",
+   "in_window": 288,
+   "low_star": 218,
+   "sampled": 45,
+   "oldest": "2025-01-01"
+  },
+  {
+   "app": "ring",
+   "country": "sg",
+   "in_window": 2,
+   "low_star": 2,
+   "sampled": 2,
+   "oldest": "2025-09-08"
+  },
+  {
+   "app": "ring",
+   "country": "my",
+   "in_window": 0,
+   "low_star": 0,
+   "sampled": 0,
+   "oldest": null
+  },
+  {
+   "app": "reolink",
+   "country": "us",
+   "in_window": 450,
+   "low_star": 387,
+   "sampled": 45,
+   "oldest": "2025-07-13"
+  },
+  {
+   "app": "reolink",
+   "country": "gb",
+   "in_window": 106,
+   "low_star": 77,
+   "sampled": 45,
+   "oldest": "2025-01-02"
+  },
+  {
+   "app": "reolink",
+   "country": "au",
+   "in_window": 68,
+   "low_star": 54,
+   "sampled": 45,
+   "oldest": "2025-01-02"
+  },
+  {
+   "app": "reolink",
+   "country": "de",
+   "in_window": 334,
+   "low_star": 262,
+   "sampled": 45,
+   "oldest": "2025-01-02"
+  },
+  {
+   "app": "reolink",
+   "country": "sg",
+   "in_window": 0,
+   "low_star": 0,
+   "sampled": 0,
+   "oldest": null
+  },
+  {
+   "app": "reolink",
+   "country": "my",
+   "in_window": 0,
+   "low_star": 0,
+   "sampled": 0,
+   "oldest": null
+  },
+  {
+   "app": "arlo",
+   "country": "us",
+   "in_window": 400,
+   "low_star": 294,
+   "sampled": 45,
+   "oldest": "2026-09-30"
+  },
+  {
+   "app": "arlo",
+   "country": "gb",
+   "in_window": 450,
+   "low_star": 238,
+   "sampled": 45,
+   "oldest": "2026-05-07"
+  },
+  {
+   "app": "arlo",
+   "country": "au",
+   "in_window": 400,
+   "low_star": 214,
+   "sampled": 45,
+   "oldest": "2026-02-24"
+  },
+  {
+   "app": "arlo",
+   "country": "de",
+   "in_window": 400,
+   "low_star": 250,
+   "sampled": 45,
+   "oldest": "2026-04-20"
+  },
+  {
+   "app": "arlo",
+   "country": "sg",
+   "in_window": 34,
+   "low_star": 20,
+   "sampled": 20,
+   "oldest": "2025-02-10"
+  },
+  {
+   "app": "arlo",
+   "country": "my",
+   "in_window": 0,
+   "low_star": 0,
+   "sampled": 0,
+   "oldest": null
+  },
+  {
+   "app": "google_home",
+   "country": "us",
+   "in_window": 300,
+   "low_star": 251,
+   "sampled": 45,
+   "oldest": "2026-11-29"
+  },
+  {
+   "app": "google_home",
+   "country": "gb",
+   "in_window": 371,
+   "low_star": 331,
+   "sampled": 45,
+   "oldest": "2025-01-02"
+  },
+  {
+   "app": "google_home",
+   "country": "au",
+   "in_window": 317,
+   "low_star": 274,
+   "sampled": 45,
+   "oldest": "2025-01-03"
+  },
+  {
+   "app": "google_home",
+   "country": "de",
+   "in_window": 117,
+   "low_star": 102,
+   "sampled": 45,
+   "oldest": "2025-01-01"
+  },
+  {
+   "app": "google_home",
+   "country": "sg",
+   "in_window": 25,
+   "low_star": 20,
+   "sampled": 20,
+   "oldest": "2025-01-07"
+  },
+  {
+   "app": "google_home",
+   "country": "my",
+   "in_window": 12,
+   "low_star": 10,
+   "sampled": 10,
+   "oldest": "2025-04-23"
+  },
+  {
+   "app": "eero",
+   "country": "us",
+   "in_window": 500,
+   "low_star": 260,
+   "sampled": 45,
+   "oldest": "2025-03-30"
+  },
+  {
+   "app": "eero",
+   "country": "gb",
+   "in_window": 57,
+   "low_star": 31,
+   "sampled": 31,
+   "oldest": "2025-01-15"
+  },
+  {
+   "app": "eero",
+   "country": "au",
+   "in_window": 50,
+   "low_star": 17,
+   "sampled": 17,
+   "oldest": "2025-09-21"
+  },
+  {
+   "app": "eero",
+   "country": "de",
+   "in_window": 4,
+   "low_star": 3,
+   "sampled": 3,
+   "oldest": "2025-03-12"
+  },
+  {
+   "app": "eero",
+   "country": "sg",
+   "in_window": 3,
+   "low_star": 3,
+   "sampled": 3,
+   "oldest": "2026-03-25"
+  },
+  {
+   "app": "eero",
+   "country": "my",
+   "in_window": 0,
+   "low_star": 0,
+   "sampled": 0,
+   "oldest": null
+  },
+  {
+   "app": "deco",
+   "country": "us",
+   "in_window": 300,
+   "low_star": 10,
+   "sampled": 10,
+   "oldest": "2026-11-20"
+  },
+  {
+   "app": "deco",
+   "country": "gb",
+   "in_window": 400,
+   "low_star": 27,
+   "sampled": 27,
+   "oldest": "2026-06-08"
+  },
+  {
+   "app": "deco",
+   "country": "au",
+   "in_window": 400,
+   "low_star": 29,
+   "sampled": 29,
+   "oldest": "2025-04-11"
+  },
+  {
+   "app": "deco",
+   "country": "de",
+   "in_window": 298,
+   "low_star": 18,
+   "sampled": 18,
+   "oldest": "2025-01-03"
+  },
+  {
+   "app": "deco",
+   "country": "sg",
+   "in_window": 50,
+   "low_star": 2,
+   "sampled": 2,
+   "oldest": "2025-09-06"
+  },
+  {
+   "app": "deco",
+   "country": "my",
+   "in_window": 186,
+   "low_star": 10,
+   "sampled": 10,
+   "oldest": "2025-01-01"
+  }
+ ]
+}

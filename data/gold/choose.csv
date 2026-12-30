@@ -1,0 +1,151 @@
+key,labels,leaving
+fd13dfc3f54daf3e,alerts update,0
+40f12149b7330d0d,cost,0
+58708fa2f495945f,alerts,0
+e837750293150294,,0
+5a6fbaadcf6365c3,ads connection,0
+7af5d2cc8aa3909c,connection slow,0
+57f053c0a73553ce,connection,0
+161d681b38435f64,broken,0
+2ebb66fa5e809cae,usability,0
+ed2426ef19695b93,alerts broken update,0
+ca955a8cc9b1f790,broken,0
+e36408fc7f5505c7,usability,0
+2da9a561119d081b,connection,0
+2b6bf9640f560fe7,cost,0
+4fd8b54db4ce0649,broken,0
+fb6048f55b580386,usability,1
+552744821ec1db24,,0
+939aae97142efd58,,0
+6a49236773cc3139,update usability,1
+aa1944bb5faa7367,slow,0
+310de51454e5a2ff,update usability,0
+61bbac8e81eaa10a,ads,0
+98c85816927f2324,connection,0
+5a9f500654af28ea,update usability,0
+c0d1fc14f4cd7c7b,update usability,0
+b61102145d9dec6f,cost,0
+343b809cc379c0a9,broken,0
+c10712b4ad7917eb,broken slow,0
+491564983989efda,cost,0
+1d1e3539db39cf9c,slow,0
+76c48770bdd471ed,slow,0
+43f782377d29b32c,broken,0
+b9351b95d35eaff9,connection update usability,0
+5eff2632ffabdc6a,setup,0
+e2cb4b39aea691df,setup usability,0
+fa218b4ac2da9962,setup,0
+8b7fc4a91eb88573,ads broken update usability,0
+eb86c35c6af18e8f,slow,0
+bd13c4424afd60f9,usability,0
+73fbe271e120eb17,update usability,0
+62a1e21ba440c7db,broken update,0
+c556a4f61d0a9f27,broken,0
+bea9d04e97926b3c,update usability,0
+b515eb5b20109b58,ads,0
+65c230b280859d93,update usability,0
+a6b47c710a911c52,usability,0
+c97503c77779973f,broken,1
+ca3e27ed5adf0f96,cost usability,0
+1fe8ca41b8df9538,broken,0
+37e926c800bc8ee3,broken slow,0
+dcaba692ca35d7de,cost,0
+7e62693e9bba290a,alerts,0
+e66be5918cc8ff8e,broken,0
+5b93a003a5e77628,alerts broken,0
+4926245c87abee09,broken,0
+bfa58617129f87bd,broken,0
+7a9da665116fda73,account broken slow,0
+4801850bd720c6e6,usability,0
+1054e69a18e57a45,,0
+cb31dcbe0db13c98,connection update,0
+79ac0f8ad6dfc4bb,connection,0
+12cd540c18faf38c,account,0
+9bcc77c4757b1eb9,alerts broken,0
+15c11c0c0fb02c9f,usability,0
+7907c9da33da59f1,cost,0
+8d409ecd9570c317,broken update,0
+a80226bb251f0b25,,0
+925fff4784658ecf,alerts,0
+ec001d911d8604fc,ads,0
+6d5402635aeaaf16,cost,0
+09bdb60e4a1eeb9f,broken usability,1
+17a666f2e7df8691,broken update,0
+79f0cc50d514b200,broken,0
+1700e71229a6b4d4,update usability,0
+fb63a768858fa24f,ads,0
+7cc11c172922ac92,,0
+7c7588c449d6d1c0,,0
+f5690adbc3fac9de,alerts update usability,0
+1d31071b513a9962,connection,0
+980698f87080408c,slow,0
+4af15ac7a105c86a,broken,0
+1e01bb2f8ff11014,connection,0
+3f95fdd08adc8217,broken connection,0
+027d57efef153d1c,alerts,0
+8aa3350722248dd9,alerts,0
+eeca92a02edf8e17,account,0
+8c234d280bc15831,broken update,0
+55d23948447768b1,slow,0
+59f73884e804e340,cost,0
+d597ff5f5f6a5652,connection slow,0
+06580c14d2709649,alerts,0
+945310f1872a7943,broken connection,0
+39ed8d4c3eb19ea7,slow,0
+0079a160719b95fe,broken update,0
+481184ce1779484d,usability,0
+66ac5ce9bd436542,cost,0
+586314a66c2c2de4,setup,1
+6b57136935a7f393,usability,0
+4d5b3e1a137dcf14,connection setup,0
+368eeca999e1301b,connection,0
+d069427dc16306b0,setup,0
+38d7fe5994dce7b3,ads slow usability,0
+f54a93e92f142dfe,ads,0
+417de81f28e44b32,broken,1
+7c3d709245fc3143,alerts connection,0
+110c50789e89eccc,usability,0
+5442198f2233ed72,connection,0
+17e2389680a710c3,connection,1
+3ba3137a2a2ca42a,setup,0
+8827c1553499a2d5,usability,0
+5e45cffdf1bab1ab,broken usability,0
+b604fcc82b8f7a46,account,0
+3f0bbcc1b643d746,ads,0
+f47867dab93d12b8,broken update,0
+818a56150f375577,broken slow,0
+dbc1e5605a17fe72,setup,0
+db8732fbee4cf407,usability,0
+0265af3396b54383,broken,0
+be8332ef3a61d32f,,0
+07bdfde69c3da131,setup usability,0
+0670df2d85430de4,usability,0
+fce3457d0914c941,,0
+65ed98d2048ae7c8,connection,0
+dfb37c2a184dbdf7,slow,0
+99dc4135704d9ace,account ads usability,0
+1614aaf27829d41e,broken,0
+77fbbe0bd85c210f,slow,0
+12dd0cb51db989aa,broken update,0
+aeab09d077e1b872,broken update,0
+f5234124adcaba03,broken update usability,0
+6e778c73543e1bb8,ads broken,0
+8995fe096589757c,alerts,0
+b63c93f30a245da8,,0
+b202f22c1c1abd2d,connection,0
+2999c59b27788547,connection,0
+b429f844e8f7a25a,broken,0
+4b3024c862d744e8,slow update,0
+b44eeed659057d6d,ads alerts,0
+41c7ea1ffb9a1b0a,usability,0
+64bb8edfd6d018cf,broken,0
+66770093312cc9aa,usability,0
+02e3e435759edcb7,connection,0
+ffe31e0d57c2283e,broken update,1
+f6bc25b08fe78c20,broken,0
+557e2ec859feaa5b,connection update,0
+91b91db226ec59ed,usability,0
+32f08fc08239e554,ads setup,0
+802cd405b0cb1275,connection,0
+0190128883704b36,cost,0
+ef638f6d5c96f0ff,broken update,0
