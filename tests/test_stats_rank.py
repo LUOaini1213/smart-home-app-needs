@@ -76,3 +76,9 @@ def test_stability_adds_up_and_weights_match_the_design():
     assert r["first"].sum() == pytest.approx(1) and r["first"][1] > 0.9 and r["top5"][0] == 1.0
     assert rank.WEIGHTS["main"] == (0.5, 0.3, 0.2) and rank.WEIGHTS["severity"] == (0.3, 0.5, 0.2) and rank.TOP_K == 3
     assert all(sum(w) == pytest.approx(1) for w in rank.WEIGHTS.values())
+
+
+def test_saved_numbers_are_rounded(tmp_path):
+    from shn import store
+    store.write_json(tmp_path / "a.json", {"x": [1 / 3, (2 / 3, 1)], "n": 7})
+    assert store.read_json(tmp_path / "a.json") == {"x": [0.33333, [0.66667, 1]], "n": 7}

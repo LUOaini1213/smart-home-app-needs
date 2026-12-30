@@ -11,6 +11,12 @@ from shn.rules import KeywordRules  # noqa: E402
 FIELDS = ["key", "app", "country", "date", "stars", "part", "rules", "model", "leaving_rules", "leaving_model"]
 
 
+def used(rows: list[dict], n_rest: int) -> list[dict]:
+    """「其余」份只用前 n_rest 条。这一份在抽样时已经随机打乱，所以少用几条不会偏向哪一边。"""
+    rest = [r for r in rows if r["part"] == "rest"]
+    return [r for r in rows if r["part"] != "rest"] + rest[:n_rest]
+
+
 def table(rows, rules, by_model) -> list[dict]:
     """model 一栏写「-」表示大模型还没有跑到这一条；空着表示跑过了，没有选任何类别。"""
     out = []
@@ -32,7 +38,7 @@ def write_csv(path, rows, fields):
 def main():
     choice = store.load_yaml(ROOT / "config" / "choice.yaml")
     by_model = {r["key"]: r for r in store.read_jsonl(ROOT / "local" / "llm" / f"{choice['prompt']}.jsonl")}
-    rows = table(store.read_jsonl(ROOT / "local" / "sample.jsonl"), KeywordRules(ROOT / "config" / "keywords.yaml"), by_model)
+    rows = table(used(store.read_jsonl(ROOT / "local" / "sample.jsonl"), choice["rest_used"]), KeywordRules(ROOT / "config" / "keywords.yaml"), by_model)
     write_csv(ROOT / "data" / "labels.csv", rows, FIELDS)
     (ROOT / "results").mkdir(exist_ok=True)
     write_csv(ROOT / "results" / "blind_predictions.csv", [r for r in rows if r["part"] == "blind"], ["key", "rules", "model", "leaving_rules", "leaving_model"])

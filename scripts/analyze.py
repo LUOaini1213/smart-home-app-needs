@@ -50,6 +50,8 @@ def analyze(rows, cats, cfg, method) -> tuple[dict, dict]:
                       "reach_score": float(p["reach"][j]), "severity_score": float(p["severity"][j]), "agree_score": float(p["agree"][j]),
                       "score": float(s[j]), "p_first": float(keep["first"][j]), "p_top5": float(keep["top5"][j])}
                      for j, c in enumerate(cats)]}
+    first, up = orders["main"][0], cats.index("update")
+    pri["first_with_update"] = float(L[L[:, cats.index(first)], up].mean())
     pri["table"].sort(key=lambda r: -r["score"])
     pri["all_leaving"], pri["all_one_star"] = float(leaving.mean()), float((stars == 1).mean())
     return shares, pri

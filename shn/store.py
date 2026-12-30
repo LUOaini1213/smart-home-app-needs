@@ -40,8 +40,17 @@ def write_text(path, text: str) -> None:
     os.replace(tmp, p)
 
 
+def rounded(x):
+    """小数留 5 位：不同电脑算出来的最后几位会不一样，留着只会让人以为结果变了。"""
+    if isinstance(x, float):
+        return round(x, 5)
+    if isinstance(x, dict):
+        return {k: rounded(v) for k, v in x.items()}
+    return [rounded(v) for v in x] if isinstance(x, (list, tuple)) else x
+
+
 def write_json(path, obj) -> None:
-    write_text(path, json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
+    write_text(path, json.dumps(rounded(obj), ensure_ascii=False, indent=1) + "\n")
 
 
 def read_json(path):

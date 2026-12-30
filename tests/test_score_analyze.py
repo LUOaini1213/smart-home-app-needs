@@ -71,8 +71,42 @@ def test_small_cells_are_not_judged():
     cfg = {"apps": {"x": 0, "y": 0}, "countries": {"us": 0, "my": 0}, "min_n": 30}
     rows = [{"rules": "ads" if i % 2 else "cost", "app": "x" if i % 3 else "y", "country": "us" if i < 80 else "my", "stars": "1",
              "leaving_rules": "0"} for i in range(100)]
-    s, p = analyze.analyze(rows, CATS, cfg, "rules")
+    s, p = analyze.analyze(rows, [*CATS, "update"], cfg, "rules")
     assert s["judged_countries"] == ["us"] and not s["by_country"]["my"]["enough"] and s["by_country"]["us"]["enough"]
     assert s["all"]["cats"]["ads"]["k"] == 50 and s["all"]["cats"]["ads"]["share"] == 0.5
-    assert {t["country"] for t in s["country_tests"]} == {"us"} and p["table"][-1]["cat"] == "connection" and not p["table"][-1]["ranked"]
+    assert {t["country"] for t in s["country_tests"]} == {"us"} and {p["table"][-1]["cat"], p["table"][-2]["cat"]} == {"connection", "update"} and not p["table"][-1]["ranked"]
     assert sum(v["n"] for v in s["by_cell"].values()) == 100 and np.isclose(p["all_one_star"], 1)
+
+
+def test_label_table_tells_not_run_from_no_problem():
+    import make_labels
+    from conftest import ROOT, review
+    from shn.rules import KeywordRules
+    rows = [review("always offline", part="rest") | {"key": k} for k in "ba"]
+    t = make_labels.table(rows, KeywordRules(ROOT / "config" / "keywords.yaml"), {"a": {"final": [], "leaving": True}})
+    assert [(r["key"], r["rules"], r["model"], r["leaving_model"]) for r in t] == [("a", "connection", "", 1), ("b", "connection", "-", "-")]
+    assert not any("text" in r or "title" in r for r in t)
+
+
+def test_using_fewer_rest_reviews_keeps_the_shuffled_order():
+    import make_labels
+    rows = [{"part": p, "key": i} for i, p in enumerate(["explore", "blind", "rest", "rest", "rest"])]
+    assert [r["key"] for r in make_labels.used(rows, 2)] == [0, 1, 2, 3]
+
+
+def test_leaving_follows_the_chosen_method():
+    cfg = {"apps": {"x": 0}, "countries": {"us": 0}, "min_n": 1}
+    rows = [{"rules": "ads", "model": "ads", "app": "x", "country": "us", "stars": "1", "leaving_rules": "0", "leaving_model": "1"}] * 5
+    cats = ["ads", "update", "cost"]
+    assert analyze.analyze(rows, cats, cfg, "model")[1]["all_leaving"] == 1 and analyze.analyze(rows, cats, cfg, "rules")[1]["all_leaving"] == 0
+
+
+def test_words_say_when_the_first_place_changes():
+    import build_docs
+    cats = {c: {"name": c} for c in "abcdef"}
+    same = {h: list("abcde") for h in build_docs.HOW_NAME}
+    d = {"cats": cats, "priority": {"orders": same}}
+    assert "第一名都不变" in build_docs.rank_words(d) and "同样五类" in build_docs.rank_words(d)
+    d["priority"]["orders"] = {**same, "reach": list("bacdf")}
+    text = build_docs.rank_words(d)
+    assert "第一名会变" in text and "「b」" in text and "有 4 类" in text

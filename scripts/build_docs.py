@@ -119,6 +119,21 @@ def country_words(d: dict) -> str:
     return "；".join(out) if out else "没有一处过得了检验"
 
 
+def country_note(d: dict) -> str:
+    """需求里讲各国差别的那一句，只说过了检验的。"""
+    names, cats = d["cfg"]["countries"], d["cats"]
+    t = [x for x in d["shares"]["country_tests"] if x.get("differs") and x["cat"] in ("broken", "update")]
+    if not t:
+        return "「闪退、功能失灵」和「更新以后变差」在各国之间看不出可靠的差别，先用同一套说法，不为某个国家单独改。"
+    return "和同一款应用在别国的评论比，" + "；".join(f"{names[x['country']]}{'更常' if x['gap'] > 0 else '更少'}提到「{cats[x['cat']]['name']}」" for x in t) + "。更常提到的国家，更新说明要写得更细，先在那里小范围试。"
+
+
+def gold_words(a: dict, cats: dict) -> str:
+    """不靠程序分类，直接数标准答案里提到最多的三类。"""
+    n = {c: v["n_gold"] for c, v in a["rules"]["per_label"].items()}
+    return "、".join(f"「{cats[c]['name']}」（{pct(n[c] / a['n'])}）" for c in sorted(n, key=lambda c: -n[c])[:3])
+
+
 def rank_words(d: dict) -> str:
     """换权重以后前几名变不变，照实说。"""
     o, cats = d["priority"]["orders"], d["cats"]
@@ -127,7 +142,7 @@ def rank_words(d: dict) -> str:
     one = "换另外四套权重，第一名都不变" if not other else f"换权重以后第一名会变：{'，'.join(other)}；其余几套第一名不变"
     always = [c for c in o["main"][:5] if all(c in v[:5] for v in o.values())]
     lost = [c for c in o["main"][:5] if c not in always]
-    two = "前五名都是同样五类" if not lost else f"每套权重都进前五的有 {len(always)} 类：{'、'.join(cats[c]['name'] for c in always)}"
+    two = "前五名都是同样五类" if not lost else f"每套权重都进前五的有 {len(always)} 类：{''.join('「' + cats[c]['name'] + '」' for c in always)}"
     return f"{one}。{two}。"
 
 
@@ -139,7 +154,7 @@ def facts(d: dict) -> dict:
     share = lambda c: s["all"]["cats"][c]       # noqa: E731
     by_share = sorted(cats, key=lambda c: -share(c)["k"])
     f = {
-        "n": cells["sampled"], "fetched": f"{cells['fetched_total']:,}", "low": f"{cells['low_star']:,}", "newest": cells["newest"],
+        "n": s["all"]["n"], "drawn": cells["sampled"], "fetched": f"{cells['fetched_total']:,}", "low": f"{cells['low_star']:,}", "newest": cells["newest"],
         "n_apps": len(names), "n_countries": len(d["cfg"]["countries"]), "apps": "、".join(names.values()),
         "countries": "、".join(d["cfg"]["countries"].values()), "n_cats": len(cats),
         "per_cell": d["cfg"]["per_cell"], "min_n": d["cfg"]["min_n"], "since": d["cfg"]["since"],
@@ -159,6 +174,7 @@ def facts(d: dict) -> dict:
         "diff": signed(a["diff"]), "diff_lo": signed(a["diff_ci"][0]), "diff_hi": signed(a["diff_ci"][1]),
         "leave_n": a["leaving"][method]["n_gold"],
         "leave_words": "，".join(f"{METHOD_NAME[m]}查全 {pct(a['leaving'][m]['recall'])}、查准 {pct(a['leaving'][m]['precision'])}" for m in ("rules", "model")),
+        "gold_words": gold_words(a, cats),
         "weak": "、".join(f"「{cats[c]['name']}」" for c in a[method]["weak"]) or "没有",
         "accuracy_choose": accuracy_table(d, "choose"), "labels_choose": label_table(d, "choose"),
         "top5": md_table(["先后", "哪类问题", "先做什么", "低分评论里占", "这类里说要走的"],
@@ -172,8 +188,13 @@ def facts(d: dict) -> dict:
         "by_app": share_table(d, [(names[k], b) for k, b in s["by_app"].items()]),
         "by_country": share_table(d, [("全部", s["all"]), *[(d["cfg"]["countries"][k], b) for k, b in s["by_country"].items()]]),
         "cells_table": md_table(["应用", *d["cfg"]["countries"].values()],
-                                [[names[k], *[f"{x['sampled']} / {x['low_star']} / {x['in_window']}" for x in cells["cells"] if x["app"] == k]] for k in names]),
+                                [[names[k], *[f"{s['by_cell'][k + '_' + x['country']]['n']} / {x['low_star']} / {x['in_window']}" for x in cells["cells"] if x["app"] == k]] for k in names]),
     }
+    brk = store.read_json(ROOT / "data" / "first_problem_breakdown.json")
+    f |= {"broken_read": brk["read"], "both_share": pct(p["first_with_update"]), "update_share": pct(share("update")["share"]),
+          "broken_table": md_table(["坏的是什么", "条数", "占这类"], [[x["name"], x["n"], pct(x["n"] / brk["read"])] for x in brk["kinds"]]),
+          "country_note": country_note(d)}
+    f["used_words"] = "全部用上了。" if s["all"]["n"] == cells["sampled"] else f"大模型跑得慢，按抽样时打乱的次序用了前 {s['all']['n']} 条。"
     n_big = sum(b["enough"] for b in s["by_cell"].values())
     f |= {"cells_enough": n_big, "cells_all": len(s["by_cell"])}
     m = d["mutation"]

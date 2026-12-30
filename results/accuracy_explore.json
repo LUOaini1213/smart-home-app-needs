@@ -1,0 +1,237 @@
+{
+ "n": 100,
+ "min_gold": 5,
+ "macro_over": [
+  "connection",
+  "slow",
+  "alerts",
+  "broken",
+  "update",
+  "account",
+  "cost",
+  "ads",
+  "usability"
+ ],
+ "model_missing": 100,
+ "rules": {
+  "macro_f1": 0.8608221558866168,
+  "macro_ci": [
+   0.803170129466277,
+   0.9052323242819286
+  ],
+  "micro_f1": 0.8369230769230769,
+  "false_on_empty": 0.3333333333333333,
+  "n_empty": 3,
+  "per_label": {
+   "connection": {
+    "n_gold": 20,
+    "n_pred": 19,
+    "tp": 18,
+    "precision": 0.9473684210526315,
+    "recall": 0.9,
+    "f1": 0.9230769230769231
+   },
+   "setup": {
+    "n_gold": 3,
+    "n_pred": 7,
+    "tp": 2,
+    "precision": 0.2857142857142857,
+    "recall": 0.6666666666666666,
+    "f1": 0.4
+   },
+   "slow": {
+    "n_gold": 9,
+    "n_pred": 10,
+    "tp": 9,
+    "precision": 0.9,
+    "recall": 1.0,
+    "f1": 0.9473684210526315
+   },
+   "alerts": {
+    "n_gold": 16,
+    "n_pred": 12,
+    "tp": 11,
+    "precision": 0.9166666666666666,
+    "recall": 0.6875,
+    "f1": 0.7857142857142857
+   },
+   "broken": {
+    "n_gold": 26,
+    "n_pred": 34,
+    "tp": 23,
+    "precision": 0.6764705882352942,
+    "recall": 0.8846153846153846,
+    "f1": 0.7666666666666667
+   },
+   "update": {
+    "n_gold": 28,
+    "n_pred": 33,
+    "tp": 28,
+    "precision": 0.8484848484848485,
+    "recall": 1.0,
+    "f1": 0.9180327868852459
+   },
+   "account": {
+    "n_gold": 8,
+    "n_pred": 10,
+    "tp": 8,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8888888888888888
+   },
+   "cost": {
+    "n_gold": 11,
+    "n_pred": 15,
+    "tp": 11,
+    "precision": 0.7333333333333333,
+    "recall": 1.0,
+    "f1": 0.8461538461538461
+   },
+   "ads": {
+    "n_gold": 8,
+    "n_pred": 10,
+    "tp": 8,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8888888888888888
+   },
+   "usability": {
+    "n_gold": 23,
+    "n_pred": 23,
+    "tp": 18,
+    "precision": 0.782608695652174,
+    "recall": 0.782608695652174,
+    "f1": 0.782608695652174
+   }
+  },
+  "weak": []
+ },
+ "model": {
+  "macro_f1": 0.0,
+  "macro_ci": [
+   0.0,
+   0.0
+  ],
+  "micro_f1": 0.0,
+  "false_on_empty": 0.0,
+  "n_empty": 3,
+  "per_label": {
+   "connection": {
+    "n_gold": 20,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "setup": {
+    "n_gold": 3,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "slow": {
+    "n_gold": 9,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "alerts": {
+    "n_gold": 16,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "broken": {
+    "n_gold": 26,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "update": {
+    "n_gold": 28,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "account": {
+    "n_gold": 8,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "cost": {
+    "n_gold": 11,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "ads": {
+    "n_gold": 8,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "usability": {
+    "n_gold": 23,
+    "n_pred": 0,
+    "tp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  },
+  "weak": [
+   "connection",
+   "slow",
+   "alerts",
+   "broken",
+   "update",
+   "account",
+   "cost",
+   "ads",
+   "usability"
+  ]
+ },
+ "diff": -0.8608221558866168,
+ "diff_ci": [
+  -0.9052323242819287,
+  -0.803170129466277
+ ],
+ "pick": "rules",
+ "good_enough": true,
+ "leaving": {
+  "rules": {
+   "n_gold": 13,
+   "n_pred": 13,
+   "tp": 13,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "model": {
+   "n_gold": 13,
+   "n_pred": 0,
+   "tp": 0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0
+  }
+ }
+}

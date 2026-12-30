@@ -26,7 +26,7 @@ BUGS = [
     ("shn/rules.py", "(?<![a-zäöüß])(?:{x})(?![a-zäöüß])", "(?:{x})", "词夹在别的词中间也算"),
     ("shn/evidence.py", "if squeeze(q) in squeeze(source):", "if squeeze(q)[:3] in squeeze(source):", "只对上三个字母也算原话"),
     ("shn/llm.py", 'if x["check"] != "made_up"})', "})", "编出来的原话没有丢掉"),
-    ("shn/llm.py", "return out if all(", "return out if True or all(", "清单里没有的类别也收"),
+    ("shn/llm.py", "isinstance(leaving, bool) and all(", "isinstance(leaving, bool) or all(", "清单里没有的类别也收"),
     ("shn/stats.py", "mid = (p + z2 / (2 * n)) / (1 + z2 / n)", "mid = p", "误差范围的中心算错"),
     ("shn/stats.py", "real = within_app_gap(hit, here, app)", "real = gap(hit, here)", "比国家时没有排除应用不同"),
     ("shn/stats.py", "more += abs(within_app_gap(hit, h, app)) >= abs(real) - 1e-12", "more += abs(within_app_gap(hit, h, app)) > abs(real) + 1e-12", "打平的不算进碰巧"),
@@ -40,7 +40,9 @@ BUGS = [
     ("scripts/score.py", 'and not out["model_missing"] else', "else", "大模型没跑完也能赢"),
     ("scripts/score.py", "if missing := want - seen:", "if missing := seen - want:", "没标完也收下"),
     ("scripts/analyze.py", '"enough": n >= min_n', '"enough": True', "样本太少的格子也下结论"),
-    ("scripts/make_labels.py", 'model": "-" if m is None else', 'model": "" if m is None else', "没跑过的写成没有问题"),
+    ("scripts/make_labels.py", '"model": "-" if m is None else', '"model": "" if m is None else', "没跑过的写成没有问题"),
+    ("scripts/analyze.py", 'r[f"leaving_{method}"]', 'r["leaving_rules"]', "选了大模型，「说要走」却还用关键词的"),
+    ("scripts/build_docs.py", 'if not other else', 'if True else', "换权重以后第一名变了也不说"),
     ("scripts/build_docs.py", "raise KeyError(", "print(", "说明里有没填上的数也照样写出去"),
 ]
 
