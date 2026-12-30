@@ -1,0 +1,60 @@
+# 关键词规则。只看摸底份 100 条写的。都是正则，匹配前先转成小写；前后不能紧挨着别的字母。
+# skip 是「看着像、其实不是」的说法，先挖掉再找。
+labels:
+  connection:
+    en: ["offline", "(won'?t|will not|can'?t|cannot|can not|unable to|doesn'?t|does not|not|never|failed? to|fails to|no longer) (\\w+ )?(re)?connect(s|ed|ing)?", "connection\\w* (\\w+ )?(issues?|problems?|errors?|fail\\w*|lost|drops?)", "(poor|bad|constant|lost?|loses?|losing|drops?|dropping|no) (\\w+ )?(connection\\w*|connectivity|signal)", "disconnect\\w*", "(goes|go|going|went|drops?|dropping|dropped|keeps? dropping) (off ?line|offline|out|off)", "reconnect\\w*", "connectivity", "rubbish signal", "poor connections?"]
+    de: ["offline", "(keine?|schlechte|instabile|ständig\\w*) verbindung\\w*", "verbindungs(problem\\w*|abbr\\w*|fehler\\w*|aufbau)", "verbindung\\w* (\\S+ ){0,6}(fehl\\w*|instabil|abgebrochen|unterbrochen|nicht|verlor\\w*)", "(nicht|kaum|keine) (\\S+ )?(verbinden|verbunden|erreichbar|verbindet)", "verbinde\\w* (\\S+ ){0,3}nicht", "nicht erreichbar", "wlan (\\S+ ){0,4}(verlier\\w*|abbr\\w*)"]
+    skip: ["einstellung(en)? (\\S+ )?nicht mehr erreichbar"]
+  setup:
+    en: ["set ?-?up", "setting (it |this |them )?up", "(scan|scanning|recogni[sz]e) (\\w+ ){0,3}(qr|code|serial)", "qr code", "install(ing)?", "pair(ing|ed)?", "(add|adding) (a |my |the |new |another )*(device|camera|doorbell|router|plug|bulb)s?", "new (wi-?fi|router|internet|password)", "join (my|the) network", "factory reset", "activate"]
+    de: ["einricht\\w*", "installier\\w*", "installation", "koppel\\w*", "qr-?code", "hinzufügen", "hinzuzufügen", "neue[srn]? (wlan|router|passwort)", "anlernen", "zurücksetzen"]
+    skip: ["re-?install\\w*", "(it|my|have|had) (is )?set up", "set up to include", "install(ed)? (the )?(latest |new |an? )?(update|app)", "(de|neu )installier\\w*", "update installier\\w*", "setup is fine"]
+  slow:
+    en: ["(so|very|too|really|extremely|painfully|incredibly|super) slow(ly)?", "slow(er|ly|ness)?", "lag(s|gy|ging)?", "delay(ed|s)?", "buffer(s|ing)?", "(takes?|taking|took) (\\S+ ){0,4}(forever|ages|a lifetime|minutes|so long|too long|secs|seconds|a while)", "times? out", "stutter\\w*", "choppy", "loading", "to load", "latency", "speed is"]
+    de: ["langsam\\w*", "träge", "verzöger\\w*", "ruckel\\w*", "stock(t|en|end)", "ewig\\w*", "lädt (\\S+ ){0,4}(nicht|lange|ewig)", "ladezeit\\w*", "dauert (\\S+ ){0,4}(lange|minuten|sekunden|ewig)", "hängt (\\S+ ){0,3}(immer|beim)", "sekunden versatz"]
+  alerts:
+    en: ["(no|not|without|missed|missing|stopped|miss(es)?|removed|get|getting|receive|receiving|don'?t|doesn'?t|never) (\\w+ ){0,3}(notif\\w*|alerts?)", "(notif\\w*|alerts?) (\\w+ ){0,3}(not|don'?t|doesn'?t|stopped|late|delay\\w*|never|fail\\w*|minutes?)", "false (alarms?|alerts?|notif\\w*|positives?)", "(not|never|doesn'?t|don'?t|stopped|no longer|fails? to|miss\\w*|no) (\\w+ ){0,3}(record(s|ed|ing|ings)?|detect(s|ed|ing|ion)?|captur(e|es|ed|ing))", "(record(s|ed|ing|ings)?|detection|motion) (\\w+ ){0,4}(not|never|doesn'?t|don'?t|stopped|missing|fail\\w*|gone)", "notif(y|ies|ied) (\\w+ ){0,3}(\\d+|a) (minutes?|seconds?|secs)", "never catches", "motion (detection|sensor|alerts?)", "no recordings?", "footage"]
+    de: ["(keine?|fehlende|ohne|nicht|kaum) (\\S+ ){0,3}(benachrichtigung\\w*|meldung\\w*|push\\w*|aufnahme\\w*|aufzeichnung\\w*)", "(benachrichtigung\\w*|meldung\\w*|aufnahmen?|aufzeichnung\\w*|push\\w*) (\\S+ ){0,6}(nicht|keine|zu spät|fehl\\w*|verzöger\\w*|weg)", "fehlalarm\\w*", "bewegungserkennung", "(nimmt|zeichnet) (\\S+ ){0,4}(nicht|nichts) (\\S+ )?auf", "erkenn(t|en) (\\S+ ){0,3}(nicht|keine)", "aktivitätsbereich"]
+  broken:
+    en: ["crash\\w*", "freez(e|es|ing)", "frozen", "froze", "black screen", "blank screen", "unresponsive", "glitch\\w*", "bugs?", "buggy", "(won'?t|doesn'?t|does not|will not|can'?t|cannot|not|no longer|never|stopped|isn'?t|don'?t|do not) (even )?(\\w+ )?(open|load|launch|start|work|works|working|respond|update|play|turn|rotate|show)", "errors?", "completely dead", "broken?", "malfunction\\w*", "keeps? (closing|crashing|failing|stopping)", "lost? (access to )?(my |the |its )?maps?", "useless now"]
+    de: ["abst(ü|u)rz\\w*", "stürzt (\\S+ ){0,3}ab", "(ein)?frier\\w*", "schwarz(er|e|en)? (bild(schirm)?|screen)", "bleibt schwarz", "fehlermeldung\\w*", "fehlerhaft\\w*", "fehler", "bugs?", "(funktioniert|funktionieren|geht|gehen|startet|öffnet|reagiert|klappt|läuft|lädt) (\\S+ ){0,5}(nicht|nichts|nie)", "(nicht|nichts|nie) (\\S+ ){0,2}(funktioniert|geht|startet|öffnen|starten|funktionieren)", "standbild", "karte (\\S+ ){0,6}(kartier\\w*|weg|verschwunden|verloren|gespeichert)", "hängt sich auf"]
+  update:
+    en: ["updat(e|es|ed|ing)", "new (app|version|interface|ui|layout|design|look)", "(latest|each|every|this) (new )?(version|release|software)", "upgrade[ds]?", "migrat\\w*", "(newest|recent) (version|app)", "since (the )?(new|moved|moving|switch\\w*)", "(moved|switched|forced|transition\\w*) (over )?(to|from) (the )?(new |google home|nest|ring|eufy)"]
+    de: ["updates?", "aktualisier\\w*", "neue[nrs]? (app|version|oberfläche|design|layout)", "vorgänger\\w*", "seit (der|dem) (neuen|letzten|umstellung)", "verschlimmbesser\\w*", "umstellung"]
+    skip: ["(please|pls|needs? (an|to be)|bitte) (an )?updat(e|ed)\\w*", "please update", "will update", "update( \\d+)?:", "updating (both )?apps"]
+  account:
+    en: ["log ?(in|on|out|ging|ged)( in| out)?", "sign(ed|ing)? ?-?(in|out|up)", "login", "password", "username", "verification", "(two|2)[ -]?(factor|step)", "2fa", "(create|creation|creating|need|require\\w*|delete) (\\w+ ){0,3}accounts?", "account creation", "privacy (concerns?|policy|issues?|nightmare|violation|invasion)", "(invasion|lack|violat\\w*) of (\\w+ )?privacy", "personal (data|info\\w*)", "(my|your|selling|user|our) (\\w+ )?(data|information)", "data (mining|collection|sharing)", "permissions", "shared? (\\w+ ){0,3}access", "spy\\w*", "surveillance"]
+    de: ["ein(zu)?log\\w*", "anmeld\\w*", "login", "passwort", "konto", "benutzerkonto", "registrier\\w*", "verifizier\\w*", "datenschutz", "persönliche daten", "zugriff auf (alle )?(meine|daten)", "ausgeloggt", "abgemeldet"]
+    skip: ["(wi-?fi|wlan|new) password", "neues benutzerkonto angelegt", "enabled permissions"]
+  cost:
+    en: ["subscri\\w*", "expensive", "over ?-?priced", "pric(e|es|ey|ing)", "pay ?wall\\w*", "monthly", "per month", "a month", "yearly", "free (plan|tier|version)", "(cost|costs) (\\w+ ){0,3}(more|month\\w*|too|year\\w*|a)", "rip ?-?off", "money grab\\w*", "greed\\w*", "charg(e|ed|es|ing) (\\w+ ){0,3}(for|me|us|extra|twice)", "(pay|paying) (\\w+ ){0,3}(extra|more|monthly|for (basic|features|cloud|the|it|a|everything))", "robbery", "refund\\w*"]
+    de: ["abos?", "abonnement\\w*", "teuer\\w*", "preis\\w*", "kostenpflichtig\\w*", "monatlich\\w*", "(im|pro) monat", "abzocke\\w*", "bezahl(en|schranke)", "gebühr\\w*", "kosten"]
+    skip: ["free up", "price of", "great price", "guter preis"]
+  ads:
+    en: ["ads?", "advert\\w*", "advertis\\w*", "pop ?-?ups?", "promot\\w*", "marketing", "up ?-?sell\\w*", "spam\\w*", "bloat\\w*", "(bugging|nagging|pester\\w*|nag|nags)", "commercials?", "store tab", "trying to sell"]
+    de: ["werb\\w*", "\\w*werbung", "reklame", "angebote", "pop-?ups?"]
+  usability:
+    en: ["confus\\w*", "complicated", "cumbersome", "convoluted", "(not|isn'?t|un-?|non-?) ?(\\w+ )?(intuitive|user[ -]friendly)", "(hard|difficult|impossible) to (\\w+ )?(use|find|navigate|see|read|do|understand)", "easier to use", "(no|need|needs|missing|add|lacks?|want|wish) (\\w+ ){0,3}(option|feature|support|widget|button|ability|setting)s?", "please (add|bring|make|give)", "should (be able|have|let|allow)", "would be (nice|great|better|good|perfect)", "(can'?t|cannot|no way to|unable to|not able to|won'?t (let|allow)) (\\w+ ){0,3}(delete|remove|change|edit|select|find|turn off|choose|see|adjust|rename|disable|scrub)", "bring back", "i wish", "(interface|ui|layout|design) (\\w+ ){0,3}(terrible|bad|awful|horrible|worse|poor|mess\\w*)", "(terrible|bad|awful|horrible|poor|clunky|ugly) (\\w+ )?(interface|ui|layout|design|app design)", "clunky", "not support\\w*", "(support|fit|work on|version for|optimi[sz]ed for|update for) (\\w+ ){0,3}(ipad|iphone|apple watch|mac)", "landscape"]
+    de: ["umständlich\\w*", "kompliziert\\w*", "unübersichtlich\\w*", "unlogisch\\w*", "vermisse", "(funktion|funktionen|option|einstellung\\w*) (\\S+ ){0,6}(fehl\\w*|weg|verschwunden|nicht mehr|entfernt)", "(fehlt|fehlen|fehlende)", "wäre (\\S+ ){0,3}(schön|gut|super|toll|besser|wünschenswert)", "ich wünsch\\w*", "wünsch\\w*", "vollbild", "nicht mehr (auffindbar|möglich|einstellen)", "bedienung", "oberfläche", "platzverschwendung", "verschwunden"]
+leaving:
+  - "(return(ed|ing)?|send(ing)?|sent) (it|them|this|the \\w+|everything|all) (\\w+ )?(back|this week|tomorrow|today)"
+  - "(being|been|be|get(ting)?|will|to) return(ed|ing)?( it| them| this)?(?! to)"
+  - "(will|going to|gonna|have to|had to|want to) (send|sending) (it |them |this |both )?back"
+  - "(switch(ed|ing)?|chang(ed|ing)|mov(ed|ing)|go(ing)?) (\\w+ ){0,3}to (a |an |another |a different |a new )?(alexa|ring|eufy|arlo|reolink|tapo|nest|blink|wyze|ubiquiti|unifi|homekit|apple|amazon|google|brand|system|company|competitor|provider|something else|other)"
+  - "(replac(e|ing|ed)) (\\w+ ){0,6}(with|it all|them all)"
+  - "likely replace it"
+  - "(last|never|not|won'?t|wont) (\\w+ ){0,5}(buy|buying|purchase|purchasing)( \\w+)*? (again|another|any|more)"
+  - "last (\\w+ )?(product|time|purchase|device)s? (\\w+ ){0,3}(buy|purchase|get)?"
+  - "(cancel(l?ed|l?ing)?) (\\w+ ){0,3}(subscription|plan|membership|service)"
+  - "(delet(ed|ing)|uninstall(ed|ing)?) (the |this )?app(?! and (re|down))"
+  - "(want|get|asking for|requested) (\\w+ ){0,3}(refund|money back)"
+  - "(bin|binned|throw(ing)?|thrown|threw|trash(ed|ing)?) (\\w+ ){0,3}(away|out|it|them|all)"
+  - "i'?m (done|out)|goodbye|exercising mine"
+  - "changed it for"
+  - "(zurück(schicken|geschickt|geben|gegeben|senden|gesendet)|geht zurück|gehen zurück|retour\\w*|rückgabe|umtausch\\w*)"
+  - "(nie wieder|nie mehr|nicht mehr|nicht nochmal|kein\\w*) (\\S+ ){0,4}(kaufen|gekauft|reolink|eufy|arlo|ring|tapo)"
+  - "(wechsel\\w*|gewechselt|umsteigen|umgestiegen|steige um) (\\S+ ){0,5}(zu|auf|anbieter|hersteller|system)"
+  - "(zu|auf) (\\S+ ){0,3}(wechseln|umsteigen)"
+  - "(hole|suche) (ich )?mir (\\S+ ){0,2}(ein )?ander\\w*"
+  - "(abo|abonnement) (\\S+ ){0,3}(gekündigt|kündig\\w*)"
+  - "(never|nie) (arlo|ring|eufy|reolink|tapo|again)"

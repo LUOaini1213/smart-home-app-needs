@@ -31,12 +31,17 @@ def main():
         path = data / "raw" / f"{item[0]}_{item[1]}.jsonl"
         store.write_jsonl(path, fetch.dedupe(store.read_jsonl(path) + rows))
         state["done"].append(list(item))
+        if min(x["date"] for x in rows) < cfg["since"]:     # 已经翻到要分析的日期之前，更旧的页不用取
+            k = f"{item[0]}_{item[1]}"
+            state["last"][k] = min(item[2], state["last"].get(k, fetch.MAX_PAGES))
         store.write_text(state_file, json.dumps(state))
 
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     res = fetch.sweep(todo, cfg["apps"], on_page=on_page, workers=a.workers, start=state["rounds"],
+                      skip=lambda x: x[2] > state["last"].get(f"{x[0]}_{x[1]}", fetch.MAX_PAGES),
                       deadline=time.time() + a.minutes * 60)
-    state["last"].update({f"{k[0]}_{k[1]}": v for k, v in res["last"].items()})
+    for k, v in res["last"].items():
+        state["last"][f"{k[0]}_{k[1]}"] = min(v, state["last"].get(f"{k[0]}_{k[1]}", fetch.MAX_PAGES))
     state["rounds"] = res["rounds"]
     store.write_text(state_file, json.dumps(state))
     store.append_jsonl(data / "pull_log.jsonl", {"started": started, "requests": res["requests"],

@@ -9,3 +9,8 @@ apps:
   eero:        {name: eero,         kind: 家用路由器,       app_id: "1023499075"}
   deco:        {name: Deco,         kind: 家用路由器,       app_id: "1186159417"}
 countries: {us: 美国, gb: 英国, au: 澳大利亚, de: 德国, sg: 新加坡, my: 马来西亚}
+since: "2025-01-01"      # 只分析这一天以后的评论
+max_stars: 3              # 只分析 1 到 3 星
+per_cell: 45              # 每个「应用加国家」最多抽多少条
+min_n: 30                 # 不到这么多条，不下结论
+seed: 20261230

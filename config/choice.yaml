@@ -1,0 +1,3 @@
+# 最后用哪种做法来算占比和先后：rules（关键词）或 model（本机大模型）。按 docs/design.md 里事先写好的规则定。
+method: rules
+prompt: v1

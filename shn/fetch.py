@@ -95,9 +95,9 @@ def dedupe(reviews: list[dict]) -> list[dict]:
 
 
 def sweep(todo: list[tuple[str, str, int]], apps: dict, *, on_page, get=http_page, workers: int = 4, pause: float = 0.6,
-          start: int = 0, deadline: float | None = None, clock=time.time, sleep=time.sleep) -> dict:
+          start: int = 0, skip=lambda item: False, deadline: float | None = None, clock=time.time, sleep=time.sleep) -> dict:
     """一圈一圈地取。订阅源时好时坏：同一个网址这一分钟是空页，下一分钟又有内容。
-    所以每一圈把还没取到的页各试一次，每圈换一种网址写法，取到一页就划掉。返回还没取到的页和请求次数。"""
+    所以每一圈把还没取到的页各试一次，每圈换一种网址写法，取到一页就划掉。skip 说不用取的页跳过。返回还没取到的页和请求次数。"""
     left, lasts, tried, got = list(todo), {}, 0, 0
 
     def one(item, variant):
@@ -124,7 +124,7 @@ def sweep(todo: list[tuple[str, str, int]], apps: dict, *, on_page, get=http_pag
                 left.remove(item)
                 if last:
                     lasts[item[:2]] = last
-        left = [x for x in left if x[2] <= lasts.get(x[:2], MAX_PAGES)]
+        left = [x for x in left if x[2] <= lasts.get(x[:2], MAX_PAGES) and not skip(x)]
         r += 1
         if deadline is None:
             break
