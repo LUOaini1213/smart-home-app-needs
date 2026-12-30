@@ -1,0 +1,81 @@
+"""故意改坏关键代码，看测试抓不抓得到。结果写进 results/mutation.json。
+
+    python scripts/mutation_check.py
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from shn import store  # noqa: E402
+
+BUGS = [
+    ("shn/fetch.py", '"stars": stars, "version"', '"author": entry.get("author"), "stars": stars, "version"', "把昵称也存下来"),
+    ("shn/fetch.py", "and not skip(x)]", "]", "不该取的旧页也一直在取"),
+    ("shn/fetch.py", "variant = VARIANTS[r % len(VARIANTS)]", "variant = VARIANTS[0]", "取不到时不换网址写法"),
+    ("scripts/split.py", 'max(cfg["per_cell"] - len(used), 0)', 'cfg["per_cell"]', "每格上限没算摸底份"),
+    ("scripts/split.py", 'r["key"] not in known]', "True]", "摸底份又被抽进盲标份"),
+    ("scripts/split.py", 'for r in sorted(reviews, key=lambda r: r["key"]):\n        if', "for r in reviews:\n        if", "抽样结果跟着下载先后变"),
+    ("scripts/split.py", 'if r["date"] >= cfg["since"] and r["stars"] <= cfg["max_stars"]:', 'if r["date"] >= cfg["since"]:', "四、五星评论混进来"),
+    ("shn/text.py", 'return f"{title}\\n{body}" if title else body', "return body", "没有看标题"),
+    ("shn/rules.py", 't = s.sub(" ", t)', "pass", "「看着像、其实不是」的说法没有挖掉"),
+    ("shn/rules.py", "(?<![a-zäöüß])(?:{x})(?![a-zäöüß])", "(?:{x})", "词夹在别的词中间也算"),
+    ("shn/evidence.py", "if squeeze(q) in squeeze(source):", "if squeeze(q)[:3] in squeeze(source):", "只对上三个字母也算原话"),
+    ("shn/llm.py", 'if x["check"] != "made_up"})', "})", "编出来的原话没有丢掉"),
+    ("shn/llm.py", "return out if all(", "return out if True or all(", "清单里没有的类别也收"),
+    ("shn/stats.py", "mid = (p + z2 / (2 * n)) / (1 + z2 / n)", "mid = p", "误差范围的中心算错"),
+    ("shn/stats.py", "real = within_app_gap(hit, here, app)", "real = gap(hit, here)", "比国家时没有排除应用不同"),
+    ("shn/stats.py", "more += abs(within_app_gap(hit, h, app)) >= abs(real) - 1e-12", "more += abs(within_app_gap(hit, h, app)) > abs(real) + 1e-12", "打平的不算进碰巧"),
+    ("shn/stats.py", "if ps[j] <= q * i / m:", "if ps[j] <= q:", "一次比很多个，没有收紧门槛"),
+    ("shn/stats.py", "G, P = G[:, cols], P[:, cols]", "pass", "条数太少的类也参加平均"),
+    ("shn/rank.py", "ranked = n >= min_n", "ranked = n >= 0", "只有几条的类也参加排名"),
+    ("shn/rank.py", "for c in judged:", "for c in np.unique(country):", "条数不够的国家也拿来判断一不一致"),
+    ("shn/rank.py", '"main": (0.5, 0.3, 0.2)', '"main": (0.4, 0.4, 0.2)', "权重和设计稿不一样"),
+    ("shn/rank.py", "one = np.array([(stars[L[:, j]] == 1)", "one = np.array([(stars == 1)", "严重程度没有按类别算"),
+    ("scripts/score.py", "if diff >= MARGIN and lo > 0 and not", "if diff >= 0 and not", "差一点点也换成大模型"),
+    ("scripts/score.py", 'and not out["model_missing"] else', "else", "大模型没跑完也能赢"),
+    ("scripts/score.py", "if missing := want - seen:", "if missing := seen - want:", "没标完也收下"),
+    ("scripts/analyze.py", '"enough": n >= min_n', '"enough": True', "样本太少的格子也下结论"),
+    ("scripts/make_labels.py", 'model": "-" if m is None else', 'model": "" if m is None else', "没跑过的写成没有问题"),
+    ("scripts/build_docs.py", "raise KeyError(", "print(", "说明里有没填上的数也照样写出去"),
+]
+
+
+def run(folder: Path) -> tuple[bool, str]:
+    p = subprocess.run([sys.executable, "-m", "pytest", "-x"], cwd=folder, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", env={**os.environ, "PYTHONUTF8": "1"})
+    fails = [x for x in p.stdout.splitlines() if x.startswith(("FAILED", "ERROR"))]
+    return p.returncode == 0, (fails[0].split(" - ")[0][:110].replace("\\", "/") if fails else "")
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    rows = []
+    with tempfile.TemporaryDirectory(prefix="shn_mut_") as tmp:
+        box = Path(tmp) / "repo"
+        shutil.copytree(ROOT, box, ignore=shutil.ignore_patterns("local", ".git", "__pycache__", "img"))
+        ok, why = run(box)
+        if not ok:
+            raise SystemExit("没改之前测试就不过：" + why)
+        for path, old, new, what in BUGS:
+            f = box / path
+            src = f.read_text(encoding="utf-8")
+            if src.count(old) < 1:
+                raise SystemExit(f"找不到要改的地方：{path} {what}")
+            f.write_text(src.replace(old, new, 1), encoding="utf-8", newline="\n")
+            passed, first = run(box)
+            f.write_text(src, encoding="utf-8", newline="\n")
+            rows.append({"file": path, "bug": what, "caught": not passed, "by": first})
+            print("抓到" if not passed else "漏掉", path, what, first, flush=True)
+    out = {"planted": len(rows), "caught": sum(r["caught"] for r in rows), "rows": rows}
+    store.write_json(ROOT / "results" / "mutation.json", out)
+    print(f"改坏 {out['planted']} 处，抓到 {out['caught']} 处")
+    raise SystemExit(0 if out["planted"] == out["caught"] else 1)
+
+
+if __name__ == "__main__":
+    main()

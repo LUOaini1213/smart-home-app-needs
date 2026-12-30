@@ -27,7 +27,8 @@ def system_prompt(body: str, cats: dict) -> str:
 def schema(cats: dict) -> dict:
     item = {"type": "object", "properties": {"label": {"type": "string", "enum": list(cats)}, "quote": {"type": "string"}},
             "required": ["label", "quote"]}
-    return {"type": "object", "properties": {"problems": {"type": "array", "maxItems": 4, "items": item}}, "required": ["problems"]}
+    return {"type": "object", "properties": {"problems": {"type": "array", "maxItems": 5, "items": item},
+                                             "leaving": {"type": "boolean"}}, "required": ["problems", "leaving"]}
 
 
 def ollama(messages: list[dict], fmt: dict, timeout: float = 60.0) -> dict:
@@ -46,20 +47,22 @@ def preload(gpu_layers: int, timeout: float = 120.0) -> None:
     urllib.request.urlopen(req, timeout=timeout).read()     # noqa: S310 本机地址
 
 
-def parse(content: str, cats: dict) -> list[dict] | None:
-    """格式对就返回 [{label, quote}]，不对返回 None。类别不在清单里也算格式不对。"""
+def parse(content: str, cats: dict) -> tuple[list[dict], bool] | None:
+    """格式对就返回 ([{label, quote}], 有没有说要走)，不对返回 None。类别不在清单里也算格式不对。"""
     try:
-        out = [{"label": x["label"], "quote": x["quote"]} for x in json.loads(content)["problems"]]
+        d = json.loads(content)
+        out, leaving = [{"label": x["label"], "quote": x["quote"]} for x in d["problems"]], d["leaving"]
     except (ValueError, KeyError, TypeError):
         return None
-    return out if all(x["label"] in cats and isinstance(x["quote"], str) for x in out) else None
+    good = isinstance(leaving, bool) and all(x["label"] in cats and isinstance(x["quote"], str) for x in out)
+    return (out, leaving) if good else None
 
 
 def classify(review: dict, system: str, cats: dict, *, ask=ollama, clock=time.time) -> dict:
     """返回的 final 是核对过原话之后留下的类别；dropped 是原话对不上、被丢掉的。"""
     source, t0 = full_text(review)[:MAX_CHARS], clock()
     messages = [{"role": "system", "content": system}, {"role": "user", "content": f"评论：\n{source}"}]
-    rec = {"key": review["key"], "status": "no_result", "final": [], "dropped": [], "quotes": [], "bad_format": 0,
+    rec = {"key": review["key"], "status": "no_result", "final": [], "dropped": [], "quotes": [], "leaving": False, "bad_format": 0,
            "errors": 0, "cut": len(full_text(review)) > MAX_CHARS}
     for _ in range(2):
         try:
@@ -67,10 +70,11 @@ def classify(review: dict, system: str, cats: dict, *, ask=ollama, clock=time.ti
         except (TimeoutError, urllib.error.URLError):
             rec["errors"] += 1
             continue
-        items = parse(r["content"], cats)
-        if items is None:
+        answer = parse(r["content"], cats)
+        if answer is None:
             rec["bad_format"] += 1
             continue
+        items, rec["leaving"] = answer
         rec["status"] = "ok"
         rec["quotes"] = [{**x, "check": evidence.check(x["quote"], source)} for x in items]
         rec["final"] = sorted({x["label"] for x in rec["quotes"] if x["check"] != "made_up"})

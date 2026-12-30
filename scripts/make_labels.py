@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT))
 from shn import store  # noqa: E402
 from shn.rules import KeywordRules  # noqa: E402
 
-FIELDS = ["key", "app", "country", "date", "stars", "part", "rules", "model", "leaving"]
+FIELDS = ["key", "app", "country", "date", "stars", "part", "rules", "model", "leaving_rules", "leaving_model"]
 
 
 def table(rows, rules, by_model) -> list[dict]:
@@ -18,7 +18,7 @@ def table(rows, rules, by_model) -> list[dict]:
         m = by_model.get(r["key"])
         out.append({"key": r["key"], "app": r["app"], "country": r["country"], "date": r["date"], "stars": r["stars"], "part": r["part"],
                     "rules": " ".join(sorted(rules.classify(r))), "model": "-" if m is None else " ".join(m["final"]),
-                    "leaving": int(rules.leaving(r))})
+                    "leaving_rules": int(rules.leaving(r)), "leaving_model": "-" if m is None else int(m["leaving"])})
     return sorted(out, key=lambda x: x["key"])
 
 
@@ -35,7 +35,7 @@ def main():
     rows = table(store.read_jsonl(ROOT / "local" / "sample.jsonl"), KeywordRules(ROOT / "config" / "keywords.yaml"), by_model)
     write_csv(ROOT / "data" / "labels.csv", rows, FIELDS)
     (ROOT / "results").mkdir(exist_ok=True)
-    write_csv(ROOT / "results" / "blind_predictions.csv", [r for r in rows if r["part"] == "blind"], ["key", "rules", "model", "leaving"])
+    write_csv(ROOT / "results" / "blind_predictions.csv", [r for r in rows if r["part"] == "blind"], ["key", "rules", "model", "leaving_rules", "leaving_model"])
     q = [x for r in rows if r["key"] in by_model for x in by_model[r["key"]]["quotes"]]
     runs = [by_model[r["key"]] for r in rows if r["key"] in by_model]
     if runs:

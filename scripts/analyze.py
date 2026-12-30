@@ -24,7 +24,7 @@ def share_block(L, mask, cats, min_n) -> dict:
 def analyze(rows, cats, cfg, method) -> tuple[dict, dict]:
     L = matrix([r[method] for r in rows], cats)
     app, country = np.array([r["app"] for r in rows]), np.array([r["country"] for r in rows])
-    stars, leaving = np.array([int(r["stars"]) for r in rows]), np.array([r["leaving"] == "1" for r in rows])
+    stars, leaving = np.array([int(r["stars"]) for r in rows]), np.array([r[f"leaving_{method}"] == "1" for r in rows])
     apps, countries, min_n = list(cfg["apps"]), list(cfg["countries"]), cfg["min_n"]
     shares = {"method": method, "min_n": min_n, "all": share_block(L, np.ones(len(rows), bool), cats, min_n),
               "by_app": {a: share_block(L, app == a, cats, min_n) for a in apps},

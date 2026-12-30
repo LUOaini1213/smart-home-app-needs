@@ -67,7 +67,7 @@ def compare(gold: list[dict], pred: dict[str, dict], cats: list[str]) -> dict:
     diff = out["model"]["macro_f1"] - out["rules"]["macro_f1"]
     lo, hi = stats.boot(lambda i: stats.macro_f1(G[i], P["model"][i], cols) - stats.macro_f1(G[i], P["rules"][i], cols), len(keys))
     pick = "model" if diff >= MARGIN and lo > 0 and not out["model_missing"] else "rules"
-    leave = stats.prf([int(g["leaving"]) for g in gold], [int(pred[k]["leaving"]) for k in keys])
+    leave = {m: stats.prf([int(g["leaving"]) for g in gold], [pred[k][f"leaving_{m}"] in ("1", 1) for k in keys]) for m in ("rules", "model")}
     return {**out, "diff": diff, "diff_ci": [lo, hi], "pick": pick, "good_enough": bool(out[pick]["macro_f1"] >= PASS), "leaving": leave}
 
 
