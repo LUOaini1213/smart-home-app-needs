@@ -1,6 +1,6 @@
 # 智能家居应用的低分评论，变成「先改哪几件」
 
-读 {{n_apps}} 款智能家居、安防摄像头和家用路由器应用（{{apps}}）在 {{n_countries}} 个国家的 {{n}} 条低分公开评论，分成 {{n_cats}} 类问题，排出先做哪几件，并把第一件写成一页产品需求。{{lead}}。{{close_words}}最大的局限：写评论的只是少数人，而且{{blind_short}}
+读 {{n_apps}} 款智能家居、安防摄像头和家用路由器应用（{{apps}}）在 {{n_countries}} 个国家的 {{n}} 条低分公开评论，分成 {{n_cats}} 类问题，排出先做哪几件，并把第一件写成一页产品需求。{{lead}}。{{close_words}}最大的局限：写评论的只是少数人，程序分类也会分错。{{blind_short}}
 
 | 想看什么 | 在哪里 |
 |---|---|
@@ -15,7 +15,8 @@
 
 {{top5}}
 
-- {{rank_words}}{{raw_words}}
+- 第一名靠不靠得住：{{check_words}}
+- {{rank_words}}
 - 各国差别：{{country_words}}。
 - 样本少的地方不下结论：{{cells_all}} 个「应用加国家」的格子里，只有 {{cells_enough}} 个够 {{min_n}} 条。新加坡 {{sg_n}} 条、马来西亚 {{my_n}} 条，各应用合起来才够看。
 
@@ -35,7 +36,7 @@
 
 差距是 {{diff}}（95% 区间 {{diff_lo}} 到 {{diff_hi}}），按事先写好的规则，用**{{method}}**。
 
-{{blind}}
+{{blind_brief}}
 
 ## 怎么运行
 
@@ -47,12 +48,12 @@ python scripts/reproduce.py           # 从仓库里的标签重算全部结果�
 
 从头来一遍要先取评论（取到的会是新的评论，数字会不同）：`scripts/fetch_reviews.py`，`scripts/split.py`，`scripts/run_llm.py`（要本机装 Ollama），`scripts/make_labels.py`，再运行 `scripts/reproduce.py`。大模型在 4 GB 显存的笔记本上，每条评论约 {{model_seconds}} 秒。
 
-盲标完成以后算分，一条命令：`python scripts/score.py blind --labels 标好的文件.jsonl --by "谁标的"`。
+想换一份自己标的答案重新算分：`python scripts/score.py blind --labels 标好的文件.jsonl --by "谁标的"`。
 
 ## 局限
 
 - 写评论的只是少数人，占比是「占低分评论的百分之几」，不能当成「多少用户有这个问题」。
-- 挑选用的标准答案是 AI 助手标的，AI 助手和大模型可能错在相似的地方。
+- 标准答案都是 AI 助手标的（盲标那份由另一个没有参与开发的 AI 助手标），没有人逐条核对过。AI 助手和大模型可能错在相似的地方。
 - 商店里的评论多半在说应用，画质、电池这些硬件问题会少报。
 - 占比按有标准答案的 {{fixed_n}} 条评论修正过。条数少的类，修正数本身也不准，所以误差范围比较宽。
 - 订阅源常返回空页，有不少页一直没取到；有的应用在新加坡、马来西亚一条也没有，分不清是真没有还是没取到。

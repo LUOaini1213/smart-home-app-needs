@@ -1,6 +1,6 @@
 {
- "planted": 35,
- "caught": 35,
+ "planted": 39,
+ "caught": 39,
  "rows": [
   {
    "file": "shn/fetch.py",
@@ -204,7 +204,31 @@
    "file": "scripts/build_docs.py",
    "bug": "换权重以后第一名变了也不说",
    "caught": true,
-   "by": "FAILED tests/test_score_analyze.py::test_words_say_when_the_first_place_changes"
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "说去掉一个国家，其实没去掉它的评论",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_leaving_out_a_country_removes_its_reviews"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "说只用标准答案，其实用了程序的结果",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_hand_only_ranking_ignores_the_programs"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "去掉一个国家第一名就变，也不说",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "差距刚过线，也不说",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
   },
   {
    "file": "scripts/build_docs.py",

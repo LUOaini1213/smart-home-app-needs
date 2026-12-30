@@ -156,18 +156,61 @@ def raw_words(d: dict) -> str:
         return f"不修正、直接用程序数出来的条数排，第一名也是「{cats[main[0]]['name']}」。"
     x, y = raw[0], main[0]
     f = d["shares"]["factor"]
-    return (f"不修正、直接用程序数出来的条数排，第一名是「{cats[x]['name']}」（{pct(a[x]['raw'])}，「{cats[y]['name']}」是 {pct(a[y]['raw'])}）；"
-            f"但这一类程序多报得厉害，它说的每 10 条里，按标准答案只该有约 {f[x] * 10:.0f} 条。所以这两类咬得很紧，都值得先做。")
+    return (f"不修正、直接用程序数出来的条数排，第一名是「{cats[x]['name']}」（{pct(a[x]['raw'])}，「{cats[y]['name']}」是 {pct(a[y]['raw'])}）。"
+            f"程序数的不准：它每说 10 条，按标准答案「{cats[x]['name']}」该有 {f[x] * 10:.1f} 条，「{cats[y]['name']}」该有 {f[y] * 10:.1f} 条。")
 
 
 def close_words(d: dict) -> str:
     """开头用的一句话：第一名稳不稳。"""
     p, cats = d["priority"], d["cats"]
-    raw, main = p["raw_order"][0], p["orders"]["main"][0]
-    same = all(v[0] == main for v in p["orders"].values())
-    if raw != main:
-        return f"它和「{cats[raw]['name']}」咬得很紧：不把程序分错的部分修正掉，第一名就是「{cats[raw]['name']}」。"
-    return "换四套权重、修不修正程序分错的部分，第一名都不变。" if same else "换一套权重，第一名会变。"
+    x, y = p["orders"]["main"][:2]
+    flips = [HOW_NAME[h] for h, v in p["orders"].items() if v[0] != x]
+    flips += [f"去掉{d['cfg']['countries'][c]}的评论" for c, v in p["first_without_country"].items() if v != x]
+    flips += ["不修正程序分错的部分"] if p["raw_order"][0] != x else []
+    if not flips:
+        return "换四套权重、去掉任何一个国家、修不修正程序分错的部分，第一名都不变。"
+    return f"它和「{cats[y]['name']}」咬得很紧，要当并列看：{'，或者'.join(flips)}，第一名就会换。"
+
+
+def check_words(d: dict) -> str:
+    """第一名靠不靠得住：和第二名差几分、重抽几成排第一、去掉一个国家变不变、只用标准答案排是谁。"""
+    p, cats, names = d["priority"], d["cats"], d["cfg"]["countries"]
+    x, y = p["orders"]["main"][:2]
+    t = {r["cat"]: r for r in p["table"]}
+    out = f"「{cats[x]['name']}」比「{cats[y]['name']}」只高 {t[x]['score'] - t[y]['score']:.0f} 分，重抽 1,000 次有 {pct(t[x]['p_first'])} 排第一。"
+    moved = [(c, v) for c, v in p["first_without_country"].items() if v != x]
+    out += "".join(f"把{names[c]}的 {d['shares']['by_country'][c]['n']} 条拿掉再排，第一名就换成「{cats[v]['name']}」。" for c, v in moved) or "去掉任何一个国家，第一名都不变。"
+    h = p["hand_only"]
+    won = [w for w in h["orders"].values() if w[0] == x]
+    out += f"不用程序、只拿 {h['n']} 条标准答案来排，" + ("五套权重第一名都是" if len(won) == len(h["orders"]) else f"五套权重里有 {len(won)} 套第一名是") + f"「{cats[x]['name']}」。"
+    return out
+
+
+def tie_reason(d: dict) -> str:
+    """和第二名差不多并列，凭什么先写第一名。只用标准答案里的数。"""
+    p, cats = d["priority"], d["cats"]
+    x, y = p["orders"]["main"][:2]
+    a, b = p["hand_only"]["one_star"][x], p["hand_only"]["one_star"][y]
+    if a <= b:
+        return ""
+    return f"先写「{cats[x]['name']}」，是因为提到它的评论打 1 星的更多：标准答案里是 {pct(a)}，提到「{cats[y]['name']}」的是 {pct(b)}。"
+
+
+def signed3(x) -> str:
+    return f"{x:+.3f}".replace("-", "−")
+
+
+def blind_words(d: dict, full: bool = True) -> str:
+    """盲标的结果。差距离事先定的线很近的时候，要说出来。full 是 False 时不列每一类的分。"""
+    b, cats = d["accuracy_blind"], d["cats"]
+    line = abs(b["diff"] - 0.05) < 0.02 or abs(b["diff_ci"][0]) < 0.02
+    near = "离事先定的线（高出 0.05，区间不包含 0）很近，只能说大模型略好。" if line else ""
+    weak = "、".join(f"「{cats[c]['name']}」" for c in b[b["pick"]]["weak"]) or "没有"
+    v = b["leaving"][b["pick"]]
+    head = (f"另外留了 {b['n']} 条开发时从没打开过的评论，由{b['labelled_by']}盲标：关键词规则 {b['rules']['macro_f1']:.2f}，本机大模型 {b['model']['macro_f1']:.2f}，"
+            f"差 {signed3(b['diff'])}（95% 区间 {signed3(b['diff_ci'][0])} 到 {signed3(b['diff_ci'][1])}）。按事先写好的规则，该用{METHOD_NAME[b['pick']]}。{near}\n\n"
+            + accuracy_table(d, "blind"))
+    return head if not full else (head + "\n\n" + label_table(d, "blind") + f"\n\n这 {b['n']} 条里，{METHOD_NAME[b['pick']]}查全或查准不到 60%、要先读原文再用的类：{weak}。「说要走」标准答案有 {v['n_gold']} 条，它说有 {v['n_pred']} 条，对上 {v['tp']} 条。")
 
 
 def facts(d: dict) -> dict:
@@ -190,7 +233,7 @@ def facts(d: dict) -> dict:
         "share1": cats[by_share[0]]["name"], "share1_v": pct(share(by_share[0])["share"]),
         "share2": cats[by_share[1]]["name"], "share2_v": pct(share(by_share[1])["share"]),
         "share3": cats[by_share[2]]["name"], "share3_v": pct(share(by_share[2])["share"]),
-        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "close_words": close_words(d), "fixed_n": sum(d[f"accuracy_{x}"]["n"] for x in s["fixed_on"]), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
+        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "close_words": close_words(d), "check_words": check_words(d), "tie_reason": tie_reason(d), "fixed_n": sum(d[f"accuracy_{x}"]["n"] for x in s["fixed_on"]), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
         "corrected": md_table(["问题", "程序数出来的占比", "修正数", "修正以后的占比（95% 范围）"],
                               [[v["name"], pct(share(c)["raw"]), f"{s['factor'][c]:.2f}", f"{pct(share(c)['share'])}（{pct(share(c)['lo'])} 到 {pct(share(c)['hi'])}）"] for c, v in cats.items()]),
         "judged": "、".join(d["cfg"]["countries"][c] for c in p["judged_countries"]), "n_judged": len(p["judged_countries"]),
@@ -217,7 +260,8 @@ def facts(d: dict) -> dict:
                                 [[names[k], *[f"{s['by_cell'][k + '_' + x['country']]['n']} / {x['low_star']} / {x['in_window']}" for x in cells["cells"] if x["app"] == k]] for k in names]),
     }
     brk = store.read_json(ROOT / "data" / "first_problem_breakdown.json")
-    f |= {"broken_read": brk["read"], "both_share": pct(p["first_with_update"]), "update_share": pct(share("update")["share"]),
+    core = sum(x["n"] for x in brk["kinds"] if x["id"] in ("A", "B", "C"))
+    f |= {"before_n": len(brk["worked_before"]["keys"]), "long_n": len(brk["said_how_long"]["keys"]), "core_n": core, "core_share": pct(core / brk["read"]), "broken_read": brk["read"], "both_share": pct(p["first_with_update"]), "update_share": pct(share("update")["share"]),
           "broken_table": md_table(["坏的是什么", "条数", "占这类"], [[x["name"], x["n"], pct(x["n"] / brk["read"])] for x in brk["kinds"]]),
           "country_note": country_note(d)}
     f["used_words"] = "全部用上了。" if s["all"]["n"] == cells["sampled"] else f"大模型跑得慢，按抽样时打乱的次序用了前 {s['all']['n']} 条。"
@@ -238,11 +282,10 @@ def facts(d: dict) -> dict:
         f["other_words"] = f"没有用{f['other_method']}把全部评论再跑一遍，所以不知道换了分类办法先后会不会变。"
     b = d["accuracy_blind"]
     if b:
-        f["blind"] = (f"另外留了 {b['n']} 条开发时从没打开过的评论，由{b['labelled_by']}盲标：关键词规则 {b['rules']['macro_f1']:.2f}，本机大模型 {b['model']['macro_f1']:.2f}，"
-                      f"差 {signed(b['diff'])}（95% 区间 {signed(b['diff_ci'][0])} 到 {signed(b['diff_ci'][1])}）。按事先写好的规则，该用{METHOD_NAME[b['pick']]}。\n\n" + accuracy_table(d, "blind") + "\n\n" + label_table(d, "blind"))
-        f["blind_short"] = f"开发时没打开过的 {b['n']} 条评论上，{METHOD_NAME[method]}的宏平均 F1（0 到 1，越高越准）是 {b[method]['macro_f1']:.2f}，标准答案由{b['labelled_by']}标。"
+        f["blind"], f["blind_brief"] = blind_words(d), blind_words(d, full=False)
+        f["blind_short"] = f"开发时没打开过的 {b['n']} 条评论上，{METHOD_NAME[method]}的准确分（宏平均 F1，0 到 1，越高越准）是 {b[method]['macro_f1']:.2f}，标准答案由{b['labelled_by']}标。"
     else:
-        f["blind"] = "另外留了 200 条开发时从没打开过的评论，等别人盲标。标完以前，不能说准确率是多少。"
+        f["blind"] = f["blind_brief"] = "另外留了 200 条开发时从没打开过的评论，等别人盲标。标完以前，不能说准确率是多少。"
         f["blind_short"] = "准确率还没有定论：另外留了 200 条从没打开过的评论，等别人盲标完再算。"
     return f
 
@@ -258,7 +301,9 @@ def page(d: dict, f: dict) -> str:
     for c in order:
         cells = "".join(f"<td>{pct(b['cats'][c]['share'])}{'（' + mark[k, c] + '）' if (k, c) in mark else ''}</td>" if b["enough"] else '<td class="few2">不下结论</td>' for k, b in big.items())
         rows.append(f"<tr><td>{html.escape(cats[c]['name'])}</td>{cells}</tr>")
-    country = ('<p>标了「多」「少」的，是和同一款应用在别的国家的评论比，差别大到不太像碰巧。没标的，只能说看不出差别。</p><div class="scroll"><table><tr><th>问题</th>'
+    said = ("标了「多」「少」的，是和同一款应用在别的国家的评论比，差别大到不太像碰巧。没标的，只能说看不出差别。" if mark else
+            f"在同一款应用里比国家，一共比了 {len(s['country_tests'])} 次，没有一处差别大到不像碰巧。所以下表各国之间的高低只能参考，不能说哪国更常抱怨什么。")
+    country = (f'<p>{said}</p><p class="small swipe">表格可以左右滑动。</p><div class="scroll"><table><tr><th>问题</th>'
                + "".join(f"<th>{d['cfg']['countries'][k]}<br>{b['n']} 条</th>" for k, b in big.items()) + "</tr>" + "".join(rows) + "</table></div>")
     text = {k: fill((ROOT / "templates" / f"page_{k}.md").read_text(encoding="utf-8"), f) for k in ("head", "formula", "limits")}
     data = {"apps": {k: v["name"] for k, v in d["cfg"]["apps"].items()}, "countries": d["cfg"]["countries"],

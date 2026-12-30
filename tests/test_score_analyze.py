@@ -140,11 +140,46 @@ def test_words_say_when_the_first_place_changes():
     import build_docs
     cats = {c: {"name": c} for c in "abcdef"}
     same = {h: list("abcde") for h in build_docs.HOW_NAME}
-    d = {"cats": cats, "priority": {"orders": same, "raw_order": list("abcde")}}
+    d = {"cats": cats, "cfg": {"countries": {"us": "美国", "sg": "新加坡"}},
+         "priority": {"orders": same, "raw_order": list("abcde"), "first_without_country": {"us": "a", "sg": "a"}}}
     assert "第一名都不变" in build_docs.close_words(d)
     d["priority"]["raw_order"] = list("bacde")
-    assert "咬得很紧" in build_docs.close_words(d) and "「b」" in build_docs.close_words(d)
+    assert "并列" in build_docs.close_words(d) and "「b」" in build_docs.close_words(d)
     assert "第一名都不变" in build_docs.rank_words(d) and "同样五类" in build_docs.rank_words(d)
     d["priority"]["orders"] = {**same, "reach": list("bacdf")}
     text = build_docs.rank_words(d)
     assert "第一名会变" in text and "「b」" in text and "有 4 类" in text
+    d["priority"]["raw_order"], d["priority"]["orders"] = list("abcde"), same
+    d["priority"]["first_without_country"] = {"us": "a", "sg": "b"}
+    text = build_docs.close_words(d)
+    assert "并列" in text and "去掉新加坡的评论" in text and "美国" not in text
+
+
+def test_leaving_out_a_country_removes_its_reviews():
+    """新加坡 40 条全说甲；美国、英国各有 18 条说乙、16 条说甲。去掉新加坡，第一名就该是乙。"""
+    L = np.array([[1, 0, 0]] * 40 + ([[1, 0, 0]] * 16 + [[0, 1, 0]] * 18) * 2, bool)
+    country = np.array(["sg"] * 40 + ["us"] * 34 + ["gb"] * 34)
+    out = analyze.without_each_country(L, np.ones(108, int), np.zeros(108, bool), country, ["us", "gb", "sg"], 1, np.ones(3))
+    assert out == {"us": 0, "gb": 0, "sg": 1}
+    assert analyze.without_each_country(L, np.ones(108, int), np.zeros(108, bool), country, ["sg"], 1, np.ones(3)) == {}
+
+
+def test_hand_only_ranking_ignores_the_programs(cats):
+    from conftest import ROOT
+    rows, cfg = score.load_csv(ROOT / "data" / "labels.csv"), analyze.store.load_yaml(ROOT / "config" / "apps.yaml")
+    a = analyze.hand_only(rows, list(cats), cfg)
+    b = analyze.hand_only([{**r, "rules": "", "model": "", "leaving_model": "1"} for r in rows], list(cats), cfg)
+    assert a == b and a["n"] == 350
+    gold = [g["labels"].split() for p in ("choose", "blind") for g in score.load_csv(ROOT / "data" / "gold" / f"{p}.csv")]
+    assert a["count"] == {c: sum(c in g for g in gold) for c in cats}
+
+
+def test_blind_result_close_to_the_line_is_said_so():
+    import build_docs
+    d = build_docs.load()
+    b = d["accuracy_blind"]
+    b["diff"], b["diff_ci"] = 0.055, [0.003, 0.111]
+    assert "很近" in build_docs.blind_words(d) and "+0.055" in build_docs.blind_words(d)
+    b["diff"], b["diff_ci"] = 0.2, [0.12, 0.28]
+    assert "很近" not in build_docs.blind_words(d)
+    assert len(build_docs.blind_words(d, full=False)) < len(build_docs.blind_words(d))

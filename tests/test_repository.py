@@ -86,6 +86,7 @@ def test_breakdown_adds_up():
     b = store.read_json(ROOT / "data" / "first_problem_breakdown.json")
     assert sum(k["n"] for k in b["kinds"]) == b["read"] == len(b["items"]) == 80
     assert {k["id"]: k["n"] for k in b["kinds"]} == dict(Counter(b["items"].values()))
+    assert set(b["worked_before"]["keys"]) | set(b["said_how_long"]["keys"]) <= set(b["items"])
     part = {r["key"]: r["part"] for r in rows("data/labels.csv")}
     assert {part[k] for k in b["items"]} <= {"explore", "choose"}
 

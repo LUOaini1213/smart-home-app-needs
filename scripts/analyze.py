@@ -49,6 +49,27 @@ def share_block(L, mask, cats, min_n, fac, facs, seed: int = 20261230) -> dict:
     return {"n": n, "enough": n >= min_n, "cats": cells}
 
 
+def hand_only(rows, cats, cfg, parts=("choose", "blind")) -> dict | None:
+    """不用程序，只拿标准答案排一遍：先后会不会只是程序分错造成的。标准答案里不足 min_n 条的类不排。"""
+    gold = [g for part in parts if (f := ROOT / "data" / "gold" / f"{part}.csv").exists() for g in load_csv(f)]
+    info = {r["key"]: r for r in rows}
+    L, country = matrix([g["labels"] for g in gold], cats), np.array([info[g["key"]]["country"] for g in gold])
+    stars, leaving = np.array([int(info[g["key"]]["stars"]) for g in gold]), np.array([g["leaving"] == "1" for g in gold])
+    judged = [c for c in cfg["countries"] if (country == c).sum() >= cfg["min_n"]]
+    p = rank.parts(L, stars, leaving, country, judged, cfg["min_n"])
+    return {"n": len(gold), "judged_countries": judged, "orders": {h: [cats[j] for j in rank.order(rank.score(p, h))] for h in [*rank.WEIGHTS, "product"]},
+            "count": dict(zip(cats, p["n"].tolist(), strict=True)), "one_star": dict(zip(cats, p["one_star"].tolist(), strict=True))}
+
+
+def without_each_country(L, stars, leaving, country, judged, min_n, fac) -> dict[str, int]:
+    """把一个国家的评论整个拿掉再排，第一名是哪一类。返回 {国家: 类别的序号}。"""
+    out = {}
+    for c in judged if len(judged) > 1 else []:
+        m = country != c
+        out[c] = rank.order(rank.score(rank.parts(L[m], stars[m], leaving[m], country[m], [x for x in judged if x != c], min_n, fac)))[0]
+    return out
+
+
 def analyze(rows, cats, cfg, method, fac=None, facs=None, fixed_on=()) -> tuple[dict, dict]:
     L = matrix([r[method] for r in rows], cats)
     fac = np.ones(len(cats)) if fac is None else np.asarray(fac)
@@ -85,6 +106,7 @@ def analyze(rows, cats, cfg, method, fac=None, facs=None, fixed_on=()) -> tuple[
                       "reach_score": float(p["reach"][j]), "severity_score": float(p["severity"][j]), "agree_score": float(p["agree"][j]),
                       "score": float(s[j]), "p_first": float(keep["first"][j]), "p_top5": float(keep["top5"][j])}
                      for j, c in enumerate(cats)]}
+    pri["first_without_country"] = {c: cats[j] for c, j in without_each_country(L, stars, leaving, country, judged, min_n, fac).items()}
     first, up = orders["main"][0], cats.index("update")
     pri["first_with_update"] = float(L[L[:, cats.index(first)], up].mean())
     pri["table"].sort(key=lambda r: -r["score"])
@@ -105,6 +127,7 @@ def main():
         if len(have) == len(rows):
             G, P, parts = checked(rows, cats, m)
             out[m] = analyze(rows, cats, cfg, m, *factors(G, P), parts)
+    out[method][1]["hand_only"] = hand_only(rows, cats, cfg)
     store.write_json(ROOT / "results" / "shares.json", out[method][0])
     store.write_json(ROOT / "results" / "priority.json", out[method][1])
     other = {"rules": "model", "model": "rules"}[method]

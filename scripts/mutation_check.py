@@ -48,6 +48,10 @@ BUGS = [
     ("scripts/analyze.py", "* facs[:, j], 1)", "* 1.0, 1)", "误差范围没有算进分错"),
     ("scripts/build_docs.py", 'key=lambda c: -share(c)["share"])', 'key=lambda c: share(c)["share"])', "说「提到最多」的，其实是最少的"),
     ("scripts/build_docs.py", 'if not other else', 'if True else', "换权重以后第一名变了也不说"),
+    ("scripts/analyze.py", "m = country != c", "m = country == country", "说去掉一个国家，其实没去掉它的评论"),
+    ("scripts/analyze.py", 'L, country = matrix([g["labels"] for g in gold], cats)', 'L, country = matrix([info[g["key"]]["model"] for g in gold], cats)', "说只用标准答案，其实用了程序的结果"),
+    ("scripts/build_docs.py", 'for c, v in p["first_without_country"].items() if v != x]\n    flips', 'for c, v in p["first_without_country"].items() if False]\n    flips', "去掉一个国家第一名就变，也不说"),
+    ("scripts/build_docs.py", '很近，只能说大模型略好。" if line else', '很近，只能说大模型略好。" if False else', "差距刚过线，也不说"),
     ("scripts/build_docs.py", 'raise KeyError(f"说明里要的数没有算出来：{m.group(1)}")', 'return ""', "说明里有没填上的数也照样写出去"),
 ]
 
