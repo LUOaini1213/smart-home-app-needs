@@ -140,7 +140,10 @@ def test_words_say_when_the_first_place_changes():
     import build_docs
     cats = {c: {"name": c} for c in "abcdef"}
     same = {h: list("abcde") for h in build_docs.HOW_NAME}
-    d = {"cats": cats, "priority": {"orders": same}}
+    d = {"cats": cats, "priority": {"orders": same, "raw_order": list("abcde")}}
+    assert "第一名都不变" in build_docs.close_words(d)
+    d["priority"]["raw_order"] = list("bacde")
+    assert "咬得很紧" in build_docs.close_words(d) and "「b」" in build_docs.close_words(d)
     assert "第一名都不变" in build_docs.rank_words(d) and "同样五类" in build_docs.rank_words(d)
     d["priority"]["orders"] = {**same, "reach": list("bacdf")}
     text = build_docs.rank_words(d)

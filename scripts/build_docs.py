@@ -116,7 +116,7 @@ def country_words(d: dict) -> str:
     names, cats = d["cfg"]["countries"], d["cats"]
     out = [f"{names[t['country']]}{'更常' if t['gap'] > 0 else '更少'}提到「{cats[t['cat']]['name']}」（同一款应用里比，差 {signed(t['gap'] * 100)[:-3]} 个百分点）"
            for t in sorted((t for t in d["shares"]["country_tests"] if t.get("differs")), key=lambda t: -abs(t["gap"]))]
-    return "；".join(out) if out else "没有一处过得了检验"
+    return "；".join(out) if out else "没有一处过得了检验，只能说看不出可靠的差别"
 
 
 def country_note(d: dict) -> str:
@@ -160,6 +160,16 @@ def raw_words(d: dict) -> str:
             f"但这一类程序多报得厉害，它说的每 10 条里，按标准答案只该有约 {f[x] * 10:.0f} 条。所以这两类咬得很紧，都值得先做。")
 
 
+def close_words(d: dict) -> str:
+    """开头用的一句话：第一名稳不稳。"""
+    p, cats = d["priority"], d["cats"]
+    raw, main = p["raw_order"][0], p["orders"]["main"][0]
+    same = all(v[0] == main for v in p["orders"].values())
+    if raw != main:
+        return f"它和「{cats[raw]['name']}」咬得很紧：不把程序分错的部分修正掉，第一名就是「{cats[raw]['name']}」。"
+    return "换四套权重、修不修正程序分错的部分，第一名都不变。" if same else "换一套权重，第一名会变。"
+
+
 def facts(d: dict) -> dict:
     p, s, cats, cells, a = d["priority"], d["shares"], d["cats"], d["cells"], d["accuracy_choose"]
     method, top = p["method"], top_rows(d)
@@ -180,7 +190,7 @@ def facts(d: dict) -> dict:
         "share1": cats[by_share[0]]["name"], "share1_v": pct(share(by_share[0])["share"]),
         "share2": cats[by_share[1]]["name"], "share2_v": pct(share(by_share[1])["share"]),
         "share3": cats[by_share[2]]["name"], "share3_v": pct(share(by_share[2])["share"]),
-        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
+        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "close_words": close_words(d), "fixed_n": sum(d[f"accuracy_{x}"]["n"] for x in s["fixed_on"]), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
         "corrected": md_table(["问题", "程序数出来的占比", "修正数", "修正以后的占比（95% 范围）"],
                               [[v["name"], pct(share(c)["raw"]), f"{s['factor'][c]:.2f}", f"{pct(share(c)['share'])}（{pct(share(c)['lo'])} 到 {pct(share(c)['hi'])}）"] for c, v in cats.items()]),
         "judged": "、".join(d["cfg"]["countries"][c] for c in p["judged_countries"]), "n_judged": len(p["judged_countries"]),
@@ -211,6 +221,8 @@ def facts(d: dict) -> dict:
           "broken_table": md_table(["坏的是什么", "条数", "占这类"], [[x["name"], x["n"], pct(x["n"] / brk["read"])] for x in brk["kinds"]]),
           "country_note": country_note(d)}
     f["used_words"] = "全部用上了。" if s["all"]["n"] == cells["sampled"] else f"大模型跑得慢，按抽样时打乱的次序用了前 {s['all']['n']} 条。"
+    f["lead"] = (f"提到最多、综合排下来也是第一的，是「{f['first']}」（{f['first_share']}）" if by_share[0] == first["cat"] else
+                 f"提到最多的是「{f['share1']}」（{f['share1_v']}）；综合多少人提、多严重、各国是否一致，排第一的是「{f['first']}」")
     n_big = sum(b["enough"] for b in s["by_cell"].values())
     f |= {"cells_enough": n_big, "cells_all": len(s["by_cell"])}
     m = d["mutation"]

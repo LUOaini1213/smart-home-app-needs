@@ -60,7 +60,7 @@
 
 {{by_country}}
 
-同一款应用内部比国家，一共比了 {{n_tests}} 次，{{n_differs}} 处过了检验：{{country_words}}。没过的，只能说看不出差别。
+同一款应用内部比国家，一共比了 {{n_tests}} 次，{{n_differs}} 处过了检验：{{country_words}}。
 
 ## 测试
 

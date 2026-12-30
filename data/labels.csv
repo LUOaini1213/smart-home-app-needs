@@ -2,9 +2,12 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 0073783a3376fda4,ring,de,2025-12-26,2,rest,account broken,account,0,0
 0079a160719b95fe,eufy,gb,2026-04-11,1,choose,broken,broken usability,0,1
 009f4099724f091f,eero,gb,2026-09-25,1,rest,usability,usability,0,0
+00a71e2707c986ac,eufy,de,2026-05-23,3,rest,ads,ads,0,0
 00ce50de9b0591a8,deco,us,2026-11-23,3,blind,usability,usability,0,0
 011fb46928626dce,eufy,gb,2026-08-03,3,blind,broken,broken usability,0,0
 0190128883704b36,arlo,gb,2026-06-03,2,choose,cost,cost,0,0
+01f5500d61b44197,tapo,de,2026-01-27,3,rest,cost usability,usability,0,0
+021ab29d6a511725,arlo,de,2026-07-08,2,rest,cost update,alerts cost setup update,1,0
 023c53c129c41346,eero,us,2026-08-19,2,blind,ads cost,ads cost,0,0
 023e42836fa9ef06,arlo,sg,2026-06-21,3,rest,,,0,0
 0265af3396b54383,tapo,au,2025-06-09,3,choose,broken,broken usability,0,0
@@ -27,7 +30,10 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 0670df2d85430de4,eero,us,2026-05-21,2,choose,,usability,0,0
 06884b74631a5975,tapo,my,2026-11-04,1,blind,,setup,0,0
 06aafe06e8b79ce1,eufy,au,2025-04-08,1,blind,update,broken cost update,0,1
+06ac882e371e4503,ring,de,2026-02-05,1,rest,,usability,0,0
 06b9e46402b39bb9,google_home,us,2026-12-14,2,rest,,,0,0
+06dbca3859487fca,eufy,us,2026-10-26,1,rest,,account usability,0,0
+0782986a84377b0e,reolink,de,2025-12-22,1,rest,connection update,account connection cost setup,0,1
 0789ccf8fdc594ea,eufy,gb,2025-12-19,1,blind,account connection setup usability,account broken connection setup,0,1
 07bdfde69c3da131,eero,us,2025-04-15,1,choose,,usability,0,0
 089ea171ccb149b9,tapo,de,2026-08-25,1,explore,ads,ads,0,0
@@ -41,13 +47,16 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 0a03e89a5f94b423,eufy,au,2026-10-27,1,rest,broken,broken usability,0,0
 0b12f5ab877351ec,google_home,us,2026-12-22,1,rest,,,0,0
 0b1d63c17ce87f2d,ring,gb,2026-10-05,1,rest,alerts broken update,broken update,0,0
+0b37febd5573b71c,arlo,de,2026-05-24,1,rest,cost,cost setup,1,0
 0b693f34a9a7527d,ring,us,2026-12-13,1,rest,,,0,0
+0b97a7bd1bf57753,tapo,us,2026-12-06,1,rest,broken connection,connection,0,0
 0bbb610402be6e1f,reolink,au,2026-05-29,3,rest,broken usability,broken usability,0,0
 0be36ee696b69ff6,tapo,sg,2026-10-04,1,blind,broken,broken update,0,0
 0bf12933f20ad8e2,ring,us,2026-12-24,1,rest,usability,usability,0,0
 0c08b775bb3bd6b5,ring,au,2025-10-31,1,blind,,account usability,0,0
 0cd09cf6b74ee135,deco,au,2026-10-03,1,rest,ads broken,ads,0,0
 0ce0d55926ab9a25,eufy,de,2026-04-06,2,rest,broken setup,usability,0,0
+0d113649f0aa0a23,ring,au,2025-09-04,3,rest,connection cost update,broken usability,0,0
 0d16adfde82ed006,reolink,us,2026-06-22,1,blind,connection,connection,0,0
 0d2f051bbde5d46b,deco,de,2026-01-10,2,rest,setup usability,usability,0,0
 0d3685eb3660500f,google_home,us,2026-12-14,3,rest,,setup usability,0,0
@@ -58,6 +67,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 0ea55bd572447b7c,google_home,us,2026-12-22,1,blind,update,cost usability,0,1
 0edbf43c08c3916d,eufy,gb,2026-03-01,1,blind,,,0,0
 0ee3408feedfb0ab,reolink,de,2026-08-22,1,rest,,usability,0,0
+0f363940086b1c85,tapo,sg,2025-02-19,3,rest,broken,broken slow,0,0
 0f8b65f8f6f0e45f,google_home,gb,2026-01-01,1,explore,broken connection cost slow update usability,alerts broken connection update usability,0,1
 104f39d0d1e8f2a8,google_home,au,2025-02-08,1,blind,connection usability,connection setup usability,0,0
 1054e69a18e57a45,reolink,gb,2026-12-17,1,choose,broken,broken,0,0
@@ -69,6 +79,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 11a680fbef3ff2ee,ring,de,2026-03-18,1,blind,account usability,,1,1
 11ab60cbb54d8b69,ring,de,2026-02-14,1,rest,broken cost,account cost,0,0
 11c084a8411c6f24,tapo,my,2026-04-02,1,rest,,alerts,0,0
+120178d2d3e3470f,arlo,us,2026-12-08,1,rest,alerts,alerts broken usability,0,1
 1210ccce3ecff74e,reolink,us,2026-05-09,2,explore,broken connection slow update,broken connection update,1,1
 1278796503e9d1c9,reolink,gb,2026-12-21,2,blind,usability,usability,0,0
 12cd540c18faf38c,arlo,de,2026-10-02,1,choose,account update,account update,0,0
@@ -81,16 +92,20 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 13975cd81357d958,tapo,us,2026-10-30,2,blind,,usability,0,0
 13ad2f6877e92d01,arlo,sg,2026-02-13,1,rest,alerts slow,slow,0,0
 14d18cbdb55c786a,ring,au,2026-02-27,3,rest,,usability,0,0
+14f7a2e86f8f42b1,eufy,au,2026-11-15,1,rest,broken update,broken update,0,0
 14fd292b5923dc21,arlo,gb,2026-10-27,2,explore,cost,cost,0,0
 155c283160b8ab79,ring,de,2025-12-18,1,rest,account broken update,update,0,0
+155e34dd1a05f29a,arlo,gb,2026-07-16,1,rest,alerts broken setup update usability,alerts usability,0,1
 15c11c0c0fb02c9f,deco,au,2026-03-01,1,choose,,cost usability,0,0
 15d35be0c6bb0a43,eufy,gb,2026-11-24,1,rest,,cost usability,0,0
 15e0b57bcde6fa00,eero,us,2025-12-13,1,rest,,usability,0,0
 1614aaf27829d41e,google_home,de,2026-08-14,1,choose,broken usability,broken usability,0,0
 161d681b38435f64,google_home,my,2026-08-03,1,choose,,usability,0,0
 168a79fa8e7a9971,tapo,de,2026-07-24,1,rest,ads,ads cost,0,0
+16a338b12810962d,arlo,au,2026-09-01,1,rest,slow update,broken connection slow,0,0
 16c077bc5aa8be05,eero,gb,2026-11-11,1,blind,broken,broken,0,0
 1700e71229a6b4d4,eufy,us,2026-12-22,2,choose,alerts,update usability,0,0
+175b7d4b21646686,ring,gb,2026-07-01,1,rest,slow,connection cost,0,0
 175d663b1b087ce7,tapo,my,2026-04-17,1,rest,,update usability,0,0
 17661daf86f7659f,eufy,sg,2026-03-31,2,rest,usability,broken,0,0
 17a666f2e7df8691,arlo,de,2026-08-05,3,choose,broken cost update,account update,0,0
@@ -106,10 +121,14 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 1a2df82691450b28,ring,gb,2026-05-01,2,explore,,,0,0
 1a596df6fcae8847,eero,gb,2025-04-14,1,rest,broken,broken setup,0,0
 1a7ec5265d075d5b,eufy,us,2026-09-26,1,explore,,update usability,0,0
+1ac9450f67ed695f,tapo,gb,2026-04-05,1,rest,,alerts broken usability,0,0
 1b0f302b071493ca,reolink,gb,2026-02-20,1,rest,,,0,0
+1b44d1c177c75b9d,google_home,gb,2025-02-18,1,rest,cost update,cost setup update,0,1
 1b7208bcf52b578a,google_home,us,2026-12-15,1,rest,slow,broken slow,0,0
+1c7cb3d772432ed5,eero,gb,2025-03-25,2,rest,cost usability,usability,0,0
 1cc7e162d594378f,reolink,us,2025-08-29,1,rest,broken,broken setup,0,0
 1ce4d8e185da0786,deco,gb,2026-07-26,1,rest,connection,connection usability,0,0
+1cfcacebb0746a81,eufy,us,2026-10-22,2,rest,,,0,0
 1d180472f5a9ef13,tapo,de,2026-11-06,1,blind,broken slow,connection slow,0,0
 1d1e3539db39cf9c,arlo,de,2026-06-14,1,choose,alerts,alerts,0,0
 1d26d108001bf9e3,arlo,us,2026-10-07,1,rest,alerts,alerts,0,0
@@ -130,7 +149,9 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 1e960fa87424756f,ring,us,2026-12-24,1,blind,broken usability,connection setup usability,1,1
 1ecd19c650c0ee06,tapo,gb,2026-08-05,1,blind,ads,ads cost,0,1
 1ecfad58c162e881,arlo,de,2026-06-06,1,explore,broken update usability,broken usability,0,0
+1f24068dc261d957,eero,us,2026-07-07,3,rest,setup usability,setup,0,0
 1f3e5bf89ae56971,reolink,gb,2025-01-09,2,blind,slow usability,usability,0,0
+1f481f8bbdb34f97,ring,gb,2026-10-08,1,rest,update,alerts update usability,0,0
 1f69cd98e1f9e393,ring,au,2025-11-22,2,rest,update,update usability,0,0
 1fc5fda7cdf5e24c,arlo,sg,2026-06-12,1,rest,update usability,update usability,0,0
 1fd5e6b3a7b7e6c0,arlo,sg,2026-05-06,1,rest,,,0,0
@@ -149,6 +170,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 23403361355b66fd,deco,sg,2026-07-25,1,rest,cost,account cost,0,0
 238bf6117679f2e1,eufy,gb,2026-09-20,1,rest,alerts update,alerts update,0,0
 23d65c2f9f921bb4,ring,us,2026-11-07,1,rest,slow update,,0,0
+244c3ab767c98d31,arlo,de,2026-06-15,2,rest,cost update,alerts cost update,0,0
 2474a10992665075,eero,us,2026-08-31,1,explore,account setup,account setup,1,1
 24b876b3ffd1ad64,google_home,my,2026-05-07,1,rest,connection,connection,0,0
 24cc96542b93ca6a,deco,gb,2026-06-10,2,rest,connection,connection,0,0
@@ -160,14 +182,19 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 266bbf81f56e5094,ring,gb,2026-11-05,1,explore,cost,cost,0,0
 27b7d1fe094f9d2c,eero,us,2025-07-15,1,rest,setup,setup,0,0
 280393c9a28b83da,arlo,sg,2025-06-24,1,blind,account,,0,0
+280855f6f92d4da7,reolink,us,2026-07-28,1,rest,slow update,update usability,0,0
 2825da58043f82a8,google_home,us,2026-12-25,1,rest,,,0,1
 28d765f15d3a13da,google_home,us,2026-12-28,1,rest,setup update usability,setup usability,0,0
+28e2c9fd1aec6af9,arlo,au,2026-09-07,1,rest,alerts broken setup,alerts,0,0
 28f2c0bd25c1dab5,eufy,us,2026-09-27,1,explore,broken,broken usability,0,0
 29458415fc3c1391,tapo,us,2026-08-05,1,rest,ads,ads usability,0,0
 2999c59b27788547,reolink,gb,2026-07-03,1,choose,connection cost,connection cost setup,0,0
 2a02429d6d55dc40,google_home,my,2025-05-04,1,blind,broken,broken connection,0,0
 2a469ef9a8f28d5a,deco,gb,2026-06-27,1,rest,broken usability,broken cost,0,0
+2b53f087ab011f37,arlo,us,2026-10-07,1,rest,broken,,0,1
+2b5ae7fef98f5730,tapo,au,2026-04-06,1,rest,broken setup,setup usability,0,1
 2b6bf9640f560fe7,ring,de,2026-06-22,1,choose,cost update,cost update,0,1
+2b6f705c6c0a287a,tapo,us,2026-09-18,3,rest,broken,connection setup,0,0
 2bd0e6505c67c8aa,google_home,de,2025-10-08,1,rest,alerts broken update,,0,0
 2d47bec3418c5dff,google_home,gb,2026-01-22,3,rest,,usability,0,0
 2da25e95e61f4339,eufy,au,2026-02-01,1,blind,alerts update,account alerts connection update,0,0
@@ -177,13 +204,18 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 2df237e12c39d9a4,tapo,de,2026-08-25,2,blind,ads,ads,0,0
 2e09811c95e6ba6b,reolink,gb,2026-11-23,1,rest,broken connection,connection,0,0
 2e0ff55bdfd78fa4,reolink,us,2026-11-18,1,rest,update,alerts broken slow update,0,0
+2e66fa0f322f8d8b,eufy,us,2026-12-23,1,rest,broken update,broken,0,0
 2e6b5d4cee82dc32,eufy,my,2025-05-23,2,rest,,usability,0,0
 2ebb66fa5e809cae,arlo,de,2026-06-13,2,choose,usability,usability,0,0
+2f29dedde9908610,eufy,sg,2026-12-24,3,rest,broken slow,broken slow,0,0
 2fa1fca7e4112bae,tapo,de,2026-08-11,1,blind,connection cost,broken connection cost usability,0,1
 3055c4719e1abfcc,ring,gb,2026-05-08,1,rest,account broken,account broken,0,0
+3084f2fb90452d21,reolink,au,2025-10-25,1,rest,broken,,0,0
+30cf4bc12a12c1b2,reolink,au,2026-05-20,1,rest,update,broken update,0,0
 30f73dc4c2f7bdcf,arlo,au,2026-06-19,2,rest,update,account setup update,0,1
 310de51454e5a2ff,arlo,de,2026-05-17,1,choose,,usability,0,0
 31402ca2d6582bd2,reolink,de,2025-12-22,1,rest,connection setup update,connection setup update,0,0
+3177a6fb30afa8d2,ring,de,2026-04-23,3,rest,,account cost,0,0
 31bb73b7c8d0bc55,tapo,gb,2026-03-29,1,rest,account,account,0,0
 31ce594f08b3787d,google_home,au,2026-06-16,2,explore,usability,usability,0,0
 324827f12a34c2b5,google_home,au,2026-10-28,2,blind,broken update usability,usability,0,0
@@ -193,8 +225,10 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 32fecd866ce23e1f,tapo,de,2026-06-21,1,rest,ads slow,ads,0,0
 331e18a8e1d93b6e,arlo,de,2026-05-22,1,rest,update,broken update,1,1
 338666d568dd6a77,ring,us,2026-12-20,1,rest,update,,0,0
+33a3a3f29cf747c7,ring,gb,2026-05-17,1,rest,update,connection update,0,0
 33ddcbe310f70890,eero,us,2026-09-18,1,blind,,usability,0,0
 343b809cc379c0a9,ring,au,2026-01-21,1,choose,broken,broken,0,0
+34ed435d54d77615,reolink,us,2026-11-08,1,rest,alerts broken usability,alerts,0,0
 364ab2338469b5ee,eero,us,2025-04-15,1,blind,connection,connection,0,0
 368eeca999e1301b,eufy,au,2025-03-26,2,choose,,connection setup,0,0
 36ceb3ede7bc6fec,google_home,au,2025-03-10,1,blind,connection usability,setup usability,0,0
@@ -209,6 +243,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 39ed8d4c3eb19ea7,tapo,sg,2026-12-05,2,choose,cost slow,slow update,0,0
 3a4e48c3f5100c8b,eufy,de,2026-05-26,1,rest,alerts,broken,0,0
 3aab7ee78c62e541,arlo,au,2026-07-08,1,explore,broken cost,broken cost,0,0
+3afc259beca5b4d4,google_home,sg,2026-11-13,1,rest,,broken usability,0,0
 3b25fbb20a6cf1ce,reolink,au,2025-01-26,1,blind,account broken,account,0,0
 3b5418be5b19dd7b,reolink,de,2025-12-27,2,rest,update,setup update,0,0
 3b9be6901172071e,google_home,au,2025-08-23,1,rest,usability,usability,0,0
@@ -221,25 +256,31 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 3dd1d7fda6dba025,arlo,gb,2026-10-15,1,rest,connection,connection,0,0
 3e373cd1aa41827e,google_home,gb,2026-11-22,1,rest,account,account,0,0
 3e79bab0e15d5be0,tapo,us,2026-08-12,1,rest,,,0,0
+3eaafda2de9b4645,eero,gb,2026-03-15,1,rest,broken,broken,0,0
 3f0bbcc1b643d746,deco,gb,2026-11-02,1,choose,ads,ads,0,0
 3f95fdd08adc8217,tapo,sg,2025-02-18,1,choose,,connection usability,0,0
 3f9d54228cd3338b,arlo,gb,2026-05-30,1,blind,update,update,0,0
 3fe8c5112dc9059e,tapo,my,2026-05-17,1,rest,broken usability,usability,0,0
 402c3a9efe33a74c,google_home,sg,2026-12-04,1,blind,broken slow update,alerts slow,0,0
+402ce844b70f9be3,tapo,au,2025-01-22,1,rest,usability,usability,0,0
 40f12149b7330d0d,ring,au,2026-01-21,1,choose,cost,cost,0,0
 41181ca08d41d9d8,arlo,gb,2026-06-05,1,rest,broken update,broken slow update usability,1,1
 41273a6d0def8cfa,eero,gb,2026-01-05,1,rest,,,0,0
 414bab532e34f83d,reolink,gb,2026-11-15,1,rest,connection,broken connection,0,0
 417de81f28e44b32,deco,au,2026-10-16,1,choose,broken,broken cost,0,1
+41bd2f843f161f4e,arlo,sg,2025-08-27,1,rest,,broken,0,1
 41c7ea1ffb9a1b0a,tapo,gb,2026-04-06,2,choose,alerts usability,usability,0,0
 42100cc13459bc25,ring,de,2025-06-13,2,rest,slow,setup slow,0,0
 421ec7738a269a9b,eufy,de,2026-09-26,3,rest,,usability,0,0
 42b4dd5776d8781c,ring,de,2026-04-02,2,rest,cost,cost usability,1,1
+4360b7edf0ec44e8,arlo,au,2026-07-08,3,rest,,broken cost,0,0
 438f743b48950d49,tapo,my,2026-05-28,1,blind,update,update usability,0,0
 43caa434386e859a,arlo,de,2026-06-03,1,rest,cost,cost usability,0,0
 43f782377d29b32c,google_home,au,2026-09-02,1,choose,broken usability,account broken usability,0,0
 44407d429fd162dd,reolink,de,2026-08-02,1,rest,update usability,update usability,0,0
 446051df739bc9ad,ring,au,2026-03-12,2,rest,alerts connection,alerts connection,0,0
+449ce4bdba1a1e38,reolink,de,2025-02-08,1,rest,update,slow,0,0
+44c456e46a12fc3e,ring,au,2026-03-09,1,rest,,broken usability,0,1
 44fe2f215b0f0339,deco,gb,2026-12-18,1,blind,connection,connection update,0,0
 4505218c22ef9544,ring,gb,2026-11-18,1,rest,alerts,alerts broken,0,0
 45237c770d61aedd,eufy,de,2026-04-03,1,explore,alerts slow,broken slow,0,0
@@ -251,19 +292,23 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 46ac62fe0307ad32,ring,au,2025-10-20,1,rest,account broken,account,0,0
 474f15251277011f,ring,au,2026-04-06,3,rest,connection,connection cost,0,0
 4782e2d1ee571c15,google_home,au,2025-01-10,1,rest,broken connection usability,connection usability,0,0
+47e623cab73957a0,reolink,gb,2026-11-08,3,rest,broken connection update,connection update,0,1
 4801850bd720c6e6,tapo,au,2026-12-01,3,choose,update usability,update usability,0,0
 481184ce1779484d,tapo,gb,2026-10-23,2,choose,,usability,0,0
 488105395228e882,eufy,au,2025-04-25,3,blind,,,0,0
 4898211c2939617a,eufy,us,2026-09-18,3,rest,broken usability,broken cost usability,0,0
+490e12454d6d241d,tapo,au,2026-08-29,1,rest,connection,,1,1
 491564983989efda,arlo,au,2026-03-07,1,choose,broken cost,ads cost,0,0
 4916148921c63e9c,google_home,au,2025-11-24,2,rest,update,broken update,0,0
 4926245c87abee09,tapo,us,2026-09-17,2,choose,broken,broken usability,0,0
 494e42a092a80258,eufy,de,2026-02-02,2,explore,ads,,0,0
 49634d1d462f7c9d,google_home,sg,2025-01-07,1,blind,,usability,0,0
+498a80f145babd13,ring,gb,2026-05-13,2,rest,broken update usability,usability,0,0
 4af15ac7a105c86a,eero,gb,2025-02-16,1,choose,slow,slow usability,0,0
 4b3024c862d744e8,eufy,gb,2026-10-13,1,choose,slow update,slow update,0,0
 4b948263a814fc0b,eufy,gb,2025-12-19,3,rest,alerts broken cost slow,alerts broken slow usability,0,0
 4be069303c2e612f,reolink,au,2026-03-12,1,rest,broken,broken,0,0
+4c8546b202bc8bc7,arlo,us,2026-11-10,1,rest,usability,account usability,0,1
 4d1098b89f6176d7,tapo,us,2026-07-31,1,rest,ads,connection usability,0,0
 4d34267a075d76b6,google_home,de,2025-10-08,1,blind,broken,broken,0,0
 4d5b3e1a137dcf14,ring,gb,2026-12-10,1,choose,account connection setup,account connection setup,0,0
@@ -274,36 +319,51 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 4e25dc5a64dec844,tapo,de,2025-06-30,1,blind,broken,broken setup,0,0
 4e4f66f489d33e0b,google_home,us,2026-12-17,1,rest,usability,cost usability,0,0
 4e62568f3cbc502f,eero,gb,2025-12-09,1,blind,setup,setup usability,0,0
+4eb0d20a0d475c4c,ring,gb,2026-11-15,2,rest,alerts,alerts,0,0
 4eea2a05fc5ea50d,ring,us,2026-12-23,1,rest,cost,alerts cost,0,1
 4efc4022dd420de3,arlo,au,2026-04-25,1,rest,,,0,0
+4f15d61bf5e2d028,eufy,de,2026-01-06,1,rest,ads update,account ads update usability,0,1
 4f52357bf5abb1fc,reolink,us,2026-02-02,3,rest,broken cost slow,broken slow,0,0
 4f5b2c1357786f62,google_home,de,2025-01-29,1,rest,setup,account,0,0
 4f709a0c82afb998,arlo,gb,2026-05-31,1,rest,,alerts,0,0
 4fd8b54db4ce0649,deco,my,2026-07-12,1,choose,setup,broken usability,0,0
+4fe948ffc8d3d5d5,tapo,gb,2026-07-27,1,rest,,broken usability,0,0
+506420404596e46c,deco,au,2025-06-02,3,rest,,setup usability,0,0
 50f8effb84d56703,google_home,sg,2026-09-20,1,rest,setup update,account setup update,0,1
 5183fe74f4fcb412,reolink,de,2026-08-05,1,explore,connection update usability,cost update usability,0,1
+51c27d69dec620f3,reolink,us,2026-08-19,2,rest,update,update usability,0,0
+521438a46088eb76,tapo,us,2026-09-03,1,rest,,usability,0,0
 5216a84dd2c58ddf,deco,au,2026-12-06,1,rest,setup,ads setup,0,0
 52320e894fc9c81c,arlo,gb,2026-08-25,2,blind,slow,alerts slow,0,1
 524381490060f5fb,eufy,my,2026-05-19,3,rest,,usability,0,0
 526f35d1b3dabb15,ring,au,2026-05-23,1,blind,broken update,broken update,0,0
+531787933f6267f1,arlo,us,2026-12-20,1,rest,cost,cost usability,0,1
+53600b53fbcb18b7,eufy,au,2026-03-24,1,rest,connection update,connection update,0,0
+53cdd52999b14f8d,reolink,gb,2026-01-15,2,rest,update,connection update,0,0
 53f3a49d3d8bd45f,eufy,us,2026-09-26,1,blind,broken,account usability,0,0
 53f8121bfc5eba6e,google_home,de,2025-06-04,1,blind,broken update,broken update,0,0
 5404b5dc9d31cf42,ring,au,2025-05-05,1,rest,,ads alerts,0,0
 5442198f2233ed72,arlo,gb,2026-05-21,1,choose,connection,account connection,0,0
 5495836fcab767d1,google_home,de,2025-03-15,1,explore,broken connection update,connection update,1,1
 54b0cfcd2ffac8fa,ring,us,2026-12-21,1,rest,alerts cost,ads cost usability,0,1
+54d6b9caad3b4ccd,reolink,au,2026-10-26,1,rest,alerts update,broken update,0,0
 552744821ec1db24,tapo,gb,2026-06-25,3,choose,,cost usability,0,0
 555bfc465678c246,eufy,de,2026-06-23,3,rest,usability,usability,0,0
 556226270ced0906,eufy,us,2026-10-03,2,explore,account ads,account ads,0,0
 557e2ec859feaa5b,eero,sg,2026-09-28,1,choose,connection update,connection update,0,0
 55d23948447768b1,arlo,us,2026-12-01,1,choose,slow,broken slow,0,0
+55fa49ce9c29906b,reolink,gb,2026-08-20,3,rest,update,setup update usability,0,0
+561f9166f73f4b30,deco,gb,2026-07-19,1,rest,ads,ads,0,0
 56830b7c089581c6,tapo,gb,2026-07-04,3,blind,broken usability,usability,0,0
 56b678c40a8f74cf,arlo,au,2026-10-16,1,rest,alerts broken,alerts broken,0,0
+56c342bc0d06e093,eufy,us,2026-12-16,1,rest,connection,account connection cost,0,0
+56e8576cb1e0c5f6,eufy,au,2025-07-26,1,rest,broken,broken usability,0,0
 573deed10aac7469,arlo,gb,2026-10-08,1,rest,,alerts broken,0,0
 57aa7fab826a72b3,google_home,au,2026-12-25,3,explore,broken,account update,0,0
 57c6c493bcee4238,eero,us,2025-08-26,1,blind,usability,,0,0
 57f053c0a73553ce,tapo,my,2025-08-06,2,choose,,connection,0,0
 57fc957e43b565c4,eero,us,2026-10-03,1,rest,broken setup,connection setup,0,0
+58127a5f1f913e7d,ring,au,2026-03-08,3,rest,setup,cost setup,0,0
 581c7602d1f9492f,deco,gb,2026-07-17,2,blind,broken cost usability,broken cost usability,0,0
 586314a66c2c2de4,eero,us,2025-10-14,1,choose,setup slow update,cost setup update,0,1
 58708fa2f495945f,reolink,au,2026-11-03,1,choose,broken,alerts broken cost,0,0
@@ -316,6 +376,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 5a9f500654af28ea,reolink,gb,2026-09-10,1,choose,update usability,broken update usability,0,0
 5aad5547cb9f7a8b,eero,au,2026-06-03,1,blind,broken connection,broken connection,0,0
 5ab65ffc4e8e910a,arlo,us,2026-11-11,1,rest,broken,broken usability,0,0
+5b268ed7b00a7884,reolink,gb,2026-10-18,3,rest,setup update,setup usability,0,0
 5b6bb33b1c0ec4f0,google_home,de,2025-10-14,2,rest,connection,connection,0,0
 5b6faed0e468b7e0,tapo,my,2025-01-24,1,blind,,usability,0,0
 5b93a003a5e77628,eufy,us,2026-11-27,1,choose,alerts,alerts broken,0,0
@@ -328,6 +389,8 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 5c9805ee008cc823,eufy,us,2026-11-30,1,rest,update,broken update,0,0
 5ccfc3cac85273c9,tapo,au,2025-05-05,1,blind,ads update,account cost usability,0,0
 5cf2308f742a9fd4,eufy,sg,2025-06-22,1,blind,slow,broken slow,0,0
+5cf415b644991638,ring,au,2025-09-13,1,rest,broken connection,broken connection,1,1
+5d27ae7f4ac7e69d,eufy,gb,2026-09-02,2,rest,slow,broken slow,0,1
 5d91d8386e2266d0,deco,gb,2026-07-29,3,blind,,,0,0
 5dbf5495a003a828,reolink,de,2026-03-08,1,explore,,account alerts cost,0,1
 5dcd28eba80211d3,tapo,sg,2025-10-16,1,rest,setup,setup,0,0
@@ -338,9 +401,13 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 5e47a76f0f5034e1,reolink,gb,2025-01-16,1,rest,,broken,0,0
 5eff2632ffabdc6a,deco,au,2025-07-02,1,choose,setup usability,connection cost setup usability,0,1
 5f25eafc3810f513,ring,gb,2026-07-14,2,explore,broken,broken,0,0
+5f2c2fa274b07b92,reolink,de,2026-08-23,1,rest,alerts broken connection update usability,broken connection update,0,1
 5f85891f7dacf82f,google_home,gb,2025-10-30,2,rest,broken,broken usability,0,0
+6069eeec25d8f74d,google_home,gb,2025-02-05,2,rest,broken update,broken slow update,0,0
 60cbece810e4e2f2,google_home,au,2026-08-06,1,blind,update,broken update,0,0
 612654c1e09e132a,arlo,us,2026-12-20,1,blind,connection,connection,1,1
+6132d82c9224fce3,ring,us,2026-12-27,3,rest,,alerts,0,0
+61a5643056287f6f,google_home,sg,2025-01-28,1,rest,,alerts usability,0,0
 61bbac8e81eaa10a,deco,gb,2026-11-21,1,choose,ads,ads,0,0
 61c2d215c8f72f67,deco,au,2026-02-06,1,rest,account cost setup,account ads setup,0,0
 61f93720fc9bbeec,eero,us,2025-11-06,1,blind,,connection usability,0,0
@@ -351,19 +418,26 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 63de9332616f8619,eufy,au,2026-12-25,1,explore,update,broken update,0,0
 6407047ee2c266e2,eufy,au,2025-12-29,1,rest,ads,ads cost usability,0,0
 64bb8edfd6d018cf,deco,my,2026-07-13,3,choose,,broken setup,0,0
+651e630f9cc9b746,reolink,us,2025-08-20,1,rest,,broken,0,0
 65c230b280859d93,reolink,de,2026-10-28,3,choose,update,update,0,0
 65ed98d2048ae7c8,eero,gb,2025-01-15,1,choose,connection,connection cost,0,0
 65f5122bf94914c3,arlo,sg,2025-08-16,3,rest,cost,cost,0,0
+6633f81ade8c5d09,eufy,de,2026-12-08,1,rest,usability,,0,0
 66484e5b26bde268,eufy,de,2026-05-05,3,blind,,usability,1,0
+66660dd16e8242ad,ring,us,2026-12-04,2,rest,alerts broken,broken usability,0,0
 6673d33744ccd8c5,reolink,au,2026-08-31,3,rest,slow,update,0,0
 66770093312cc9aa,reolink,au,2026-10-17,3,choose,usability,usability,0,0
 667acec4d80fc9d3,reolink,us,2026-01-01,1,explore,account,account cost usability,0,0
 668200005e7be9de,google_home,gb,2025-03-11,1,explore,broken connection,broken connection,0,0
 668bde1f2ac5396f,google_home,de,2025-09-02,1,explore,broken update usability,broken update usability,0,0
+668eec4813d1ccb6,tapo,gb,2026-04-10,2,rest,,,0,0
 6697a03717efb611,tapo,my,2026-12-04,1,rest,connection slow,connection,0,0
 66ac5ce9bd436542,reolink,de,2026-10-27,1,choose,broken cost,cost usability,0,1
 66f12e223e08dd4a,tapo,us,2026-10-18,1,rest,update,broken update,0,0
 66fc82647549b113,eufy,sg,2026-01-13,1,blind,broken,slow,0,0
+6705ac99cdb78e8b,deco,au,2026-10-25,1,rest,ads,ads usability,0,1
+673ccf890ff0fcc5,deco,us,2026-12-20,1,rest,broken,broken usability,0,0
+679915a62e63fcfb,google_home,au,2026-11-25,3,rest,broken slow usability,broken usability,0,0
 6898f4eeac1a8f27,tapo,de,2025-07-14,3,rest,alerts broken,alerts,0,0
 68ccb44ce7178765,ring,us,2026-11-05,1,rest,alerts cost,broken cost usability,0,0
 693960828aaef38e,google_home,gb,2025-06-20,1,rest,connection usability,connection,0,0
@@ -380,16 +454,19 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 6be0ceeef1cdae33,tapo,gb,2026-06-29,1,rest,account alerts,,0,0
 6c1938994d9b1faf,eufy,de,2025-12-05,1,rest,alerts broken update,alerts update,0,0
 6c4123d947975520,arlo,sg,2026-02-08,2,rest,broken,broken,0,0
+6c568c64421adfd0,arlo,gb,2026-08-09,1,rest,update usability,update usability,0,0
 6cda51eabd1dfccd,ring,us,2026-11-06,1,rest,,,0,0
 6cfa5d2722bc2946,ring,gb,2026-11-11,2,blind,cost,connection cost,0,0
 6cfc7c0c9789296c,tapo,us,2026-09-18,1,rest,broken slow update,slow update,0,0
 6d035e7bd6119213,google_home,gb,2025-10-22,2,explore,broken update,broken update,0,0
 6d05738a3a9dbf31,arlo,us,2026-10-06,2,blind,account,account cost,0,1
+6d377ec2287036b3,google_home,de,2025-02-04,1,rest,usability,usability,0,0
 6d3a05dc689228e1,reolink,de,2026-08-31,1,rest,connection setup update,broken update,0,0
 6d5402635aeaaf16,arlo,au,2026-07-19,3,choose,cost,cost,0,0
 6d6aa0d20fcfa5e2,google_home,sg,2026-06-11,1,rest,broken,,0,0
 6d6c30c6e3adb1f7,reolink,de,2026-08-05,2,blind,slow update usability,update usability,0,0
 6dec05f28ecb1b07,tapo,de,2026-08-14,1,rest,connection slow update,connection setup update,0,0
+6e05edc6a2b93bc6,deco,de,2026-11-23,2,rest,connection,connection usability,0,0
 6e45c15f3662eea5,eero,us,2025-12-20,1,rest,broken setup,broken setup,0,0
 6e778c73543e1bb8,tapo,gb,2026-10-24,1,choose,ads broken,ads broken usability,0,1
 6e7e019bc396ac24,tapo,my,2025-10-22,1,rest,,broken,0,0
@@ -401,6 +478,9 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 6fcff931870f7f4c,ring,de,2025-06-11,3,rest,account usability,account usability,0,0
 6fdc66fd97529346,tapo,us,2026-12-01,1,rest,broken connection,broken connection,0,0
 6fec3d20ceb86165,deco,au,2025-11-23,3,rest,cost setup,cost,0,0
+6ff27aa01f2b7736,reolink,us,2026-07-20,1,rest,,,0,0
+701c9ca5b978cc26,google_home,de,2026-03-27,1,rest,setup,usability,0,0
+701db8de6541a537,eero,us,2026-07-21,3,rest,broken update,update usability,0,0
 703d3cab1f361cc1,ring,gb,2026-06-13,3,rest,broken,update usability,0,0
 7044ad3d3cd9097a,arlo,de,2026-05-24,3,rest,account usability,account usability,0,0
 706527d086da32da,tapo,au,2025-12-26,3,rest,connection,connection,0,0
@@ -408,11 +488,16 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 71164f64b42786f6,google_home,de,2025-03-20,1,rest,broken connection,connection setup,0,0
 712a074ed3781cab,eufy,gb,2026-11-15,1,blind,alerts broken,alerts broken usability,1,1
 714726fb8fee0388,tapo,sg,2026-10-18,2,blind,alerts broken,alerts,0,0
+71a7506c00834dc3,eufy,au,2026-04-29,1,rest,ads broken,ads cost,1,1
 71bb357b0893fc85,google_home,de,2025-03-09,1,blind,broken connection update,broken update,0,0
+71eb061bf1e1b3ae,eero,us,2026-11-10,2,rest,broken,broken usability,0,0
+720771963b37a29b,arlo,sg,2025-02-10,1,rest,,,0,0
 7250da588bfa142b,tapo,gb,2026-08-16,1,rest,,cost,0,0
+73025746737cde69,tapo,us,2026-09-22,2,rest,broken usability,broken,0,0
 731fb737edefcb0a,arlo,au,2026-11-11,1,rest,,,0,0
 73fbe271e120eb17,reolink,au,2025-10-18,1,choose,update usability,broken update,0,1
 743b6106f16907af,eero,us,2026-10-01,1,rest,account setup,account,0,0
+74513a9cf780dc6c,deco,au,2026-04-13,1,rest,setup usability,setup,0,0
 749329dc17327d23,google_home,us,2026-12-22,1,rest,setup,broken setup,1,0
 74ad8b2ff3d51e45,eufy,gb,2025-12-19,3,rest,alerts connection setup,connection setup usability,0,0
 753133ca424e6fd0,eufy,au,2025-04-08,1,rest,broken update,broken connection update,0,0
@@ -434,9 +519,12 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 7ab976b2a52b5e68,ring,us,2026-12-22,3,explore,usability,usability,0,0
 7af5d2cc8aa3909c,google_home,au,2025-11-08,1,choose,connection slow,connection slow,0,0
 7b462ceae0fd4f92,reolink,us,2026-06-17,2,rest,ads update,ads update,0,1
+7b59ea9031b6960d,google_home,de,2026-10-26,1,rest,,broken usability,0,0
 7b604c643befffda,arlo,gb,2026-05-22,2,blind,usability,alerts cost,0,0
 7b72f79c08171863,ring,gb,2026-11-15,3,rest,,cost,0,0
+7b9b248cff736881,arlo,gb,2026-06-14,2,rest,broken,broken slow update,0,0
 7ba68ad72fb3b8a1,google_home,gb,2026-10-31,1,rest,broken,account usability,0,1
+7bd57eb7baefe367,tapo,gb,2026-10-21,3,rest,broken usability,usability,0,0
 7c16a331b0cc5a5a,arlo,au,2026-07-14,1,blind,,usability,1,0
 7c1c2f92048de74d,arlo,sg,2025-09-28,1,blind,broken,broken,0,0
 7c346214efd87173,ring,de,2025-04-17,1,explore,account update,account update,0,0
@@ -448,8 +536,10 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 7cdf5ee2fde963b3,reolink,de,2026-09-14,1,blind,update,broken update,0,0
 7d115f5afe5a521e,eufy,de,2026-05-26,3,rest,update usability,setup usability,0,0
 7de9a75a85e53dc7,tapo,gb,2026-08-04,3,rest,usability,usability,0,0
+7df6911c4061381f,arlo,us,2026-11-16,1,rest,slow update,broken update usability,0,0
 7e62693e9bba290a,eufy,us,2026-12-01,3,choose,slow,slow,0,0
 7eb12779bc81bb95,ring,de,2025-09-20,1,blind,,connection,0,0
+7eb857a54a665ff0,tapo,my,2026-03-07,3,rest,update,broken update,0,0
 7ebfb2c5b618ba83,eero,gb,2025-04-19,1,explore,cost,cost usability,0,0
 7ec8a28a60f3f636,tapo,gb,2026-10-26,3,blind,broken update,broken update,0,0
 7f48fc779da01588,ring,us,2026-11-15,1,rest,update usability,usability,0,0
@@ -457,7 +547,10 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 7f820a221e19f612,google_home,au,2025-03-09,2,blind,ads broken slow update,broken update,0,0
 7fcc4865b977c37d,arlo,de,2026-11-09,1,rest,cost usability,usability,0,0
 7fdc1801e9fc2ac7,eufy,de,2026-11-29,2,explore,ads,ads,0,0
+7febb9356a3d84c7,tapo,de,2025-09-14,1,rest,connection slow,alerts connection slow,0,0
+7ff27b9b616e0ba6,reolink,us,2026-02-08,3,rest,,usability,0,0
 802cd405b0cb1275,arlo,us,2026-11-29,1,choose,connection,broken connection,0,0
+810d54639276ee93,google_home,gb,2026-10-11,1,rest,broken,broken slow,0,0
 8126d7940d07df39,eufy,de,2026-10-25,1,rest,,,0,0
 814fb1e6f4841eb6,tapo,gb,2026-03-13,1,blind,account,account broken cost,0,0
 817cedb90a7ecb38,reolink,us,2025-10-26,1,blind,update,broken update usability,1,1
@@ -470,6 +563,10 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 82568fdca3f8f41c,deco,my,2026-01-26,1,rest,alerts update usability,broken update,0,0
 83c39000ef04bbed,reolink,de,2025-03-03,3,blind,usability,usability,0,0
 84cde60a73c20737,arlo,us,2026-10-22,1,rest,cost update,cost update usability,0,1
+854f43650755dcbe,arlo,de,2026-08-29,3,rest,usability,usability,0,0
+854fa0fe996dd965,google_home,sg,2026-05-27,1,rest,ads usability,broken usability,0,0
+8576a7a842ac707c,google_home,au,2025-06-01,3,rest,broken connection,connection usability,0,0
+85d2809bb588f520,google_home,gb,2025-01-27,1,rest,broken,broken usability,0,1
 85e7484ce23200aa,google_home,gb,2026-10-16,1,rest,broken,broken setup,0,1
 86497f3c7ded33ce,deco,de,2026-11-20,1,rest,connection,broken connection,0,0
 86859e4790fc1c0a,arlo,au,2026-08-11,1,explore,cost,cost,0,0
@@ -477,12 +574,14 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 86ce5c21949a9df5,eufy,au,2025-06-01,3,blind,slow,broken slow,0,0
 86fef278c8e416a1,google_home,us,2026-12-15,1,rest,,,0,0
 872eb77b7b061cc5,tapo,gb,2026-04-27,1,rest,ads,ads cost,0,0
+87a77d094a1434df,tapo,us,2026-10-18,1,rest,cost,ads cost,0,0
 87b674e680b98a38,eufy,au,2026-01-13,1,rest,broken,broken usability,0,1
 87e1a2ed75beb576,arlo,us,2026-11-15,1,rest,,,0,0
 8827c1553499a2d5,eufy,de,2026-04-06,2,choose,alerts,alerts,0,0
 892aa11e67b39eb2,eufy,de,2026-03-29,2,rest,connection,broken connection,0,0
 892ecdf50c7f427c,tapo,my,2026-01-19,1,rest,,broken,0,0
 8942f078fe6d1b9d,arlo,de,2026-10-16,2,rest,broken,broken,0,0
+894c65b05cb07e1a,tapo,gb,2026-06-14,1,rest,ads,ads,0,0
 8995fe096589757c,arlo,au,2026-10-02,1,choose,alerts slow,alerts,0,0
 89c776f1a4a312cc,reolink,gb,2026-10-26,1,rest,,broken,0,0
 8a30e048708895a2,deco,de,2025-07-31,1,rest,broken update,broken update,0,0
@@ -490,6 +589,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 8aa3350722248dd9,ring,gb,2026-10-06,3,choose,alerts,alerts,0,0
 8abfa6b3959e47b0,google_home,de,2025-03-12,1,blind,connection,connection,0,0
 8b00a89b4869f7d4,google_home,us,2026-12-22,3,rest,,usability,0,0
+8b24bbcfeb8ddd0c,ring,au,2025-12-28,1,rest,account,account,1,1
 8b7fc4a91eb88573,eufy,au,2025-12-30,3,choose,broken update,broken update usability,0,0
 8bcbd3b96144bfff,arlo,sg,2026-03-15,3,blind,,,0,0
 8be9d1b44123a380,arlo,de,2026-06-22,1,explore,broken connection,broken connection usability,1,1
@@ -503,10 +603,14 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 8da5b4b34744b2d2,tapo,us,2026-08-01,1,rest,alerts cost,account cost,0,1
 8dc9195319c2d59f,arlo,au,2026-03-04,1,rest,cost,account cost,0,1
 8dda71cc194b69b4,arlo,au,2026-06-24,1,rest,setup update usability,usability,0,0
+8e1cdacedcb22894,reolink,de,2026-10-27,1,rest,update,broken update,0,0
 8e2b3be109e978a6,reolink,de,2026-08-07,2,blind,setup update usability,update usability,0,0
 8e34457b113fd48e,tapo,gb,2026-12-13,2,rest,ads setup,ads,0,0
 8e34b7c33129a6cc,ring,gb,2026-10-11,1,rest,alerts,alerts usability,0,0
+8e43d1788323e6dd,google_home,gb,2025-07-18,1,rest,usability,usability,0,0
+8e7c6e0131a473c3,reolink,us,2026-10-28,3,rest,update,,0,0
 8e9a32bccbf62cd1,reolink,de,2026-07-30,1,blind,update,update usability,0,0
+8eb0850141b3c808,deco,de,2026-09-11,1,rest,,,0,0
 8f558292f2295c24,google_home,my,2026-07-18,1,explore,,,0,0
 902c487de519da74,google_home,de,2025-05-31,2,rest,,broken usability,0,0
 906c77f9db60b051,deco,my,2025-08-19,1,rest,update,broken usability,0,0
@@ -526,6 +630,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 92b4148572b6c719,google_home,us,2026-12-17,1,rest,,,0,0
 92cc2a9c615b93bb,tapo,my,2026-08-24,1,rest,,usability,0,0
 92f2b2f5251063e9,ring,gb,2026-05-16,2,blind,alerts connection,alerts,0,0
+93283fb9d79614b3,tapo,my,2026-12-17,1,rest,setup slow,setup,0,0
 93454ad66adc9a41,ring,de,2026-12-09,3,blind,,,0,0
 9354183896219361,deco,de,2026-03-26,1,blind,,connection usability,0,0
 938aa77cff111f94,google_home,au,2026-06-04,1,blind,broken connection slow update,connection slow update,0,0
@@ -537,8 +642,11 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 94ae9e7f63602630,arlo,us,2026-10-29,1,rest,alerts cost,ads alerts cost,0,0
 951a1e7a7e25962e,ring,us,2026-11-12,1,rest,broken connection cost,alerts connection cost usability,0,1
 95e891a2a9c5f4e3,google_home,au,2026-02-25,3,blind,,broken usability,0,0
+95eeab4e9cc44c8f,eufy,au,2025-04-30,1,rest,broken,broken,0,0
 960b88cc94f0c0e2,eero,gb,2026-09-17,1,rest,account connection setup,account setup,0,0
+963513782105c4ac,arlo,au,2026-12-22,2,rest,alerts cost,alerts cost,0,0
 967541e5c4d1420d,tapo,us,2026-07-13,2,rest,ads slow,ads slow,0,0
+968647b235868228,arlo,gb,2026-05-24,3,rest,connection,slow update,0,0
 96a7c4a55ca06b47,google_home,my,2026-06-23,1,blind,setup,setup,0,0
 96da11eee283fe9a,tapo,gb,2026-06-23,1,blind,alerts cost slow,ads cost,0,0
 96fa590864290024,reolink,au,2025-04-23,1,blind,alerts broken,alerts broken cost,0,0
@@ -546,6 +654,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 9770b2c0948176be,deco,us,2026-11-22,1,blind,connection update usability,connection update,0,0
 97b25448be7c9442,ring,au,2026-01-06,1,rest,cost,cost,0,0
 980698f87080408c,tapo,de,2026-11-08,1,choose,,broken slow,0,0
+981ca6e08650b954,eero,au,2026-02-10,1,rest,slow,slow usability,0,0
 98758c1f647e6e52,ring,de,2025-04-09,1,explore,alerts cost,alerts cost usability,0,1
 98c85816927f2324,arlo,au,2026-05-11,3,choose,setup,broken setup,0,0
 9900c6a03fc5d569,reolink,gb,2026-09-23,1,blind,update,broken update,0,0
@@ -554,6 +663,7 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 99fee277d9bc8533,arlo,us,2026-12-21,1,blind,,ads cost,1,1
 9a454331ae31c3ca,eufy,us,2026-12-06,1,rest,broken,broken usability,0,0
 9a461ea0d2df07b3,eufy,sg,2026-10-29,1,blind,broken,account broken,0,0
+9ac39c8f49614cb3,reolink,au,2026-10-26,1,rest,broken update,update usability,0,0
 9afc1e1c0f733f70,reolink,de,2025-04-07,1,rest,broken update,alerts broken update,0,0
 9b1b96997b656c04,tapo,au,2026-03-21,2,blind,connection,connection,0,0
 9bcc77c4757b1eb9,arlo,us,2026-12-06,1,choose,,alerts broken,0,0
@@ -568,6 +678,9 @@ key,app,country,date,stars,part,rules,model,leaving_rules,leaving_model
 9f16d46ba9043896,ring,au,2025-10-12,3,rest,broken,,0,0
 9f724b73bdf40ac9,google_home,gb,2026-09-11,1,rest,broken,broken usability,0,0
 9f7c001d22ecacf0,tapo,de,2025-10-26,1,rest,broken,setup,0,0
+9ff5910d05a19b78,deco,de,2026-02-25,3,rest,connection,connection,0,0
+9ff615378d139b9b,ring,de,2026-12-28,1,rest,slow update usability,update usability,0,0
+a021628b6fe4a800,reolink,gb,2026-07-30,3,rest,usability,usability,0,0
 a056fde6469b3e8f,ring,de,2025-10-05,2,explore,alerts cost,cost usability,0,0
 a05fb630f9262f09,eufy,us,2026-12-24,2,rest,account broken setup update,broken connection cost setup usability,1,0
 a06a948a0bb64d73,arlo,us,2026-12-25,1,rest,,account,0,0
@@ -587,6 +700,7 @@ a32673fdbe0d794d,deco,us,2026-11-24,1,blind,broken connection,connection setup,0
 a37510b4a1f9f4be,reolink,au,2026-12-21,3,rest,,usability,0,0
 a3838a9bd1b5b93b,reolink,au,2026-11-18,1,rest,update usability,slow update,0,0
 a405fcbe725821dd,eero,us,2026-02-22,1,explore,,,0,0
+a49df52f8b0d2234,eero,gb,2026-05-03,1,rest,,,0,0
 a4cb830f3d9bbce6,eero,gb,2025-03-13,3,rest,alerts,alerts usability,0,0
 a4e237854baba2e3,arlo,de,2026-06-11,1,explore,broken cost,ads cost usability,1,1
 a4fea0a8a58a7df9,tapo,sg,2026-08-22,1,rest,,broken,0,0
@@ -606,6 +720,8 @@ a6b47c710a911c52,reolink,au,2026-06-26,2,choose,ads cost usability,usability,0,0
 a76f136055576712,google_home,gb,2026-12-13,3,rest,,usability,0,1
 a7a86f3af04b1b52,eero,us,2025-11-10,1,blind,,connection setup,0,0
 a80226bb251f0b25,reolink,au,2026-07-21,1,choose,,,0,1
+a80e962c8f9e330e,google_home,sg,2025-03-29,1,rest,,connection usability,0,0
+a83992238e194e38,google_home,my,2025-04-23,1,rest,broken cost,broken usability,0,0
 a865a9e8697f0486,tapo,gb,2026-04-26,1,rest,broken,broken usability,0,1
 a88728c3092e9b73,tapo,au,2026-12-11,3,explore,usability,,0,0
 a8ac7add3680dae3,deco,my,2026-10-22,1,blind,broken,broken usability,0,0
@@ -620,9 +736,11 @@ aad23e2861fbdd3a,tapo,de,2026-06-09,3,rest,slow usability,broken slow,0,0
 aae3ad7a55d26ab2,tapo,sg,2025-10-11,1,rest,connection slow,connection slow,0,0
 ab151719f41c61c9,deco,de,2026-10-04,3,rest,,usability,0,0
 ab203bf96b997158,ring,gb,2026-06-15,1,rest,broken,broken connection,0,0
+abaa2dfbdc873b45,google_home,us,2026-12-18,1,rest,,broken,0,0
 abc3f55c13cb62b6,tapo,us,2026-08-08,1,rest,broken setup,broken setup,0,0
 abc5913fd03335fc,reolink,us,2026-02-27,1,explore,connection,connection cost,0,0
 abefee109f39ef23,eufy,us,2026-12-02,1,rest,cost,cost usability,0,0
+ac397534c77eb940,tapo,gb,2026-04-05,1,rest,,broken update usability,0,0
 ac57a59645d533b5,arlo,us,2026-10-23,3,rest,broken,alerts broken,0,0
 ad5e88dab6acd6a2,reolink,de,2026-10-26,2,rest,update,update,0,0
 ad6ce2d2fcbf2999,eufy,gb,2026-12-08,1,rest,broken slow update,broken cost update usability,0,0
@@ -632,6 +750,7 @@ aeab09d077e1b872,eufy,us,2026-10-25,1,choose,setup update,broken update,0,0
 aecb75aabf0e223e,arlo,us,2026-11-24,1,blind,broken,broken setup,0,0
 aed8a0b049f5eed7,tapo,my,2026-05-09,1,rest,connection cost update,broken connection update,0,0
 af27d933973c97fb,arlo,gb,2026-06-27,1,blind,slow,broken slow,0,0
+af48a1c51acccd84,ring,au,2026-03-26,2,rest,,broken usability,0,0
 afd0eb6fd63cf8bb,eufy,gb,2026-07-05,2,explore,alerts update usability,alerts update,0,0
 b06e046e9e82d142,arlo,gb,2026-10-28,1,explore,alerts broken cost,alerts broken,0,0
 b0a1bc7efc0be7bc,arlo,gb,2026-06-19,2,rest,usability,,0,1
@@ -657,6 +776,7 @@ b4b55abbdf5e04e1,reolink,au,2026-10-27,1,rest,broken update,broken update,0,0
 b4e727a997fbb2ce,reolink,de,2026-09-08,2,rest,broken usability,usability,0,0
 b515eb5b20109b58,ring,gb,2026-09-21,2,choose,ads cost,ads,0,0
 b5555f9b114049c4,eufy,gb,2026-12-03,2,rest,connection cost,connection usability,0,0
+b5aaa0def6073528,arlo,de,2026-05-21,3,rest,,update usability,0,0
 b5ce6f2fc9767406,eero,us,2026-03-08,3,explore,usability,usability,0,0
 b604fcc82b8f7a46,ring,de,2026-03-19,1,choose,account broken,account,0,0
 b61102145d9dec6f,ring,au,2025-03-22,1,choose,alerts cost,broken cost,0,0
@@ -665,15 +785,20 @@ b72410efe9edaaca,arlo,gb,2026-07-31,1,rest,,connection setup,0,0
 b73fba398ece10a5,reolink,gb,2026-02-09,3,blind,ads setup usability,usability,0,0
 b78a5cb946c3fe80,reolink,de,2026-08-02,1,rest,setup update usability,update,0,0
 b7ff83dc08490629,arlo,au,2026-06-22,1,blind,broken,broken usability,0,0
+b86d8e8f077fada3,eufy,gb,2026-01-17,1,rest,ads usability,ads usability,0,1
 b87051085910cafa,ring,au,2026-04-15,2,rest,account,account usability,0,0
+b8929d52e9c3038e,ring,gb,2026-11-26,1,rest,account,account,0,0
+b8c53491232f89f2,deco,au,2026-02-22,1,rest,broken setup,setup usability,0,0
 b8c9e6eadd21e253,google_home,gb,2025-01-12,1,rest,,,0,0
 b8d92438b17a63b9,google_home,au,2025-11-14,1,blind,usability,broken usability,0,0
 b9351b95d35eaff9,google_home,de,2025-10-24,3,choose,connection update usability,connection update usability,0,0
 b9593cdd5a001f79,arlo,gb,2026-08-06,1,rest,connection,connection setup,0,0
 b9834d7dec87fc17,tapo,my,2025-01-27,2,blind,,broken slow,0,0
 b9967b242fa34f85,reolink,gb,2026-08-05,3,blind,broken update usability,broken update,0,0
+b9a7b2cfa5463078,google_home,us,2026-12-15,1,rest,alerts broken update,broken update,0,0
 b9fb7e8d7ce870f9,google_home,sg,2026-03-10,1,rest,broken,broken,0,0
 ba0649da1691347b,eufy,gb,2025-12-19,1,rest,broken setup,broken setup,0,0
+bb95b08184f71c56,tapo,au,2025-12-28,1,rest,account broken,account broken,0,0
 bba0599bb5b2fdea,tapo,us,2026-11-06,1,blind,alerts broken,broken usability,0,0
 bbd20f1fb9fefedd,ring,de,2025-09-16,1,blind,setup,broken setup slow,0,1
 bc416b030005d69d,arlo,us,2026-12-17,2,rest,,alerts broken connection usability,0,0
@@ -682,6 +807,7 @@ be375939871fd807,eero,au,2026-11-08,1,explore,account update,account update,0,0
 be62ee137459fafe,ring,us,2026-11-17,1,rest,alerts,alerts,0,0
 be672ee2692f6374,arlo,au,2026-07-13,3,rest,alerts broken connection update,connection update,0,0
 be8332ef3a61d32f,deco,us,2026-12-09,3,choose,,,0,0
+be8e48c9815d420c,deco,de,2026-04-26,1,rest,usability,broken usability,0,0
 bea9d04e97926b3c,reolink,au,2025-09-03,3,choose,update,broken update,0,0
 bebfa62052aa166e,google_home,us,2026-12-23,1,rest,usability,usability,0,0
 becc95deb40d0864,deco,de,2026-06-21,1,rest,account setup,account cost setup,0,1
@@ -701,10 +827,15 @@ c206c9f78c6e7de3,deco,gb,2026-07-02,2,rest,connection,connection,0,0
 c24c4689e46444c0,deco,au,2025-05-19,1,rest,usability,broken cost usability,1,1
 c26b4abf16e74ea7,arlo,gb,2026-07-26,1,rest,cost,broken cost,0,0
 c27a66377a84054a,reolink,us,2026-10-10,2,rest,usability,usability,0,0
+c2b061f576e9a4c4,eufy,my,2026-08-08,1,rest,slow update,usability,0,0
 c2ef21d290068b0e,deco,us,2026-12-19,2,blind,ads,ads usability,0,0
 c31e8d70457bd397,tapo,gb,2026-11-25,1,explore,ads broken update,ads broken usability,0,0
+c34440e4aa6e8a09,tapo,sg,2026-08-13,1,rest,broken,broken usability,0,0
+c39c7d01b7ca90be,deco,de,2026-11-29,3,rest,account,account usability,0,0
+c39e060368ca8226,eero,us,2025-07-19,1,rest,connection,connection setup,1,0
 c419e0f7b275e1a5,eufy,de,2025-12-27,1,rest,broken update,broken update,0,0
 c4fd9bb65482bc3f,tapo,de,2026-01-06,1,blind,ads,account ads cost usability,0,0
+c52c39bec69b98bb,tapo,de,2025-10-26,2,rest,,broken,0,0
 c556a4f61d0a9f27,eufy,de,2026-03-08,1,choose,update,broken update,0,0
 c593def04f221cb3,eufy,us,2026-11-21,2,rest,account ads broken usability,ads broken usability,0,0
 c5f478db08f95f73,ring,de,2026-02-17,1,blind,,broken usability,0,0
@@ -712,6 +843,8 @@ c6875bde50ff1823,google_home,de,2026-06-03,1,blind,account update,update,0,1
 c702dd661adceb02,google_home,au,2025-07-13,3,rest,,,0,0
 c72ea72c9cd534e0,eufy,au,2026-12-03,3,rest,broken connection update,connection setup update,0,0
 c743369e93cc2229,tapo,sg,2026-10-01,1,rest,alerts broken update,alerts update,0,0
+c7e2fa16748f615c,google_home,au,2026-03-22,3,rest,connection,connection,0,0
+c8b5e5eb61a0a59a,eufy,de,2026-07-05,1,rest,,setup,0,0
 c97503c77779973f,tapo,sg,2025-04-05,2,choose,,broken,0,1
 c9814aaebf5a49a0,google_home,gb,2026-09-28,1,rest,,,1,0
 c9b82f9a5fc7351c,reolink,de,2026-08-07,1,rest,,update usability,0,0
@@ -731,12 +864,16 @@ cbf7cf888308dc5b,arlo,gb,2026-05-22,1,explore,usability,setup,0,0
 cc353cd0fc8d6854,arlo,us,2026-10-27,1,rest,cost,broken cost,1,1
 ccb079360a4e627f,eufy,gb,2026-06-03,1,explore,alerts connection slow,alerts connection slow,0,0
 ccfba4da49f67ddc,tapo,gb,2026-03-01,2,rest,slow,slow,0,0
+cd50a84d4b422379,eufy,de,2026-04-11,1,rest,broken update,broken update,0,0
 cddd705f42b21381,eufy,gb,2025-12-31,1,blind,cost setup,broken setup,0,0
 ce294217dcf04f2f,google_home,au,2026-02-05,1,explore,usability,usability,0,0
 ce63ccf305f0b3ed,deco,au,2026-01-16,1,rest,broken setup usability,broken usability,0,0
 ce6a8eccf78ed6d9,google_home,us,2026-12-22,1,rest,,,0,0
 cead04b2499c4366,eero,us,2026-12-17,1,rest,setup,setup usability,0,0
 cf4d759583801bfa,reolink,de,2026-09-21,1,rest,broken,broken connection,0,0
+cf916b6bde1c285c,ring,de,2026-05-16,1,rest,cost,cost usability,0,1
+d02ce4ff19ce4149,eero,gb,2026-09-19,1,rest,setup slow,setup slow,0,0
+d043a1e7e94c2278,arlo,gb,2026-07-15,3,rest,slow,alerts,0,0
 d063278744418415,arlo,sg,2026-04-27,1,rest,connection slow,connection slow,0,0
 d069427dc16306b0,deco,au,2026-11-14,3,choose,,usability,0,0
 d0c1f165c0ece5c3,eufy,us,2026-11-15,1,rest,account alerts broken update,broken update,0,0
@@ -746,6 +883,7 @@ d156750f3859cf5f,deco,de,2026-05-11,1,blind,ads,account ads,0,0
 d1d828264e6c8c33,reolink,de,2025-12-24,1,rest,broken update,update,0,0
 d21e270f6e2edec1,google_home,au,2025-05-29,1,rest,broken update usability,broken update,0,0
 d242c660640cca7c,tapo,my,2026-08-25,1,rest,,connection,0,0
+d258eaff37f7dd32,tapo,au,2025-06-20,2,rest,usability,usability,0,0
 d311168a21a3fed4,reolink,au,2026-11-14,1,blind,alerts update,alerts update,0,0
 d3dd364d5a8cd9a4,eufy,gb,2026-09-27,1,blind,slow,cost slow,0,0
 d51ed82e3490c908,eufy,gb,2025-11-08,2,explore,ads,ads usability,1,1
@@ -757,7 +895,9 @@ d6b9961ef70108a2,tapo,au,2026-03-06,2,blind,,broken update,0,0
 d79afaaf7e825054,reolink,gb,2026-07-07,1,blind,connection,connection cost,0,1
 d79c288e1ddc0ecb,google_home,de,2026-11-04,1,blind,,,0,0
 d841df586266a2cf,tapo,us,2026-07-20,2,blind,,,0,0
+d881dfc57dd76985,ring,us,2026-12-20,3,rest,alerts broken,alerts cost,0,0
 d89c3436495f5a5c,tapo,au,2026-11-01,1,rest,update usability,update usability,0,0
+d8f3a47740eaa4f4,reolink,us,2026-12-04,1,rest,update,,0,0
 d93e673ea5e7c2de,eero,gb,2026-11-14,3,blind,cost,cost usability,0,1
 d99fd5d5a99d65b7,eufy,gb,2026-12-18,1,blind,account setup usability,account usability,0,0
 d9b5eff54067feeb,arlo,us,2026-11-20,3,rest,,broken,0,0
@@ -773,15 +913,19 @@ dc3a7b4f83c49987,ring,de,2026-11-19,1,blind,cost update,update usability,0,0
 dc3b447645b5d2ae,reolink,au,2025-11-30,1,rest,usability,,0,1
 dcaba692ca35d7de,ring,au,2025-01-25,1,choose,cost,ads cost,0,0
 dcc0937e633e8046,arlo,gb,2026-05-22,3,blind,,,0,0
+dcc585ca421c89f3,google_home,au,2025-03-24,1,rest,connection update,connection usability,0,1
 dce6f46698e53beb,ring,gb,2026-05-03,2,blind,cost slow,cost usability,0,0
 dd1ad3762a634067,arlo,gb,2026-08-06,1,rest,broken update,update usability,0,0
 dd4dce199ff07a9d,ring,us,2026-12-11,2,rest,update,alerts broken update,0,0
+dd4f9929ae443d3e,google_home,au,2026-01-19,1,rest,usability,broken update,0,0
 dd578a0674cd7457,eufy,gb,2026-10-27,1,rest,slow,slow usability,0,1
+dd84a68cf20a3643,eufy,au,2026-11-01,2,rest,update,broken update,0,0
 ddc299f4e7ebb2cb,arlo,au,2026-12-13,1,rest,ads,,0,0
 ddc6f38180512e7a,ring,de,2026-05-29,1,rest,,broken usability,0,0
 de0f88b229549c4f,arlo,au,2026-10-16,2,rest,alerts,broken usability,0,0
 df2d1474f1741ff4,eero,gb,2025-07-04,1,rest,setup,setup usability,0,0
 df6f1bdae5bbc3b5,arlo,gb,2026-07-09,2,blind,,usability,0,1
+df919671df66e64e,reolink,de,2026-08-10,1,rest,usability,usability,0,0
 dfa191e04737b27b,ring,au,2026-04-02,1,blind,slow,slow usability,0,0
 dfb37c2a184dbdf7,eufy,us,2026-10-29,3,choose,slow update,broken slow update,0,0
 dfca0c2bde67bb69,eero,us,2026-12-26,1,rest,,setup,0,0
@@ -791,11 +935,14 @@ e052ab3357876e93,ring,gb,2026-11-08,1,blind,,,0,0
 e08c9a2533aa37b7,tapo,my,2025-12-04,1,blind,,cost usability,0,1
 e10da402d9c5d6c1,reolink,au,2026-03-21,1,blind,broken,broken setup,0,1
 e197c86fa67a5d54,tapo,de,2025-09-05,1,rest,,,0,0
+e1a8f84348ffbde3,arlo,gb,2026-07-29,1,rest,update,account connection update,0,0
 e1caa7afde5ee995,arlo,au,2026-12-12,1,blind,cost,usability,0,0
 e20fb0838c934967,google_home,sg,2025-05-29,1,rest,broken,broken usability,0,0
 e21a92d5b7558028,arlo,au,2026-09-20,2,blind,broken connection,connection,0,0
 e21f799ede15b854,deco,sg,2026-11-19,1,rest,update,update usability,0,0
+e25af4bc8dab41ea,eufy,de,2026-01-22,2,rest,,alerts connection,0,0
 e2974ba345644050,eufy,gb,2026-12-17,1,explore,setup,broken setup,1,1
+e2abe13b48f2b80c,ring,au,2025-05-08,1,rest,update,broken update,0,1
 e2c8251f666bcd23,eufy,de,2026-02-03,1,explore,ads,ads cost,0,1
 e2cb4b39aea691df,tapo,au,2026-02-26,1,choose,update usability,setup usability,0,0
 e31270b62a636d42,reolink,gb,2026-08-16,3,rest,slow update,update usability,0,0
@@ -805,16 +952,20 @@ e483e78c8313b6bc,eufy,us,2026-09-20,1,rest,broken,broken usability,0,0
 e4d145a50866c3e1,eero,de,2025-03-12,1,rest,broken connection update,broken update,0,0
 e543ded65d2c024f,eufy,au,2025-08-30,3,blind,,usability,0,0
 e55b408aaa428d39,arlo,au,2026-06-14,1,explore,,broken,0,0
+e59c1e56ad7d83c6,reolink,gb,2026-08-26,2,rest,update,broken update usability,0,0
 e5ad7c38f10df9ca,eufy,us,2026-12-16,2,rest,broken update,broken update,0,0
+e5e4f708e07a59a2,google_home,au,2025-03-02,1,rest,,broken usability,0,0
 e63a3529a7fdc52d,ring,us,2026-12-10,1,rest,update usability,update usability,0,0
 e64501a37fab15ae,eufy,de,2026-03-29,1,explore,broken update,broken update,0,0
 e663f90d5d241d2b,reolink,de,2026-07-31,1,rest,update,update usability,0,0
 e66be5918cc8ff8e,google_home,gb,2025-03-29,1,choose,broken,account broken,0,0
+e6a1b4acf9ed5dde,eufy,de,2026-04-03,2,rest,alerts slow usability,usability,0,0
 e7132e6e098d5ea8,eero,us,2026-02-20,1,explore,account update,account update,0,0
 e7bba3f0ae07b28b,ring,us,2026-11-14,1,rest,,cost usability,0,0
 e7ee33bf3b9cc880,tapo,us,2026-07-25,1,rest,,,0,0
 e809b25bc8b3be98,google_home,us,2026-12-20,1,blind,broken,usability,0,0
 e837750293150294,reolink,de,2026-09-15,1,choose,,ads cost,0,0
+e8384ce56b2d2417,reolink,gb,2026-11-29,1,rest,broken connection slow update,broken update usability,0,0
 e84c5e03dfc72a49,reolink,au,2026-05-23,1,rest,alerts setup update,broken update,0,0
 e857d534b91e12ee,google_home,de,2026-12-09,1,blind,,,0,0
 e8a726e366a27f6a,google_home,au,2025-07-05,1,blind,,,0,0
@@ -833,25 +984,36 @@ ec001d911d8604fc,tapo,au,2026-12-22,1,choose,ads setup,ads,0,0
 ec3a949f6c26ad0e,eufy,gb,2025-11-12,1,rest,broken,account broken,0,0
 ecb2da05202f27ab,eufy,au,2026-11-05,1,rest,,cost usability,0,0
 ece903095a0f831c,ring,us,2026-12-21,1,explore,usability,usability,0,0
+ecfda2eae5d1c7d7,eufy,gb,2026-05-07,1,rest,update,broken update,0,0
 ed2426ef19695b93,arlo,sg,2025-08-09,1,choose,broken slow update,broken slow update,0,0
 ed396c4a97d2f963,arlo,us,2026-10-07,1,rest,broken,broken usability,0,1
 ed65f9215c0595e4,eufy,au,2026-11-19,2,rest,,connection usability,0,0
+ed933f56ec88e07e,arlo,us,2026-12-15,1,rest,alerts broken cost,broken cost,0,1
+edd97f9cb50fa6b8,eufy,sg,2026-04-23,1,rest,usability,broken cost slow,1,0
+ede688762cc1cc09,ring,sg,2025-11-17,1,rest,broken slow,connection setup,0,0
 edf6d1a923b76c64,deco,my,2025-11-12,1,blind,broken connection setup update,setup update,0,0
 ee9826571acc8c57,google_home,us,2026-12-19,1,rest,,usability,0,1
 eeca92a02edf8e17,ring,us,2026-12-06,1,choose,account,account,0,0
+ef02de0aec4c7ca0,tapo,my,2025-12-18,1,rest,broken,broken slow,0,0
 ef638f6d5c96f0ff,deco,de,2026-11-30,1,choose,broken update,broken update,0,0
 f01db59b95ec2f0c,eufy,us,2026-10-25,1,rest,ads,ads cost usability,0,1
 f0234e2924c6dfc9,tapo,de,2025-11-12,1,blind,,,0,0
 f05d92e7b456d07e,ring,de,2026-05-03,1,rest,,cost,0,0
+f0614007ab5fdbcd,arlo,au,2026-08-05,1,rest,broken connection,broken connection,0,0
+f064791e6e53883f,tapo,de,2025-11-02,1,rest,connection update,connection cost setup usability,0,1
 f18884e2a24500f0,reolink,au,2026-02-13,1,rest,update,update usability,0,1
 f18ab69eb4338d9b,reolink,au,2025-03-29,1,rest,setup update usability,broken connection cost setup usability,0,0
 f1add2ab5ef403c9,google_home,us,2026-12-22,1,blind,connection,account connection,0,0
 f1b5ea7e108230df,google_home,gb,2026-02-21,2,explore,account connection,connection usability,0,0
+f1d15638fb7ac512,tapo,my,2026-11-27,1,rest,,usability,0,0
 f20b0e04dfbad6c8,arlo,gb,2026-06-17,2,rest,update usability,alerts update usability,0,0
+f238f018385872b2,eufy,us,2026-12-24,3,rest,broken update,broken slow update,0,0
 f23f858852681071,arlo,gb,2026-11-27,1,rest,,account broken,0,0
 f316e52bd8c98033,google_home,au,2025-03-10,1,rest,setup,connection setup,0,0
+f33a2b44ecda7ac4,eufy,us,2026-11-18,1,rest,slow update,connection slow,0,0
 f41f335be2be1837,tapo,us,2026-10-24,1,rest,cost update,account cost,0,0
 f42e72a21790806f,google_home,gb,2026-02-11,3,rest,broken,broken setup,0,1
+f47318baae3535ee,eero,de,2026-06-01,2,rest,connection update,connection update,0,0
 f47867dab93d12b8,eufy,sg,2026-12-06,1,choose,broken update,account update,0,0
 f5047ed11f03f666,ring,gb,2026-07-03,2,blind,alerts,alerts,0,0
 f504efdc7bf022b6,google_home,gb,2025-11-13,1,explore,slow,broken slow,0,0
@@ -859,15 +1021,19 @@ f5234124adcaba03,eufy,gb,2026-05-18,2,choose,broken connection,broken update usa
 f53cea2791d9c059,eufy,gb,2026-06-10,1,rest,broken,broken cost usability,0,1
 f54a93e92f142dfe,tapo,au,2025-04-28,2,choose,ads,ads usability,0,0
 f5690adbc3fac9de,reolink,us,2026-07-20,2,choose,alerts broken update,broken update usability,0,0
+f68a11ba8d536e80,google_home,us,2026-12-22,1,rest,update,usability,0,0
 f6b2970cb0615f86,google_home,us,2026-12-23,1,rest,alerts broken slow,broken slow usability,0,1
 f6bc25b08fe78c20,google_home,de,2025-06-08,1,choose,account setup,,0,0
 f8818aabd2ecf21b,google_home,gb,2026-11-10,2,rest,update,account,0,0
 f91e002714775b2b,tapo,gb,2026-03-21,1,explore,broken,broken setup,0,0
 f93c5b947ea19c47,deco,gb,2026-12-11,2,rest,connection,connection cost usability,1,1
+f9a54bb745def8b1,arlo,au,2026-05-10,1,rest,ads,account ads,0,0
+f9f86613bc70769c,ring,us,2026-12-06,1,rest,,alerts,0,0
 fa218b4ac2da9962,ring,de,2025-09-25,1,choose,setup,setup,0,0
 fa261202e70362ef,google_home,au,2025-07-30,3,rest,,slow,0,0
 fa496372ab9ebec2,eero,us,2026-03-11,1,blind,broken,,0,0
 faf052c084c55d2a,deco,gb,2026-11-05,1,rest,ads alerts,ads,0,0
+fb01acf8b94bd7fd,reolink,us,2026-10-26,1,rest,broken update,broken connection update,0,0
 fb281f35c8608545,tapo,sg,2026-08-07,2,rest,slow,broken slow,0,0
 fb42f1e562e7bedb,reolink,gb,2026-11-21,2,blind,update usability,broken update usability,0,0
 fb4bfcf728eda5f1,ring,de,2025-12-28,2,rest,cost,ads cost,0,0
@@ -884,8 +1050,13 @@ fd1023a64ffa98fc,deco,au,2026-08-11,3,rest,account broken usability,usability,0,
 fd13dfc3f54daf3e,eufy,us,2026-11-20,2,choose,broken update,alerts broken update,0,0
 fd69c17ce4c39b4a,ring,gb,2026-06-13,2,blind,connection,connection setup,0,0
 fe459c1b857252d3,reolink,au,2026-10-26,1,rest,broken update,broken update,0,0
+fe7e19c116c5472f,eero,au,2025-12-12,3,rest,,broken usability,0,0
 fef1280db0318015,reolink,de,2026-08-05,1,explore,update usability,broken update,0,0
+ff1da3051b7ecf96,ring,us,2026-12-22,1,rest,account usability,account ads cost,0,0
+ff52220ff99b9454,tapo,au,2025-01-16,1,rest,connection,connection,0,0
+ff536c0eb8970719,ring,au,2025-01-12,1,rest,account,account,0,0
 ff555916ebf0d280,reolink,au,2026-11-15,1,rest,connection update,connection update,0,0
+ff9b311703903324,eufy,de,2026-12-18,1,rest,usability,usability,0,0
 ffe31e0d57c2283e,arlo,de,2026-08-18,1,choose,cost update,broken update,0,1
 fff3c9512c349d3a,arlo,us,2026-10-03,1,rest,alerts cost,broken cost,0,0
 fff7a71dff2f762d,tapo,my,2025-02-08,3,rest,,usability,0,0

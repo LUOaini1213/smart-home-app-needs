@@ -1,6 +1,6 @@
 # 智能家居应用的低分评论，变成「先改哪几件」
 
-读 {{n_apps}} 款智能家居、安防摄像头和家用路由器应用（{{apps}}）在 {{n_countries}} 个国家的 {{n}} 条低分公开评论，分成 {{n_cats}} 类问题，排出先做哪几件，并把第一件写成一页产品需求。提到最多的是「{{share1}}」（{{share1_v}}）；综合多少人提、多严重、各国是否一致，排第一的是「{{first}}」。最大的局限：写评论的只是少数人，而且{{blind_short}}
+读 {{n_apps}} 款智能家居、安防摄像头和家用路由器应用（{{apps}}）在 {{n_countries}} 个国家的 {{n}} 条低分公开评论，分成 {{n_cats}} 类问题，排出先做哪几件，并把第一件写成一页产品需求。{{lead}}。{{close_words}}最大的局限：写评论的只是少数人，而且{{blind_short}}
 
 | 想看什么 | 在哪里 |
 |---|---|
@@ -54,7 +54,7 @@ python scripts/reproduce.py           # 从仓库里的标签重算全部结果�
 - 写评论的只是少数人，占比是「占低分评论的百分之几」，不能当成「多少用户有这个问题」。
 - 挑选用的标准答案是 AI 助手标的，AI 助手和大模型可能错在相似的地方。
 - 商店里的评论多半在说应用，画质、电池这些硬件问题会少报。
-- 占比按 {{choose_n}} 条标准答案修正过。条数少的类，修正数本身也不准，所以误差范围比较宽。
+- 占比按有标准答案的 {{fixed_n}} 条评论修正过。条数少的类，修正数本身也不准，所以误差范围比较宽。
 - 订阅源常返回空页，有几页一直没取到；有的应用在新加坡、马来西亚几乎没有评论。
 
 ## 用了什么现成的
@@ -69,4 +69,4 @@ python scripts/reproduce.py           # 从仓库里的标签重算全部结果�
 
 ## English summary
 
-{{n}} public one-to-three-star App Store reviews of {{n_apps}} smart home, security camera and router apps in {{n_countries}} countries, sorted into {{n_cats}} problem types and turned into a ranked list of what to fix first, a one-page product requirement and an offline web page. Shares are of low-star reviews, not of all users, and come with 95% intervals; cells with fewer than {{min_n}} reviews are not judged. Countries are compared within the same app. A keyword list and a 4B model on a laptop were compared under a rule fixed in advance; reference labels were made by an AI assistant. No review text is stored in this repository. Personal study project, not affiliated with any of the apps or with Apple.
+{{n}} public one-to-three-star App Store reviews of {{n_apps}} smart home, security camera and router apps in {{n_countries}} countries, sorted into {{n_cats}} problem types and turned into a ranked list of what to fix first, a one-page product requirement and an offline web page. Shares are of low-star reviews, not of all users; they are corrected for the measured classification error and come with 95% intervals; cells with fewer than {{min_n}} reviews are not judged. Countries are compared within the same app. A keyword list and a 4B model on a laptop were compared under a rule fixed in advance; reference labels were made by an AI assistant. No review text is stored in this repository. Personal study project, not affiliated with any of the apps or with Apple.

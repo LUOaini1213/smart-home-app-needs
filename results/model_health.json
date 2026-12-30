@@ -1,9 +1,9 @@
 {
- "reviews": 890,
+ "reviews": 1061,
  "no_result": 0,
  "bad_format": 0,
- "quotes": 1645,
- "quotes_not_found": 32,
- "cut": 17,
- "median_seconds": 3.52
+ "quotes": 1970,
+ "quotes_not_found": 36,
+ "cut": 20,
+ "median_seconds": 3.49
 }
