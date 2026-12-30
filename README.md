@@ -54,7 +54,7 @@ python -m pytest                      # 测试，不联网，不用大模型
 python scripts/reproduce.py           # 从仓库里的标签重算全部结果、说明和网页
 ```
 
-从头来一遍要先取评论（取到的会是新的评论，数字会不同）：`scripts/fetch_reviews.py`，`scripts/split.py`，`scripts/run_llm.py`（要本机装 Ollama），`scripts/make_labels.py`，再运行 `scripts/reproduce.py`。大模型在 4 GB 显存的笔记本上，每条评论约 3.49 秒。
+从头来一遍要先取评论（取到的会是新的评论，数字会不同）：`scripts/fetch_reviews.py`，`scripts/split.py`，`scripts/run_llm.py`（要本机装 Ollama），`scripts/make_labels.py`，再运行 `scripts/reproduce.py`。大模型在 4 GB 显存的笔记本上，每条评论约 3.5 秒。
 
 盲标完成以后算分，一条命令：`python scripts/score.py blind --labels 标好的文件.jsonl --by "谁标的"`。
 
@@ -64,7 +64,7 @@ python scripts/reproduce.py           # 从仓库里的标签重算全部结果�
 - 挑选用的标准答案是 AI 助手标的，AI 助手和大模型可能错在相似的地方。
 - 商店里的评论多半在说应用，画质、电池这些硬件问题会少报。
 - 占比按有标准答案的 150 条评论修正过。条数少的类，修正数本身也不准，所以误差范围比较宽。
-- 订阅源常返回空页，有几页一直没取到；有的应用在新加坡、马来西亚几乎没有评论。
+- 订阅源常返回空页，有不少页一直没取到；有的应用在新加坡、马来西亚一条也没有，分不清是真没有还是没取到。
 
 ## 用了什么现成的
 

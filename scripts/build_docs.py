@@ -228,7 +228,7 @@ def facts(d: dict) -> dict:
     m = d["mutation"]
     f |= {"planted": m["planted"] if m else 0, "caught": m["caught"] if m else 0}
     h = d["model_health"] or {}
-    f |= {"quotes": h.get("quotes", 0), "quotes_bad": h.get("quotes_not_found", 0), "model_seconds": h.get("median_seconds", 0), "model_reviews": h.get("reviews", 0)}
+    f |= {"quotes": h.get("quotes", 0), "quotes_bad": h.get("quotes_not_found", 0), "model_seconds": f"{h.get('median_seconds', 0):.1f}", "model_reviews": h.get("reviews", 0)}
     o = d["priority_other_method"]
     if o:
         c1 = o["orders"]["main"]
