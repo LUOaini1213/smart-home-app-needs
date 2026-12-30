@@ -3,6 +3,7 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,12 +141,17 @@ def rank_words(d: dict) -> str:
     first = o["main"][0]
     other = [f"「{HOW_NAME[h]}」时第一是「{cats[v[0]]['name']}」" for h, v in o.items() if v[0] != first]
     one = "换另外四套权重，第一名都不变" if not other else f"换权重以后第一名会变：{'，'.join(other)}；其余几套第一名不变"
+    return f"{one}。{stable_words(d)}"
+
+
+def stable_words(d: dict) -> str:
+    """哪几类换了权重也在前五，第五名稳不稳。"""
+    o, cats = d["priority"]["orders"], d["cats"]
     always = [c for c in o["main"][:5] if all(c in v[:5] for v in o.values())]
-    lost = [c for c in o["main"][:5] if c not in always]
-    two = "前五名都是同样五类" if not lost else f"每套权重都进前五的有 {len(always)} 类：{''.join('「' + cats[c]['name'] + '」' for c in always)}"
+    two = "换权重，前五名都是同样五类" if len(always) == 5 else f"换权重也都进前五的有 {len(always)} 类：{''.join('「' + cats[c]['name'] + '」' for c in always)}"
     fifth = next((r for r in d["priority"].get("table", []) if r["cat"] == o["main"][4]), None)
     three = f"第五名「{cats[fifth['cat']]['name']}」不稳：重抽 1,000 次，只有 {pct(fifth['p_top5'])} 进前五。" if fifth and fifth["p_top5"] < 0.8 else ""
-    return f"{one}。{two}。{three}"
+    return f"{two}。{three}"
 
 
 def raw_words(d: dict) -> str:
@@ -160,57 +166,109 @@ def raw_words(d: dict) -> str:
             f"程序数的不准：它每说 10 条，按标准答案「{cats[x]['name']}」该有 {f[x] * 10:.1f} 条，「{cats[y]['name']}」该有 {f[y] * 10:.1f} 条。")
 
 
-def close_words(d: dict) -> str:
-    """开头用的一句话：第一名稳不稳。"""
-    p, cats = d["priority"], d["cats"]
+TIE = 5      # 两类的先后分相差不到 5 分，当并列（跑完全部评论之前写在设计稿改动记录第 16 条）
+
+
+def top_two(d: dict) -> tuple[str, str, float]:
+    """第一、第二名是谁，差几分。"""
+    p = d["priority"]
+    t = {r["cat"]: r["score"] for r in p["table"]}
     x, y = p["orders"]["main"][:2]
-    flips = [HOW_NAME[h] for h, v in p["orders"].items() if v[0] != x]
-    flips += [f"去掉{d['cfg']['countries'][c]}的评论" for c, v in p["first_without_country"].items() if v != x]
-    flips += ["不修正程序分错的部分"] if p["raw_order"][0] != x else []
-    if not flips:
-        return "换四套权重、去掉任何一个国家、修不修正程序分错的部分，第一名都不变。"
-    return f"它和「{cats[y]['name']}」咬得很紧，要当并列看：{'，或者'.join(flips)}，第一名就会换。"
+    return x, y, t[x] - t[y]
+
+
+def chosen(d: dict) -> str:
+    """产品需求先写哪一类：分差够大就写第一名；并列时写打 1 星更多的那类，只看标准答案。"""
+    x, y, gap = top_two(d)
+    one = d["priority"]["hand_only"]["one_star"]
+    return y if gap < TIE and one[y] > one[x] else x
+
+
+def way_name(d: dict, how: str) -> str:
+    kind, _, x = how.partition(":")
+    if kind == "weights":
+        return HOW_NAME[x] if x == "main" else "换权重：" + HOW_NAME[x]
+    if kind == "without":
+        return f"去掉{d['cfg']['countries'][x]}的 {d['shares']['by_country'][x]['n']} 条"
+    other = METHOD_NAME["model" if d["priority"]["method"] == "rules" else "rules"]
+    return {"raw": "不修正程序分错的部分", "no_agree": "去掉「各国一不一致」这一项", "big_only": "只看够 100 条的国家",
+            "hand_only": f"不用程序，只拿 {d['priority'].get('hand_only', {}).get('n')} 条标准答案", "other_method": f"换成{other}来分类"}[kind]
+
+
+def first_words(d: dict) -> str:
+    """换各种排法，第一名是谁，各有几种。"""
+    by, cats = d["priority"]["first_by"], d["cats"]
+    n = Counter(by.values()).most_common()
+    if len(n) == 1:
+        return f"一共试了 {len(by)} 种排法，第一名都是「{cats[n[0][0]]['name']}」。"
+    return (f"一共试了 {len(by)} 种排法（换权重、去掉一个国家、换分类办法、只用标准答案等），" + "，".join(f"{k} 种第一名是「{cats[c]['name']}」" for c, k in n)
+            + ("，没有第三种结果。" if len(n) == 2 else "。"))
 
 
 def check_words(d: dict) -> str:
-    """第一名靠不靠得住：和第二名差几分、重抽几成排第一、去掉一个国家变不变、只用标准答案排是谁。"""
-    p, cats, names = d["priority"], d["cats"], d["cfg"]["countries"]
-    x, y = p["orders"]["main"][:2]
-    t = {r["cat"]: r for r in p["table"]}
-    out = f"「{cats[x]['name']}」比「{cats[y]['name']}」只高 {t[x]['score'] - t[y]['score']:.0f} 分，重抽 1,000 次有 {pct(t[x]['p_first'])} 排第一。"
-    moved = [(c, v) for c, v in p["first_without_country"].items() if v != x]
-    out += "".join(f"把{names[c]}的 {d['shares']['by_country'][c]['n']} 条拿掉再排，第一名就换成「{cats[v]['name']}」。" for c, v in moved) or "去掉任何一个国家，第一名都不变。"
-    h = p["hand_only"]
-    won = [w for w in h["orders"].values() if w[0] == x]
-    out += f"不用程序、只拿 {h['n']} 条标准答案来排，" + ("五套权重第一名都是" if len(won) == len(h["orders"]) else f"五套权重里有 {len(won)} 套第一名是") + f"「{cats[x]['name']}」。"
-    return out
+    """第一名靠不靠得住：和第二名差几分，重抽几成排第一，换排法变不变。"""
+    p, cats = d["priority"], d["cats"]
+    x, y, gap = top_two(d)
+    boot = next(r["p_first"] for r in p["table"] if r["cat"] == x)
+    return (f"「{cats[x]['name']}」比「{cats[y]['name']}」" + (f"只高 {gap:.0f} 分，几乎并列" if gap < TIE else f"高 {gap:.0f} 分") + f"；重抽 1,000 次，有 {pct(boot)} 排第一。{first_words(d)}")
+
+
+def check_brief(d: dict) -> str:
+    """同一件事的短说法，给说明和产品需求用。"""
+    x, y, gap = top_two(d)
+    cats = d["cats"]
+    return (f"「{cats[x]['name']}」和「{cats[y]['name']}」几乎并列，先后分只差 {gap:.0f} 分。" if gap < TIE else f"「{cats[x]['name']}」比第二名「{cats[y]['name']}」高 {gap:.0f} 分。") + first_words(d)
 
 
 def tie_reason(d: dict) -> str:
-    """和第二名差不多并列，凭什么先写第一名。只用标准答案里的数。"""
-    p, cats = d["priority"], d["cats"]
-    x, y = p["orders"]["main"][:2]
-    a, b = p["hand_only"]["one_star"][x], p["hand_only"]["one_star"][y]
-    if a <= b:
+    """并列的时候，凭什么先写这一类。只用标准答案里的数。"""
+    x, y, gap = top_two(d)
+    cats, one, c = d["cats"], d["priority"]["hand_only"]["one_star"], chosen(d)
+    o = y if c == x else x
+    if gap >= TIE or one[c] <= one[o]:
         return ""
-    return f"先写「{cats[x]['name']}」，是因为提到它的评论打 1 星的更多：标准答案里是 {pct(a)}，提到「{cats[y]['name']}」的是 {pct(b)}。"
+    return f"需求先写「{cats[c]['name']}」，因为提到它的评论打 1 星的更多：标准答案里是 {pct(one[c])}，提到「{cats[o]['name']}」的是 {pct(one[o])}。"
+
+
+def lead_words(d: dict) -> str:
+    """说明开头第二句：先做哪件。"""
+    x, y, gap = top_two(d)
+    cats, a = d["cats"], d["shares"]["all"]["cats"]
+    if gap >= TIE:
+        return f"最该先做的是「{cats[x]['name']}」，{pct(a[x]['share'])} 的低分评论提到它。"
+    return (f"最该先做的有两件，几乎并列：「{cats[x]['name']}」（{pct(a[x]['share'])} 的低分评论提到）和「{cats[y]['name']}」（{pct(a[y]['share'])}）；"
+            f"需求先写「{cats[chosen(d)]['name']}」，因为它惹来的 1 星更多。")
 
 
 def signed3(x) -> str:
     return f"{x:+.3f}".replace("-", "−")
 
 
-def blind_words(d: dict, full: bool = True) -> str:
-    """盲标的结果。差距离事先定的线很近的时候，要说出来。full 是 False 时不列每一类的分。"""
+def near_line(b: dict) -> bool:
+    """盲标上的差距是不是刚好在事先定的线旁边。"""
+    return abs(b["diff"] - 0.05) < 0.02 or abs(b["diff_ci"][0]) < 0.02
+
+
+def blind_words(d: dict) -> str:
+    """盲标的结果，写在 docs/results.md。差距离事先定的线很近的时候，要说出来。"""
     b, cats = d["accuracy_blind"], d["cats"]
-    line = abs(b["diff"] - 0.05) < 0.02 or abs(b["diff_ci"][0]) < 0.02
-    near = "离事先定的线（高出 0.05，区间不包含 0）很近，只能说大模型略好。" if line else ""
+    near = "离事先定的线（高出 0.05，区间不包含 0）很近，只能说大模型略好。" if near_line(b) else ""
     weak = "、".join(f"「{cats[c]['name']}」" for c in b[b["pick"]]["weak"]) or "没有"
     v = b["leaving"][b["pick"]]
-    head = (f"另外留了 {b['n']} 条开发时从没打开过的评论，由{b['labelled_by']}盲标：关键词规则 {b['rules']['macro_f1']:.2f}，本机大模型 {b['model']['macro_f1']:.2f}，"
+    return (f"另外留了 {b['n']} 条开发时从没打开过的评论，由{b['labelled_by']}盲标：关键词规则 {b['rules']['macro_f1']:.2f}，本机大模型 {b['model']['macro_f1']:.2f}，"
             f"差 {signed3(b['diff'])}（95% 区间 {signed3(b['diff_ci'][0])} 到 {signed3(b['diff_ci'][1])}）。按事先写好的规则，该用{METHOD_NAME[b['pick']]}。{near}\n\n"
-            + accuracy_table(d, "blind"))
-    return head if not full else (head + "\n\n" + label_table(d, "blind") + f"\n\n这 {b['n']} 条里，{METHOD_NAME[b['pick']]}查全或查准不到 60%、要先读原文再用的类：{weak}。「说要走」标准答案有 {v['n_gold']} 条，它说有 {v['n_pred']} 条，对上 {v['tp']} 条。")
+            + accuracy_table(d, "blind") + "\n\n" + label_table(d, "blind")
+            + f"\n\n这 {b['n']} 条里，{METHOD_NAME[b['pick']]}查全或查准不到 60%、要先读原文再用的类：{weak}。「说要走」标准答案有 {v['n_gold']} 条，它说有 {v['n_pred']} 条，对上 {v['tp']} 条。")
+
+
+def accuracy_brief(d: dict) -> str:
+    """说明里只放一张小表，细节去 docs/results.md 看。"""
+    a, b = d["accuracy_choose"], d["accuracy_blind"]
+    parts = [(f"挑选用的 {a['n']} 条", a)] + ([(f"开发时没打开过的 {b['n']} 条", b)] if b else [])
+    table = md_table(["做法", *[x for x, _ in parts]], [[METHOD_NAME[m], *[f"{y[m]['macro_f1']:.2f}" for _, y in parts]] for m in ("rules", "model")])
+    last = parts[-1][1]
+    size = "只好一点" if b and near_line(b) else "明显更好"
+    return table + ("\n\n" + f"本机大模型{size}，按事先写好的规则用它。" if last["pick"] == "model" else "\n\n本机大模型没有好到该换的程度，按事先写好的规则用关键词。")
 
 
 def facts(d: dict) -> dict:
@@ -218,6 +276,7 @@ def facts(d: dict) -> dict:
     method, top = p["method"], top_rows(d)
     names = {k: v["name"] for k, v in d["cfg"]["apps"].items()}
     first = top[0]
+    req = next(r for r in p["table"] if r["cat"] == chosen(d))
     share = lambda c: s["all"]["cats"][c]       # noqa: E731
     by_share = sorted(cats, key=lambda c: -share(c)["share"])
     f = {
@@ -233,7 +292,11 @@ def facts(d: dict) -> dict:
         "share1": cats[by_share[0]]["name"], "share1_v": pct(share(by_share[0])["share"]),
         "share2": cats[by_share[1]]["name"], "share2_v": pct(share(by_share[1])["share"]),
         "share3": cats[by_share[2]]["name"], "share3_v": pct(share(by_share[2])["share"]),
-        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "close_words": close_words(d), "check_words": check_words(d), "tie_reason": tie_reason(d), "fixed_n": sum(d[f"accuracy_{x}"]["n"] for x in s["fixed_on"]), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
+        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "check_words": check_words(d), "check_brief": check_brief(d), "first_words": first_words(d), "stable_words": stable_words(d), "tie_reason": tie_reason(d), "lead": lead_words(d),
+        "req": cats[req["cat"]]["name"], "req_n": req["n"], "req_share": pct(req["share"]), "req_one": pct(req["one_star"]), "req_place": p["orders"]["main"].index(req["cat"]) + 1,
+        "first_by": md_table(["排法", "第一名", "什么时候定的"], [[way_name(d, h), cats[c]["name"], "看评论之前" if h.startswith("weights:") else "看过结果以后"] for h, c in p["first_by"].items()]),
+        "de_n": s["factor_by_language"]["n_de"], "de_factor": f"{s['factor_by_language']['de'][req['cat']]:.2f}", "other_factor": f"{s['factor_by_language']['other'][req['cat']]:.2f}",
+        "fixed_n": sum(d[f"accuracy_{x}"]["n"] for x in s["fixed_on"]), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
         "corrected": md_table(["问题", "程序数出来的占比", "修正数", "修正以后的占比（95% 范围）"],
                               [[v["name"], pct(share(c)["raw"]), f"{s['factor'][c]:.2f}", f"{pct(share(c)['share'])}（{pct(share(c)['lo'])} 到 {pct(share(c)['hi'])}）"] for c, v in cats.items()]),
         "judged": "、".join(d["cfg"]["countries"][c] for c in p["judged_countries"]), "n_judged": len(p["judged_countries"]),
@@ -261,12 +324,10 @@ def facts(d: dict) -> dict:
     }
     brk = store.read_json(ROOT / "data" / "first_problem_breakdown.json")
     core = sum(x["n"] for x in brk["kinds"] if x["id"] in ("A", "B", "C"))
-    f |= {"before_n": len(brk["worked_before"]["keys"]), "long_n": len(brk["said_how_long"]["keys"]), "core_n": core, "core_share": pct(core / brk["read"]), "broken_read": brk["read"], "both_share": pct(p["first_with_update"]), "update_share": pct(share("update")["share"]),
+    f |= {"before_n": len(brk["worked_before"]["keys"]), "long_n": len(brk["said_how_long"]["keys"]), "core_n": core, "core_share": pct(core / brk["read"]), "broken_read": brk["read"], "both_share": pct(p["with_update"][req["cat"]]), "update_share": pct(share("update")["share"]),
           "broken_table": md_table(["坏的是什么", "条数", "占这类"], [[x["name"], x["n"], pct(x["n"] / brk["read"])] for x in brk["kinds"]]),
           "country_note": country_note(d)}
     f["used_words"] = "全部用上了。" if s["all"]["n"] == cells["sampled"] else f"大模型跑得慢，按抽样时打乱的次序用了前 {s['all']['n']} 条。"
-    f["lead"] = (f"提到最多、综合排下来也是第一的，是「{f['first']}」（{f['first_share']}）" if by_share[0] == first["cat"] else
-                 f"提到最多的是「{f['share1']}」（{f['share1_v']}）；综合多少人提、多严重、各国是否一致，排第一的是「{f['first']}」")
     n_big = sum(b["enough"] for b in s["by_cell"].values())
     f |= {"cells_enough": n_big, "cells_all": len(s["by_cell"])}
     m = d["mutation"]
@@ -280,12 +341,13 @@ def facts(d: dict) -> dict:
         f["other_words"] = (f"换成{f['other_method']}来分类再排一遍，第一名{'也是' if c1[0] == first['cat'] else '变成'}「{cats[c1[0]]['name']}」，前五名里有 {same} 类相同。")
     else:
         f["other_words"] = f"没有用{f['other_method']}把全部评论再跑一遍，所以不知道换了分类办法先后会不会变。"
+    f["accuracy_brief"] = accuracy_brief(d)
     b = d["accuracy_blind"]
     if b:
-        f["blind"], f["blind_brief"] = blind_words(d), blind_words(d, full=False)
+        f["blind"] = blind_words(d)
         f["blind_short"] = f"开发时没打开过的 {b['n']} 条评论上，{METHOD_NAME[method]}的准确分（宏平均 F1，0 到 1，越高越准）是 {b[method]['macro_f1']:.2f}，标准答案由{b['labelled_by']}标。"
     else:
-        f["blind"] = f["blind_brief"] = "另外留了 200 条开发时从没打开过的评论，等别人盲标。标完以前，不能说准确率是多少。"
+        f["blind"] = "另外留了 200 条开发时从没打开过的评论，等别人盲标。标完以前，不能说准确率是多少。"
         f["blind_short"] = "准确率还没有定论：另外留了 200 条从没打开过的评论，等别人盲标完再算。"
     return f
 

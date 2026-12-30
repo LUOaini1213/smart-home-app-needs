@@ -12,6 +12,7 @@ from shn import rank, stats, store  # noqa: E402
 
 
 REPS = 1000
+BIG = 100       # 只看够这么多条的国家，再排一遍
 
 
 def checked(rows, cats, method) -> tuple[np.ndarray, np.ndarray, list]:
@@ -70,6 +71,28 @@ def without_each_country(L, stars, leaving, country, judged, min_n, fac) -> dict
     return out
 
 
+def first_by(L, stars, leaving, country, judged, min_n, fac) -> dict[str, int]:
+    """换各种排法，第一名是哪一类。返回 {排法: 类别的序号}。除了换权重，都是看过盲标结果以后加的。"""
+    p = rank.parts(L, stars, leaving, country, judged, min_n, fac)
+    out = {f"weights:{h}": rank.order(rank.score(p, h))[0] for h in [*rank.WEIGHTS, "product"]}
+    out |= {f"without:{c}": j for c, j in without_each_country(L, stars, leaving, country, judged, min_n, fac).items()}
+    out["raw"] = rank.order(rank.score(rank.parts(L, stars, leaving, country, judged, min_n)))[0]
+    out["no_agree"] = rank.order(rank.score(p, rank.NO_AGREE))[0]
+    big = [c for c in judged if (country == c).sum() >= BIG]
+    if big and big != judged:
+        out["big_only"] = rank.order(rank.score(rank.parts(L, stars, leaving, country, big, min_n, fac)))[0]
+    return out
+
+
+def german_factors(rows, G, P, cats) -> dict:
+    """德语和其余评论分开算修正数，看程序在两边错得是不是差不多。只拿来看，不拿来修正。"""
+    gold = [g["key"] for part in ("choose", "blind") if (f := ROOT / "data" / "gold" / f"{part}.csv").exists() for g in load_csv(f)]
+    land = {r["key"]: r["country"] for r in rows}
+    de = np.array([land[k] == "de" for k in gold])
+    return {"n_de": int(de.sum()), "n_other": int((~de).sum()),
+            "de": dict(zip(cats, factors(G[de], P[de], 1)[0].tolist(), strict=True)), "other": dict(zip(cats, factors(G[~de], P[~de], 1)[0].tolist(), strict=True))}
+
+
 def analyze(rows, cats, cfg, method, fac=None, facs=None, fixed_on=()) -> tuple[dict, dict]:
     L = matrix([r[method] for r in rows], cats)
     fac = np.ones(len(cats)) if fac is None else np.asarray(fac)
@@ -106,9 +129,9 @@ def analyze(rows, cats, cfg, method, fac=None, facs=None, fixed_on=()) -> tuple[
                       "reach_score": float(p["reach"][j]), "severity_score": float(p["severity"][j]), "agree_score": float(p["agree"][j]),
                       "score": float(s[j]), "p_first": float(keep["first"][j]), "p_top5": float(keep["top5"][j])}
                      for j, c in enumerate(cats)]}
-    pri["first_without_country"] = {c: cats[j] for c, j in without_each_country(L, stars, leaving, country, judged, min_n, fac).items()}
-    first, up = orders["main"][0], cats.index("update")
-    pri["first_with_update"] = float(L[L[:, cats.index(first)], up].mean())
+    pri["first_by"] = {how: cats[j] for how, j in first_by(L, stars, leaving, country, judged, min_n, fac).items()}
+    up = cats.index("update")
+    pri["with_update"] = {c: float(L[L[:, j], up].mean()) if L[:, j].any() else None for j, c in enumerate(cats)}
     pri["table"].sort(key=lambda r: -r["score"])
     pri["all_leaving"], pri["all_one_star"] = float(leaving.mean()), float((stars == 1).mean())
     return shares, pri
@@ -127,10 +150,15 @@ def main():
         if len(have) == len(rows):
             G, P, parts = checked(rows, cats, m)
             out[m] = analyze(rows, cats, cfg, m, *factors(G, P), parts)
-    out[method][1]["hand_only"] = hand_only(rows, cats, cfg)
-    store.write_json(ROOT / "results" / "shares.json", out[method][0])
-    store.write_json(ROOT / "results" / "priority.json", out[method][1])
+            out[m][0]["factor_by_language"] = german_factors(rows, G, P, cats)
     other = {"rules": "model", "model": "rules"}[method]
+    pri = out[method][1]
+    pri["hand_only"] = hand_only(rows, cats, cfg)
+    pri["first_by"]["hand_only"] = pri["hand_only"]["orders"]["main"][0]
+    if other in out:
+        pri["first_by"]["other_method"] = out[other][1]["orders"]["main"][0]
+    store.write_json(ROOT / "results" / "shares.json", out[method][0])
+    store.write_json(ROOT / "results" / "priority.json", pri)
     if other in out:        # 另一种做法算出来的先后，用来看结论靠不靠分类办法
         store.write_json(ROOT / "results" / "priority_other_method.json", out[other][1])
     print("占比和先后表算好了，用的是", method)

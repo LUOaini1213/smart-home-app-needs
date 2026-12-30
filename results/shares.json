@@ -5316,5 +5316,33 @@
    "p": 1.0,
    "differs": false
   }
- ]
+ ],
+ "factor_by_language": {
+  "n_de": 69,
+  "n_other": 281,
+  "de": {
+   "connection": 1.125,
+   "setup": 0.5,
+   "slow": 1.75,
+   "alerts": 0.25,
+   "broken": 1.0,
+   "update": 0.81818,
+   "account": 1.0,
+   "cost": 0.45455,
+   "ads": 0.71429,
+   "usability": 0.88
+  },
+  "other": {
+   "connection": 1.0,
+   "setup": 0.59375,
+   "slow": 0.85714,
+   "alerts": 1.33333,
+   "broken": 0.72165,
+   "update": 0.92308,
+   "account": 0.58621,
+   "cost": 0.38298,
+   "ads": 0.84615,
+   "usability": 0.6875
+  }
+ }
 }

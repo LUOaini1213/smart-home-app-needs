@@ -75,9 +75,8 @@ def test_headline_names_the_problems_with_the_biggest_corrected_share(cats):
     assert re.findall(r"「(.+?)」", lead) == [cats[c]["name"] for c in top] and ".share-b.cats[x].share" in page
 
 
-def test_requirement_page_is_about_the_first_problem_and_is_checkable():
-    first = store.read_json(ROOT / "results" / "priority.json")["orders"]["main"][0]
-    assert first == store.read_json(ROOT / "data" / "first_problem_breakdown.json")["cat"], "第一名变了，产品需求要重写"
+def test_requirement_page_is_about_the_chosen_problem_and_is_checkable():
+    assert build_docs.chosen(build_docs.load()) == store.read_json(ROOT / "data" / "first_problem_breakdown.json")["cat"], "该先写的那一类变了，产品需求要重写"
     text = (ROOT / "docs" / "requirement.md").read_text(encoding="utf-8")
     assert len(re.findall(r"^\| \d+ \|", text, re.M)) >= 6 and "假设" in text and "问工程师" in text and "卖给谁" in text
 

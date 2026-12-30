@@ -136,23 +136,83 @@ def test_only_untouched_labelled_reviews_are_used_for_correction():
     assert "explore" not in parts and len(G) == len(P) == 150 + 200 * ("blind" in parts)
 
 
-def test_words_say_when_the_first_place_changes():
+def words_case(gap=2.0, one_a=0.7, one_b=0.5):
+    """甲、乙两类争第一的小例子。gap 是先后分差几分。"""
     import build_docs
     cats = {c: {"name": c} for c in "abcdef"}
-    same = {h: list("abcde") for h in build_docs.HOW_NAME}
-    d = {"cats": cats, "cfg": {"countries": {"us": "美国", "sg": "新加坡"}},
-         "priority": {"orders": same, "raw_order": list("abcde"), "first_without_country": {"us": "a", "sg": "a"}}}
-    assert "第一名都不变" in build_docs.close_words(d)
-    d["priority"]["raw_order"] = list("bacde")
-    assert "并列" in build_docs.close_words(d) and "「b」" in build_docs.close_words(d)
-    assert "第一名都不变" in build_docs.rank_words(d) and "同样五类" in build_docs.rank_words(d)
-    d["priority"]["orders"] = {**same, "reach": list("bacdf")}
-    text = build_docs.rank_words(d)
+    table = [{"cat": c, "score": s, "p_first": 0.6 if c == "a" else 0.1, "p_top5": 0.9} for c, s in zip("abcdef", (80, 80 - gap, 60, 50, 40, 30), strict=True)]
+    pri = {"method": "model", "orders": {h: list("abcde") for h in build_docs.HOW_NAME}, "raw_order": list("abcde"), "table": table,
+           "first_by": {"weights:main": "a", "without:sg": "a", "hand_only": "a"}, "hand_only": {"n": 350, "one_star": {"a": one_a, "b": one_b}}}
+    shares = {"all": {"cats": {c: {"share": 0.2} for c in cats}}, "by_country": {"sg": {"n": 69}}}
+    return build_docs, {"cats": cats, "cfg": {"countries": {"us": "美国", "sg": "新加坡"}}, "priority": pri, "shares": shares}
+
+
+def test_words_say_when_the_first_place_changes():
+    docs, d = words_case()
+    assert "3 种排法，第一名都是「a」" in docs.first_words(d)
+    d["priority"]["first_by"]["without:sg"] = "b"
+    assert "2 种第一名是「a」，1 种第一名是「b」" in docs.first_words(d) and "没有第三种" in docs.first_words(d)
+    d["priority"]["first_by"]["raw"] = "c"
+    assert "没有第三种" not in docs.first_words(d) and docs.way_name(d, "without:sg") == "去掉新加坡的 69 条"
+    assert "第一名都不变" in docs.rank_words(d) and "同样五类" in docs.rank_words(d)
+    d["priority"]["orders"] = {**d["priority"]["orders"], "reach": list("bacdf")}
+    text = docs.rank_words(d)
     assert "第一名会变" in text and "「b」" in text and "有 4 类" in text
-    d["priority"]["raw_order"], d["priority"]["orders"] = list("abcde"), same
-    d["priority"]["first_without_country"] = {"us": "a", "sg": "b"}
-    text = build_docs.close_words(d)
-    assert "并列" in text and "去掉新加坡的评论" in text and "美国" not in text
+    d["priority"]["table"][4]["p_top5"] = 0.46
+    assert "「e」不稳" in docs.stable_words(d) and "46%" in docs.stable_words(d)
+
+
+def test_near_tie_is_said_and_the_requirement_goes_to_the_one_with_more_one_star():
+    """事先说好：相差不到 5 分算并列，并列时写标准答案里打 1 星更多的那类。"""
+    docs, d = words_case(gap=2)
+    assert docs.TIE == 5 and docs.chosen(d) == "a" and "几乎并列" in docs.check_words(d) and "只差 2 分" in docs.check_brief(d) and "两件，几乎并列" in docs.lead_words(d) and "先写「a」" in docs.tie_reason(d)
+    docs, d = words_case(gap=2, one_a=0.5, one_b=0.7)
+    assert docs.chosen(d) == "b" and "先写「b」" in docs.tie_reason(d) and "先写「b」" in docs.lead_words(d) and "70%，提到「a」的是 50%" in docs.tie_reason(d)
+    docs, d = words_case(gap=12, one_a=0.5, one_b=0.7)
+    assert docs.chosen(d) == "a" and "并列" not in docs.check_words(d) + docs.lead_words(d) + docs.check_brief(d) and docs.tie_reason(d) == ""
+
+
+def test_other_ways_of_ranking_hand_check():
+    """甲 150 条，三国都有，没有 1 星；乙 120 条，只在美国和英国，全是 1 星；丙 10 条，在新加坡。
+    按事先的权重：甲 0.5+0+0.2=0.70，乙 0.5×0.8+0.3×0.5+0.2×2/3=0.68。去掉「各国一不一致」：甲 0.625，乙 0.5+0.1875=0.69。"""
+    L = np.zeros((280, 3), bool)
+    L[:150, 0], L[150:270, 1], L[270:, 2] = True, True, True
+    country = np.array(["us"] * 50 + ["gb"] * 50 + ["sg"] * 50 + ["us"] * 60 + ["gb"] * 60 + ["sg"] * 10)
+    args = L, np.where(L[:, 1], 1, 2), np.zeros(280, bool), country, ["us", "gb", "sg"], 1
+    assert analyze.first_by(*args, np.ones(3)) == {
+        "weights:main": 0, "weights:equal": 0, "weights:severity": 1, "weights:reach": 0, "weights:product": 1,
+        "without:us": 0, "without:gb": 0, "without:sg": 1, "raw": 0, "no_agree": 1, "big_only": 1}
+    fixed = analyze.first_by(*args, np.array([0.3, 1.0, 1.0]))
+    assert fixed["weights:main"] == 1 and fixed["raw"] == 0 and sum(analyze.rank.NO_AGREE) == 1
+
+
+def test_small_countries_are_left_out_of_the_big_only_ranking():
+    """小国只提丙：算进去时丙也「进了前三」，只看够 100 条的国家时不能算。"""
+    seen = []
+    keep = analyze.rank.parts
+
+    def spy(L, stars, leaving, country, judged, *rest):
+        seen.append(list(judged))
+        return keep(L, stars, leaving, country, judged, *rest)
+    analyze.rank.parts = spy
+    try:
+        L = np.eye(3, dtype=bool)[np.arange(230) % 3]
+        analyze.first_by(L, np.ones(230, int), np.zeros(230, bool), np.array(["us"] * 100 + ["gb"] * 99 + ["my"] * 31), ["us", "gb", "my"], 1, np.ones(3))
+    finally:
+        analyze.rank.parts = keep
+    assert seen[-1] == ["us"]
+
+
+def test_german_reviews_get_their_own_correction_only_for_looking(cats):
+    from conftest import ROOT
+    rows = score.load_csv(ROOT / "data" / "labels.csv")
+    G, P, _ = analyze.checked(rows, list(cats), "model")
+    x = analyze.german_factors(rows, G, P, list(cats))
+    land = {r["key"]: r["country"] for r in rows}
+    gold = [g for p in ("choose", "blind") for g in score.load_csv(ROOT / "data" / "gold" / f"{p}.csv") if land[g["key"]] == "de"]
+    model = {r["key"]: r["model"].split() for r in rows}
+    want = sum("broken" in g["labels"].split() for g in gold) / sum("broken" in model[g["key"]] for g in gold)
+    assert x["n_de"] == len(gold) and x["n_de"] + x["n_other"] == 350 and x["de"]["broken"] == pytest.approx(want)
 
 
 def test_leaving_out_a_country_removes_its_reviews():
@@ -179,7 +239,8 @@ def test_blind_result_close_to_the_line_is_said_so():
     d = build_docs.load()
     b = d["accuracy_blind"]
     b["diff"], b["diff_ci"] = 0.055, [0.003, 0.111]
-    assert "很近" in build_docs.blind_words(d) and "+0.055" in build_docs.blind_words(d)
+    assert "很近" in build_docs.blind_words(d) and "+0.055" in build_docs.blind_words(d) and "只好一点" in build_docs.accuracy_brief(d)
     b["diff"], b["diff_ci"] = 0.2, [0.12, 0.28]
-    assert "很近" not in build_docs.blind_words(d)
-    assert len(build_docs.blind_words(d, full=False)) < len(build_docs.blind_words(d))
+    assert "很近" not in build_docs.blind_words(d) and "只好一点" not in build_docs.accuracy_brief(d)
+    b["pick"] = "rules"
+    assert "用关键词" in build_docs.accuracy_brief(d)

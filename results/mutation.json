@@ -1,6 +1,6 @@
 {
- "planted": 39,
- "caught": 39,
+ "planted": 48,
+ "caught": 48,
  "rows": [
   {
    "file": "shn/fetch.py",
@@ -120,19 +120,19 @@
    "file": "shn/rank.py",
    "bug": "条数不够的国家也拿来判断一不一致",
    "caught": true,
-   "by": "FAILED tests/test_stats_rank.py::test_top3_counts_only_judged_countries"
+   "by": "FAILED tests/test_score_analyze.py::test_other_ways_of_ranking_hand_check"
   },
   {
    "file": "shn/rank.py",
    "bug": "权重和设计稿不一样",
    "caught": true,
-   "by": "FAILED tests/test_stats_rank.py::test_priority_scores_hand_check"
+   "by": "FAILED tests/test_score_analyze.py::test_other_ways_of_ranking_hand_check"
   },
   {
    "file": "shn/rank.py",
    "bug": "严重程度没有按类别算",
    "caught": true,
-   "by": "FAILED tests/test_stats_rank.py::test_priority_scores_hand_check"
+   "by": "FAILED tests/test_score_analyze.py::test_other_ways_of_ranking_hand_check"
   },
   {
    "file": "scripts/score.py",
@@ -219,8 +219,38 @@
    "by": "FAILED tests/test_score_analyze.py::test_hand_only_ranking_ignores_the_programs"
   },
   {
+   "file": "scripts/analyze.py",
+   "bug": "说只看大国，其实小国也算了",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_other_ways_of_ranking_hand_check"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "说去掉「各国一不一致」，其实没去掉",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_other_ways_of_ranking_hand_check"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "德语和其余的修正数写反了",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_german_reviews_get_their_own_correction_only_for_looking"
+  },
+  {
    "file": "scripts/build_docs.py",
-   "bug": "去掉一个国家第一名就变，也不说",
+   "bug": "换了排法第一名会变，也不说",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "并列时没有按事先说好的办法挑先写哪一类",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_near_tie_is_said_and_the_requirement_goes_to_the_one_with_more_one_st"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "前两名几乎并列，也不说",
    "caught": true,
    "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
   },
@@ -229,6 +259,30 @@
    "bug": "差距刚过线，也不说",
    "caught": true,
    "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
+  },
+  {
+   "file": "scripts/second_look.py",
+   "bug": "请人核对的评论不是从盲标份挑的",
+   "caught": true,
+   "by": "FAILED tests/test_second_look.py::test_sheet_is_drawn_from_the_blind_part_and_shows_no_answers"
+  },
+  {
+   "file": "scripts/second_look.py",
+   "bug": "老编码的表格读成乱码",
+   "caught": true,
+   "by": "FAILED tests/test_second_look.py::test_sheet_saved_by_a_spreadsheet_program_is_read[gb18030]"
+  },
+  {
+   "file": "scripts/second_look.py",
+   "bug": "没看完的也拿来比",
+   "caught": true,
+   "by": "FAILED tests/test_second_look.py::test_agreement_hand_check"
+  },
+  {
+   "file": "scripts/second_look.py",
+   "bug": "填了 0 和否，也当成有这类问题",
+   "caught": true,
+   "by": "FAILED tests/test_second_look.py::test_zero_and_no_count_as_not_there"
   },
   {
    "file": "scripts/build_docs.py",

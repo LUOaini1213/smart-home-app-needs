@@ -258,15 +258,36 @@
    "p_top5": 0.02
   }
  ],
- "first_without_country": {
-  "us": "broken",
-  "gb": "broken",
-  "au": "broken",
-  "de": "broken",
-  "sg": "usability",
-  "my": "broken"
+ "first_by": {
+  "weights:main": "broken",
+  "weights:equal": "broken",
+  "weights:severity": "broken",
+  "weights:reach": "usability",
+  "weights:product": "broken",
+  "without:us": "broken",
+  "without:gb": "broken",
+  "without:au": "broken",
+  "without:de": "broken",
+  "without:sg": "usability",
+  "without:my": "broken",
+  "raw": "usability",
+  "no_agree": "usability",
+  "big_only": "usability",
+  "hand_only": "broken",
+  "other_method": "broken"
  },
- "first_with_update": 0.32022,
+ "with_update": {
+  "connection": 0.21387,
+  "setup": 0.125,
+  "slow": 0.26,
+  "alerts": 0.23529,
+  "broken": 0.32022,
+  "update": 1.0,
+  "account": 0.16832,
+  "cost": 0.09091,
+  "ads": 0.10256,
+  "usability": 0.17995
+ },
  "all_leaving": 0.12441,
  "all_one_star": 0.6673,
  "hand_only": {
