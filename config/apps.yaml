@@ -1,0 +1,11 @@
+# 看哪几款应用、哪几个国家的商店。app_id 就是商店网页网址里 id 后面那串数字。
+apps:
+  tapo:        {name: Tapo,         kind: 摄像头和智能家居, app_id: "1472718009"}
+  eufy:        {name: eufy,         kind: 摄像头和智能家居, app_id: "1424956516"}
+  ring:        {name: Ring,         kind: 门铃和摄像头,     app_id: "926252661"}
+  reolink:     {name: Reolink,      kind: 摄像头,           app_id: "995927563"}
+  arlo:        {name: Arlo,         kind: 摄像头,           app_id: "1459289784"}
+  google_home: {name: Google Home,  kind: 智能家居,         app_id: "680819774"}
+  eero:        {name: eero,         kind: 家用路由器,       app_id: "1023499075"}
+  deco:        {name: Deco,         kind: 家用路由器,       app_id: "1186159417"}
+countries: {us: 美国, gb: 英国, au: 澳大利亚, de: 德国, sg: 新加坡, my: 马来西亚}
