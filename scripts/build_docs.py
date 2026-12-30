@@ -143,7 +143,9 @@ def rank_words(d: dict) -> str:
     always = [c for c in o["main"][:5] if all(c in v[:5] for v in o.values())]
     lost = [c for c in o["main"][:5] if c not in always]
     two = "前五名都是同样五类" if not lost else f"每套权重都进前五的有 {len(always)} 类：{''.join('「' + cats[c]['name'] + '」' for c in always)}"
-    return f"{one}。{two}。"
+    fifth = next((r for r in d["priority"].get("table", []) if r["cat"] == o["main"][4]), None)
+    three = f"第五名「{cats[fifth['cat']]['name']}」不稳：重抽 1,000 次，只有 {pct(fifth['p_top5'])} 进前五。" if fifth and fifth["p_top5"] < 0.8 else ""
+    return f"{one}。{two}。{three}"
 
 
 def raw_words(d: dict) -> str:
@@ -164,7 +166,7 @@ def facts(d: dict) -> dict:
     names = {k: v["name"] for k, v in d["cfg"]["apps"].items()}
     first = top[0]
     share = lambda c: s["all"]["cats"][c]       # noqa: E731
-    by_share = sorted(cats, key=lambda c: -share(c)["k"])
+    by_share = sorted(cats, key=lambda c: -share(c)["share"])
     f = {
         "n": s["all"]["n"], "drawn": cells["sampled"], "fetched": f"{cells['fetched_total']:,}", "low": f"{cells['low_star']:,}", "newest": cells["newest"],
         "n_apps": len(names), "n_countries": len(d["cfg"]["countries"]), "apps": "、".join(names.values()),
@@ -238,7 +240,7 @@ def page(d: dict, f: dict) -> str:
     top = "".join(f'<li><span class="no">{i}</span><div><b>{html.escape(d["words"][r["cat"]]["do"])}</b>'
                   f'<span class="small">对应「{html.escape(cats[r["cat"]]["name"])}」：{pct(r["share"])} 的低分评论提到，其中 {pct(r["one_star"])} 打了 1 星。多半由{html.escape(d["words"][r["cat"]]["who"])}来定。</span></div></li>'
                   for i, r in enumerate(top_rows(d), 1))
-    rows, order = [], sorted(cats, key=lambda c: -s["all"]["cats"][c]["k"])
+    rows, order = [], sorted(cats, key=lambda c: -s["all"]["cats"][c]["share"])
     big = {k: b for k, b in s["by_country"].items()}
     mark = {(t["country"], t["cat"]): ("多" if t["gap"] > 0 else "少") for t in s["country_tests"] if t.get("differs")}
     for c in order:

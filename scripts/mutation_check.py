@@ -46,6 +46,7 @@ BUGS = [
     ("scripts/analyze.py", "G.sum(0) / np.maximum(P.sum(0), 1)", "P.sum(0) / np.maximum(G.sum(0), 1)", "修正数上下颠倒"),
     ("scripts/analyze.py", 'for part in ("choose", "blind"):', 'for part in ("explore", "choose", "blind"):', "拿调过提示词的评论来修正"),
     ("scripts/analyze.py", "* facs[:, j], 1)", "* 1.0, 1)", "误差范围没有算进分错"),
+    ("scripts/build_docs.py", 'key=lambda c: -share(c)["share"])', 'key=lambda c: share(c)["share"])', "说「提到最多」的，其实是最少的"),
     ("scripts/build_docs.py", 'if not other else', 'if True else', "换权重以后第一名变了也不说"),
     ("scripts/build_docs.py", 'raise KeyError(f"说明里要的数没有算出来：{m.group(1)}")', 'return ""', "说明里有没填上的数也照样写出去"),
 ]

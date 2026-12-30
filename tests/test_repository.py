@@ -67,6 +67,14 @@ def test_page_is_self_contained_and_data_matches():
     assert (ROOT / "docs" / ".nojekyll").exists()
 
 
+def test_headline_names_the_problems_with_the_biggest_corrected_share(cats):
+    a = store.read_json(ROOT / "results" / "shares.json")["all"]["cats"]
+    top = sorted(a, key=lambda c: -a[c]["share"])[:3]
+    page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    lead = re.search(r'<p class="lead">(.*?)</p>', page, re.S).group(1)
+    assert re.findall(r"「(.+?)」", lead) == [cats[c]["name"] for c in top] and ".share-b.cats[x].share" in page
+
+
 def test_requirement_page_is_about_the_first_problem_and_is_checkable():
     first = store.read_json(ROOT / "results" / "priority.json")["orders"]["main"][0]
     assert first == store.read_json(ROOT / "data" / "first_problem_breakdown.json")["cat"], "第一名变了，产品需求要重写"

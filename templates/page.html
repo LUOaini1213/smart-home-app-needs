@@ -77,7 +77,7 @@ function draw(){
   const b=block(),box=$("#bars");box.replaceChildren();
   $("#n").textContent=b.n?`这里有 ${b.n} 条低分评论。`:"这一格没有取到评论。";
   if(!b.enough){box.append(el("p","few",`样本太少（不到 ${D.shares.min_n} 条），不下结论。换一个应用或国家，或者只选其中一项。`));return}
-  const cats=Object.keys(b.cats).sort((x,y)=>b.cats[y].k-b.cats[x].k),max=Math.max(...cats.map(c=>b.cats[c].hi),.3);
+  const cats=Object.keys(b.cats).sort((x,y)=>b.cats[y].share-b.cats[x].share),max=Math.max(...cats.map(c=>b.cats[c].hi),.3);
   for(const c of cats){
     const v=b.cats[c],w=x=>(x/max*100).toFixed(2)+"%",btn=el("button","bar");btn.type="button";
     btn.setAttribute("aria-expanded",open===c);btn.append(el("span","",D.cats[c].name));
