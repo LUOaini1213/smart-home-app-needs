@@ -15,7 +15,7 @@ from shn import store  # noqa: E402
 
 BUGS = [
     ("shn/fetch.py", '"stars": stars, "version"', '"author": entry.get("author"), "stars": stars, "version"', "把昵称也存下来"),
-    ("shn/fetch.py", "and not skip(x)]", "]", "不该取的旧页也一直在取"),
+    ("shn/fetch.py", "MAX_PAGES) and not skip(x)]", "MAX_PAGES)]", "不该取的旧页也一直在取"),
     ("shn/fetch.py", "variant = VARIANTS[r % len(VARIANTS)]", "variant = VARIANTS[0]", "取不到时不换网址写法"),
     ("scripts/split.py", 'max(cfg["per_cell"] - len(used), 0)', 'cfg["per_cell"]', "每格上限没算摸底份"),
     ("scripts/split.py", 'r["key"] not in known]', "True]", "摸底份又被抽进盲标份"),
@@ -42,9 +42,12 @@ BUGS = [
     ("scripts/analyze.py", '"enough": n >= min_n', '"enough": True', "样本太少的格子也下结论"),
     ("scripts/make_labels.py", '"model": "-" if m is None else', '"model": "" if m is None else', "没跑过的写成没有问题"),
     ("scripts/analyze.py", 'r[f"leaving_{method}"]', 'r["leaving_rules"]', "选了大模型，「说要走」却还用关键词的"),
-    ("scripts/analyze.py", 'fixed = p["share"] * fac', 'fixed = p["share"]', "分错的比例没有扣掉"),
+    ("shn/rank.py", "share = L.mean(0) * factor", "share = L.mean(0)", "排先后时没有修正分错的比例"),
+    ("scripts/analyze.py", "G.sum(0) / np.maximum(P.sum(0), 1)", "P.sum(0) / np.maximum(G.sum(0), 1)", "修正数上下颠倒"),
+    ("scripts/analyze.py", 'for part in ("choose", "blind"):', 'for part in ("explore", "choose", "blind"):', "拿调过提示词的评论来修正"),
+    ("scripts/analyze.py", "* facs[:, j], 1)", "* 1.0, 1)", "误差范围没有算进分错"),
     ("scripts/build_docs.py", 'if not other else', 'if True else', "换权重以后第一名变了也不说"),
-    ("scripts/build_docs.py", "raise KeyError(", "print(", "说明里有没填上的数也照样写出去"),
+    ("scripts/build_docs.py", 'raise KeyError(f"说明里要的数没有算出来：{m.group(1)}")', 'return ""', "说明里有没填上的数也照样写出去"),
 ]
 
 

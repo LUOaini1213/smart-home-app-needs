@@ -8,10 +8,11 @@ WEIGHTS = {"main": (0.5, 0.3, 0.2), "equal": (1 / 3, 1 / 3, 1 / 3), "severity": 
 TOP_K = 3       # 「排进前三」
 
 
-def parts(L: np.ndarray, stars: np.ndarray, leaving: np.ndarray, country: np.ndarray, judged: list, min_n: int) -> dict:
-    """L 是「评论 × 类别」的对错表。judged 是条数够、能下结论的国家。提到不足 min_n 条的类不参加排名。"""
+def parts(L: np.ndarray, stars: np.ndarray, leaving: np.ndarray, country: np.ndarray, judged: list, min_n: int, factor=1.0) -> dict:
+    """L 是「评论 × 类别」的对错表。judged 是条数够、能下结论的国家。提到不足 min_n 条的类不参加排名。
+    factor 是每一类的修正数：标准答案有几条 ÷ 程序说有几条。程序多报的类小于 1。"""
     n = L.sum(0)
-    share = L.mean(0)
+    share = L.mean(0) * factor
     one = np.array([(stars[L[:, j]] == 1).mean() if n[j] else 0.0 for j in range(L.shape[1])])
     go = np.array([leaving[L[:, j]].mean() if n[j] else 0.0 for j in range(L.shape[1])])
     ranked = n >= min_n
@@ -22,7 +23,7 @@ def parts(L: np.ndarray, stars: np.ndarray, leaving: np.ndarray, country: np.nda
 
     in_top = np.zeros(L.shape[1])
     for c in judged:
-        s = L[country == c].mean(0)
+        s = L[country == c].mean(0) * factor
         cut = np.sort(s)[-TOP_K]
         in_top += (s >= cut) & (s > 0)
     return {"n": n, "share": share, "one_star": one, "leaving": go, "countries_top3": in_top, "ranked": ranked,
@@ -45,14 +46,14 @@ def order(s: np.ndarray) -> list[int]:
     return [int(j) for j in np.argsort(-s, kind="stable") if s[j] >= 0]
 
 
-def stability(L, stars, leaving, country, cell, judged, min_n, reps: int = 1000, seed: int = 20261230) -> dict:
-    """每个「应用加国家」的格子里重新抽评论，看每一类有多少次排第一、多少次进前五。"""
+def stability(L, stars, leaving, country, cell, judged, min_n, factors=None, reps: int = 1000, seed: int = 20261230) -> dict:
+    """每个「应用加国家」的格子里重新抽评论，看每一类有多少次排第一、多少次进前五。factors 是修正数的重抽结果，每次用一行。"""
     rng = np.random.default_rng(seed)
     blocks = [np.flatnonzero(cell == c) for c in np.unique(cell)]
     first, top5 = np.zeros(L.shape[1]), np.zeros(L.shape[1])
-    for _ in range(reps):
+    for r in range(reps):
         i = np.concatenate([b[rng.integers(0, len(b), len(b))] for b in blocks])
-        o = order(score(parts(L[i], stars[i], leaving[i], country[i], judged, min_n)))
+        o = order(score(parts(L[i], stars[i], leaving[i], country[i], judged, min_n, 1.0 if factors is None else factors[r])))
         if o:
             first[o[0]] += 1
         top5[o[:5]] += 1

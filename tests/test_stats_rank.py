@@ -65,6 +65,7 @@ def test_top3_counts_only_judged_countries():
     L = np.zeros((60, 5), bool)
     for j, k in enumerate((25, 20, 15, 10, 2)):
         L[:k, j] = True
+    L[30:, 4] = True        # 马来西亚只提到第五类，但条数不够，不能算
     country = np.array(["us"] * 30 + ["my"] * 30)
     p = rank.parts(L, np.ones(60, int), np.zeros(60, bool), country, ["us"], 1)
     assert list(p["countries_top3"]) == [1, 1, 1, 0, 0]

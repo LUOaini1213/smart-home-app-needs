@@ -146,14 +146,16 @@ def rank_words(d: dict) -> str:
     return f"{one}。{two}。"
 
 
-def corrected_words(d: dict) -> str:
-    """把分错的比例扣掉以后再排一遍，先后变不变。"""
-    c, cats, main = d["priority"]["corrected"], d["cats"], d["priority"]["orders"]["main"]
-    first = "第一名还是" if c["order"][0] == main[0] else "第一名变成"
-    gone, came = [x for x in main[:5] if x not in c["order"][:5]], [x for x in c["order"][:5] if x not in main[:5]]
-    rest = "前五类不变" if not gone else (f"前五名里{'、'.join('「' + cats[x]['name'] + '」' for x in gone)}掉出去，"
-                                      f"换成{'、'.join('「' + cats[x]['name'] + '」' for x in came)}")
-    return f"程序有的类多报、有的类少报，按{PART_NAME[c['from']]}上的出入把占比修正以后再排：{first}「{cats[c['order'][0]]['name']}」，{rest}。"
+def raw_words(d: dict) -> str:
+    """不修正、直接用程序数出来的条数排，先后有什么不同。"""
+    p, cats, a = d["priority"], d["cats"], d["shares"]["all"]["cats"]
+    raw, main = p["raw_order"], p["orders"]["main"]
+    if raw[0] == main[0]:
+        return f"不修正、直接用程序数出来的条数排，第一名也是「{cats[main[0]]['name']}」。"
+    x, y = raw[0], main[0]
+    f = d["shares"]["factor"]
+    return (f"不修正、直接用程序数出来的条数排，第一名是「{cats[x]['name']}」（{pct(a[x]['raw'])}，「{cats[y]['name']}」是 {pct(a[y]['raw'])}）；"
+            f"但这一类程序多报得厉害，它说的每 10 条里，按标准答案只该有约 {f[x] * 10:.0f} 条。所以这两类咬得很紧，都值得先做。")
 
 
 def facts(d: dict) -> dict:
@@ -176,12 +178,13 @@ def facts(d: dict) -> dict:
         "share1": cats[by_share[0]]["name"], "share1_v": pct(share(by_share[0])["share"]),
         "share2": cats[by_share[1]]["name"], "share2_v": pct(share(by_share[1])["share"]),
         "share3": cats[by_share[2]]["name"], "share3_v": pct(share(by_share[2])["share"]),
-        "rank_words": rank_words(d), "corrected_words": corrected_words(d),
-        "corrected": md_table(["问题", "程序数出来的占比", "修正以后的占比"], [[v["name"], pct(share(c)["share"]), pct(p["corrected"]["share"][c])] for c, v in cats.items()]), "country_words": country_words(d),
+        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "fixed_on": "加".join(PART_NAME[x] for x in s["fixed_on"]),
+        "corrected": md_table(["问题", "程序数出来的占比", "修正数", "修正以后的占比（95% 范围）"],
+                              [[v["name"], pct(share(c)["raw"]), f"{s['factor'][c]:.2f}", f"{pct(share(c)['share'])}（{pct(share(c)['lo'])} 到 {pct(share(c)['hi'])}）"] for c, v in cats.items()]),
         "judged": "、".join(d["cfg"]["countries"][c] for c in p["judged_countries"]), "n_judged": len(p["judged_countries"]),
         "n_tests": len(s["country_tests"]), "n_differs": sum(bool(t.get("differs")) for t in s["country_tests"]),
         "sg_n": s["by_country"]["sg"]["n"], "my_n": s["by_country"]["my"]["n"],
-        "choose_n": a["n"], "rules_f1": f"{a['rules']['macro_f1']:.2f}", "model_f1": f"{a['model']['macro_f1']:.2f}",
+        "choose_n": a["n"], "rules_seen": f"{d['accuracy_explore']['rules']['macro_f1']:.2f}", "model_seen": f"{d['accuracy_explore']['model']['macro_f1']:.2f}", "rules_f1": f"{a['rules']['macro_f1']:.2f}", "model_f1": f"{a['model']['macro_f1']:.2f}",
         "diff": signed(a["diff"]), "diff_lo": signed(a["diff_ci"][0]), "diff_hi": signed(a["diff_ci"][1]),
         "leave_n": a["leaving"][method]["n_gold"],
         "leave_over": f"{a['leaving'][method]['n_pred']} 条，标准答案是 {a['leaving'][method]['n_gold']} 条", "leave_words": "，".join(f"{METHOD_NAME[m]}查全 {pct(a['leaving'][m]['recall'])}、查准 {pct(a['leaving'][m]['precision'])}" for m in ("rules", "model")),

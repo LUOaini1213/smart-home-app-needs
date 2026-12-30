@@ -52,7 +52,7 @@ a{color:var(--bar)}
 {{HEAD}}
 <section aria-labelledby="t1"><h2 id="t1">先做这五件事</h2>{{TOP5}}</section>
 <section aria-labelledby="t2"><h2 id="t2">按应用和国家看</h2>
-<p class="small">占比是「低分评论里有百分之几提到这类问题」，一条评论可以提到几类，所以加起来会超过 100%。黑色细线是 95% 误差范围。点一类问题，看这类评论大概在说什么。</p>
+<p class="small">占比是「低分评论里有百分之几提到这类问题」，一条评论可以提到几类，所以加起来会超过 100%。数字已经按程序分错的比例修正过。黑色细线是 95% 误差范围。点一类问题，看这类评论大概在说什么。</p>
 <div class="row"><label>应用<select id="app"></select></label><label>国家<select id="country"></select></label></div>
 <p id="n" class="small" aria-live="polite"></p>
 <div id="bars" class="bars"></div></section>
@@ -83,7 +83,7 @@ function draw(){
     btn.setAttribute("aria-expanded",open===c);btn.append(el("span","",D.cats[c].name));
     const t=el("span","track"),f=el("span","fill"),h=el("span","wh");f.style.width=w(v.share);h.style.left=w(v.lo);h.style.width=w(v.hi-v.lo);t.append(f,h);btn.append(t);
     const val=el("span","val",pct(v.share)+" ");val.append(el("span","",`（${pct(v.lo)} 到 ${pct(v.hi)}）`));btn.append(val);
-    btn.title=`${D.cats[c].name}：${v.k} 条，共 ${b.n} 条`;
+    btn.title=`${D.cats[c].name}：程序数出 ${v.k} 条，共 ${b.n} 条，再按分错的比例修正`;
     btn.onclick=()=>{open=open===c?null:c;draw();const again=[...document.querySelectorAll(".bar")].find(x=>x.dataset.c===c);if(again)again.focus()};
     btn.dataset.c=c;box.append(btn);
     if(open===c){const d=el("div","detail");d.append(el("div","",D.cats[c].def));d.append(el("div","small","这类评论大概在说（AI 助手读完原文后概括，不是原话）："));

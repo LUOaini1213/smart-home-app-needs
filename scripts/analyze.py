@@ -11,36 +11,59 @@ from score import load_csv, matrix  # noqa: E402
 from shn import rank, stats, store  # noqa: E402
 
 
-def share_block(L, mask, cats, min_n) -> dict:
+REPS = 1000
+
+
+def checked(rows, cats, method) -> tuple[np.ndarray, np.ndarray, list]:
+    """有标准答案、又没有用来调规则和提示词的评论：挑选份，加上盲标份（标好以后）。返回标准答案、程序的结果、用了哪几份。"""
+    gold, parts = [], []
+    for part in ("choose", "blind"):
+        f = ROOT / "data" / "gold" / f"{part}.csv"
+        if f.exists():
+            gold += load_csv(f)
+            parts.append(part)
+    pred = {r["key"]: r[method] for r in rows}
+    return matrix([g["labels"] for g in gold], cats), matrix([pred[g["key"]] for g in gold], cats), parts
+
+
+def factors(G, P, reps: int = REPS, seed: int = 20261230) -> tuple[np.ndarray, np.ndarray]:
+    """修正数 = 标准答案有几条 ÷ 程序说有几条。第二个返回值是把这些评论重抽 reps 次得到的修正数，用来算误差范围。"""
+    one = np.where(P.sum(0) > 0, G.sum(0) / np.maximum(P.sum(0), 1), 1.0)
+    rng, many = np.random.default_rng(seed), []
+    for _ in range(reps):
+        i = rng.integers(0, len(G), len(G))
+        many.append((G[i].sum(0) + 0.5) / (P[i].sum(0) + 0.5))
+    return one, np.array(many)
+
+
+def share_block(L, mask, cats, min_n, fac, facs, seed: int = 20261230) -> dict:
+    """占比 = 程序数出来的占比 × 修正数。误差范围把「碰巧抽到哪些评论」和「修正数本身不准」都算进去。"""
     n = int(mask.sum())
-    cells = {}
+    rng, cells = np.random.default_rng(seed), {}
     for j, c in enumerate(cats):
         k = int(L[mask, j].sum())
-        lo, hi = stats.wilson(k, n)
-        cells[c] = {"k": k, "share": k / n if n else None, "lo": lo, "hi": hi}
+        draws = np.minimum(rng.beta(k + 0.5, n - k + 0.5, len(facs)) * facs[:, j], 1)
+        lo, hi = np.percentile(draws, [2.5, 97.5])
+        share = min(k / n * fac[j], 1.0) if n else None
+        cells[c] = {"k": k, "raw": k / n if n else None, "share": share, "lo": float(min(lo, share or 0)), "hi": float(max(hi, share or 0))}
     return {"n": n, "enough": n >= min_n, "cats": cells}
 
 
-def error_factor(cats, method) -> tuple[dict, str]:
-    """标准答案有几条 ÷ 程序说有几条。程序多报的类小于 1，少报的类大于 1。有盲标结果就用盲标的，没有就用挑选份的。"""
-    for part in ("blind", "choose"):
-        f = ROOT / "results" / f"accuracy_{part}.json"
-        if f.exists():
-            per = store.read_json(f)[method]["per_label"]
-            return {c: per[c]["n_gold"] / per[c]["n_pred"] if per[c]["n_pred"] else 1.0 for c in cats}, part
-    return dict.fromkeys(cats, 1.0), ""
-
-
-def analyze(rows, cats, cfg, method, factor=None, factor_from="") -> tuple[dict, dict]:
+def analyze(rows, cats, cfg, method, fac=None, facs=None, fixed_on=()) -> tuple[dict, dict]:
     L = matrix([r[method] for r in rows], cats)
+    fac = np.ones(len(cats)) if fac is None else np.asarray(fac)
+    facs = np.ones((REPS, len(cats))) if facs is None else facs
     app, country = np.array([r["app"] for r in rows]), np.array([r["country"] for r in rows])
     stars, leaving = np.array([int(r["stars"]) for r in rows]), np.array([r[f"leaving_{method}"] == "1" for r in rows])
     apps, countries, min_n = list(cfg["apps"]), list(cfg["countries"]), cfg["min_n"]
-    shares = {"method": method, "min_n": min_n, "all": share_block(L, np.ones(len(rows), bool), cats, min_n),
-              "by_app": {a: share_block(L, app == a, cats, min_n) for a in apps},
-              "by_country": {c: share_block(L, country == c, cats, min_n) for c in countries},
-              "sea": share_block(L, np.isin(country, ["sg", "my"]), cats, min_n),
-              "by_cell": {f"{a}_{c}": share_block(L, (app == a) & (country == c), cats, min_n) for a in apps for c in countries}}
+
+    def block(mask):
+        return share_block(L, mask, cats, min_n, fac, facs)
+
+    shares = {"method": method, "min_n": min_n, "fixed_on": list(fixed_on), "factor": dict(zip(cats, fac.tolist(), strict=True)),
+              "all": block(np.ones(len(rows), bool)), "by_app": {a: block(app == a) for a in apps},
+              "by_country": {c: block(country == c) for c in countries}, "sea": block(np.isin(country, ["sg", "my"])),
+              "by_cell": {f"{a}_{c}": block((app == a) & (country == c)) for a in apps for c in countries}}
     judged = [c for c in countries if shares["by_country"][c]["enough"]]
     tests = [{"country": c, "cat": cats[j], **stats.shuffle_test(L[:, j], country == c, app)} for c in judged for j in range(len(cats))]
     usable = [t for t in tests if t["p"] is not None]
@@ -48,16 +71,13 @@ def analyze(rows, cats, cfg, method, factor=None, factor_from="") -> tuple[dict,
         t["differs"] = ok
     shares["judged_countries"], shares["country_tests"] = judged, tests
 
-    p = rank.parts(L, stars, leaving, country, judged, min_n)
-    keep = rank.stability(L, stars, leaving, country, np.array([f"{a}_{c}" for a, c in zip(app, country, strict=True)]), judged, min_n)
+    p = rank.parts(L, stars, leaving, country, judged, min_n, fac)
+    cell = np.array([f"{a}_{c}" for a, c in zip(app, country, strict=True)])
+    keep = rank.stability(L, stars, leaving, country, cell, judged, min_n, facs, REPS)
     orders = {how: [cats[j] for j in rank.order(rank.score(p, how))] for how in [*rank.WEIGHTS, "product"]}
+    raw = [cats[j] for j in rank.order(rank.score(rank.parts(L, stars, leaving, country, judged, min_n)))]
     s = rank.score(p)
-    fac = np.array([(factor or {}).get(c, 1.0) for c in cats])
-    fixed = p["share"] * fac
-    q = {**p, "reach": np.clip(fixed / fixed[p["ranked"]].max(), 0, 1) if p["ranked"].any() else p["reach"]}
-    corrected = {"from": factor_from, "order": [cats[j] for j in rank.order(rank.score(q))],
-                 "share": {c: float(fixed[j]) for j, c in enumerate(cats)}}
-    pri = {"method": method, "weights": rank.WEIGHTS, "judged_countries": judged, "orders": orders, "corrected": corrected,
+    pri = {"method": method, "weights": rank.WEIGHTS, "judged_countries": judged, "orders": orders, "raw_order": raw,
            "top1_same": len({o[0] for o in orders.values()}) == 1,
            "top5_same": len({frozenset(o[:5]) for o in orders.values()}) == 1,
            "table": [{"cat": c, "n": int(p["n"][j]), "share": float(p["share"][j]), "one_star": float(p["one_star"][j]),
@@ -83,7 +103,8 @@ def main():
         if m == method and len(have) != len(rows):
             sys.exit(f"选的是 {m}，但还有 {len(rows) - len(have)} 条没有结果")
         if len(have) == len(rows):
-            out[m] = analyze(rows, cats, cfg, m, *error_factor(cats, m))
+            G, P, parts = checked(rows, cats, m)
+            out[m] = analyze(rows, cats, cfg, m, *factors(G, P), parts)
     store.write_json(ROOT / "results" / "shares.json", out[method][0])
     store.write_json(ROOT / "results" / "priority.json", out[method][1])
     other = {"rules": "model", "model": "rules"}[method]

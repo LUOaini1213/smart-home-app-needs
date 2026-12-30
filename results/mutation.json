@@ -1,0 +1,210 @@
+{
+ "planted": 34,
+ "caught": 30,
+ "rows": [
+  {
+   "file": "shn/fetch.py",
+   "bug": "把昵称也存下来",
+   "caught": true,
+   "by": "FAILED tests/test_fetch_split.py::test_minimise_drops_nickname_and_raw_id"
+  },
+  {
+   "file": "shn/fetch.py",
+   "bug": "不该取的旧页也一直在取",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "shn/fetch.py",
+   "bug": "取不到时不换网址写法",
+   "caught": true,
+   "by": "FAILED tests/test_fetch_split.py::test_sweep_keeps_going_until_pages_arrive_and_respects_skip"
+  },
+  {
+   "file": "scripts/split.py",
+   "bug": "每格上限没算摸底份",
+   "caught": true,
+   "by": "FAILED tests/test_fetch_split.py::test_split_takes_only_recent_low_star_reviews_and_caps_each_cell"
+  },
+  {
+   "file": "scripts/split.py",
+   "bug": "摸底份又被抽进盲标份",
+   "caught": true,
+   "by": "FAILED tests/test_fetch_split.py::test_split_takes_only_recent_low_star_reviews_and_caps_each_cell"
+  },
+  {
+   "file": "scripts/split.py",
+   "bug": "抽样结果跟着下载先后变",
+   "caught": true,
+   "by": "FAILED tests/test_fetch_split.py::test_split_does_not_depend_on_download_order"
+  },
+  {
+   "file": "scripts/split.py",
+   "bug": "四、五星评论混进来",
+   "caught": true,
+   "by": "FAILED tests/test_fetch_split.py::test_split_takes_only_recent_low_star_reviews_and_caps_each_cell"
+  },
+  {
+   "file": "shn/text.py",
+   "bug": "没有看标题",
+   "caught": true,
+   "by": "FAILED tests/test_classify.py::test_rules_read_the_title_and_skip_lookalikes"
+  },
+  {
+   "file": "shn/rules.py",
+   "bug": "「看着像、其实不是」的说法没有挖掉",
+   "caught": true,
+   "by": "FAILED tests/test_classify.py::test_rules_read_the_title_and_skip_lookalikes"
+  },
+  {
+   "file": "shn/rules.py",
+   "bug": "词夹在别的词中间也算",
+   "caught": true,
+   "by": "FAILED tests/test_classify.py::test_rules_read_the_title_and_skip_lookalikes"
+  },
+  {
+   "file": "shn/evidence.py",
+   "bug": "只对上三个字母也算原话",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "shn/llm.py",
+   "bug": "编出来的原话没有丢掉",
+   "caught": true,
+   "by": "FAILED tests/test_classify.py::test_model_labels_without_a_real_quote_are_dropped"
+  },
+  {
+   "file": "shn/llm.py",
+   "bug": "清单里没有的类别也收",
+   "caught": true,
+   "by": "FAILED tests/test_classify.py::test_model_bad_format_is_asked_again_and_then_given_up"
+  },
+  {
+   "file": "shn/stats.py",
+   "bug": "误差范围的中心算错",
+   "caught": true,
+   "by": "FAILED tests/test_stats_rank.py::test_wilson_hand_check"
+  },
+  {
+   "file": "shn/stats.py",
+   "bug": "比国家时没有排除应用不同",
+   "caught": true,
+   "by": "FAILED tests/test_stats_rank.py::test_country_gap_is_compared_inside_each_app"
+  },
+  {
+   "file": "shn/stats.py",
+   "bug": "打平的不算进碰巧",
+   "caught": true,
+   "by": "FAILED tests/test_stats_rank.py::test_country_gap_is_compared_inside_each_app"
+  },
+  {
+   "file": "shn/stats.py",
+   "bug": "一次比很多个，没有收紧门槛",
+   "caught": true,
+   "by": "FAILED tests/test_stats_rank.py::test_benjamini_hochberg_hand_check"
+  },
+  {
+   "file": "shn/stats.py",
+   "bug": "条数太少的类也参加平均",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_model_is_picked_only_when_clearly_better"
+  },
+  {
+   "file": "shn/rank.py",
+   "bug": "只有几条的类也参加排名",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_small_cells_are_not_judged"
+  },
+  {
+   "file": "shn/rank.py",
+   "bug": "条数不够的国家也拿来判断一不一致",
+   "caught": false,
+   "by": ""
+  },
+  {
+   "file": "shn/rank.py",
+   "bug": "权重和设计稿不一样",
+   "caught": true,
+   "by": "FAILED tests/test_stats_rank.py::test_priority_scores_hand_check"
+  },
+  {
+   "file": "shn/rank.py",
+   "bug": "严重程度没有按类别算",
+   "caught": true,
+   "by": "FAILED tests/test_stats_rank.py::test_priority_scores_hand_check"
+  },
+  {
+   "file": "scripts/score.py",
+   "bug": "差一点点也换成大模型",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_model_is_picked_only_when_clearly_better"
+  },
+  {
+   "file": "scripts/score.py",
+   "bug": "大模型没跑完也能赢",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_unfinished_model_cannot_win"
+  },
+  {
+   "file": "scripts/score.py",
+   "bug": "没标完也收下",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_label_file_is_checked[lines0-/u8fd8/u6709 1 /u6761]"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "样本太少的格子也下结论",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_small_cells_are_not_judged"
+  },
+  {
+   "file": "scripts/make_labels.py",
+   "bug": "没跑过的写成没有问题",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_label_table_tells_not_run_from_no_problem"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "选了大模型，「说要走」却还用关键词的",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_leaving_follows_the_chosen_method"
+  },
+  {
+   "file": "shn/rank.py",
+   "bug": "排先后时没有修正分错的比例",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_known_errors_are_taken_out_of_the_ranking"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "修正数上下颠倒",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_correction_factor_hand_check"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "拿调过提示词的评论来修正",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_only_untouched_labelled_reviews_are_used_for_correction"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "误差范围没有算进分错",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_ranges_get_wider_when_the_correction_is_uncertain"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "换权重以后第一名变了也不说",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_words_say_when_the_first_place_changes"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "说明里有没填上的数也照样写出去",
+   "caught": false,
+   "by": ""
+  }
+ ]
+}

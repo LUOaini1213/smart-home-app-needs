@@ -104,9 +104,36 @@ def test_leaving_follows_the_chosen_method():
 def test_known_errors_are_taken_out_of_the_ranking():
     cfg = {"apps": {"x": 0}, "countries": {"us": 0}, "min_n": 1}
     rows = [{"model": "ads" if i < 6 else "cost", "app": "x", "country": "us", "stars": "1", "leaving_model": "0"} for i in range(10)]
-    p = analyze.analyze(rows, ["ads", "cost", "update"], cfg, "model", {"ads": 0.5, "cost": 1.5}, "choose")[1]
-    assert p["orders"]["main"][:2] == ["ads", "cost"] and p["corrected"]["order"][0] == "cost"
-    assert p["corrected"]["share"]["ads"] == pytest.approx(0.3) and p["corrected"]["share"]["cost"] == pytest.approx(0.6)
+    s, p = analyze.analyze(rows, ["ads", "cost", "update"], cfg, "model", [0.5, 1.5, 1.0])
+    assert p["raw_order"][0] == "ads" and p["orders"]["main"][0] == "cost"
+    a = s["all"]["cats"]
+    assert a["ads"]["raw"] == 0.6 and a["ads"]["share"] == pytest.approx(0.3) and a["cost"]["share"] == pytest.approx(0.6)
+    assert all(v["lo"] <= v["share"] <= v["hi"] <= 1 for v in a.values())
+
+
+def test_correction_factor_hand_check():
+    """标准答案 4 条、程序说 8 条，修正数是 0.5；程序一条没说的类不修正。"""
+    G, P = np.zeros((20, 3), bool), np.zeros((20, 3), bool)
+    G[:4, 0], P[:8, 0], G[:6, 1], P[:3, 1] = True, True, True, True
+    one, many = analyze.factors(G, P, reps=300)
+    assert one.tolist() == [0.5, 2.0, 1.0] and many.shape == (300, 3)
+    lo, hi = np.percentile(many[:, 0], [2.5, 97.5])
+    assert lo < 0.5 < hi and hi < 1.2
+
+
+def test_ranges_get_wider_when_the_correction_is_uncertain():
+    L, mask = np.array([[1]] * 30 + [[0]] * 70, bool), np.ones(100, bool)
+    sure, unsure = np.ones((2000, 1)), np.random.default_rng(1).choice([0.5, 1.5], (2000, 1))
+    a, b = (analyze.share_block(L, mask, ["x"], 30, [1.0], f)["cats"]["x"] for f in (sure, unsure))
+    assert a["share"] == b["share"] == 0.3 and b["hi"] - b["lo"] > 1.5 * (a["hi"] - a["lo"]) and 0.2 < a["lo"] < 0.25 and 0.36 < a["hi"] < 0.41
+
+
+def test_only_untouched_labelled_reviews_are_used_for_correction():
+    from conftest import ROOT
+    rows = score.load_csv(ROOT / "data" / "labels.csv")
+    cats = list(analyze.store.load_yaml(ROOT / "config" / "categories.yaml")["categories"])
+    G, P, parts = analyze.checked(rows, cats, "rules")
+    assert "explore" not in parts and len(G) == len(P) == 150 + 200 * ("blind" in parts)
 
 
 def test_words_say_when_the_first_place_changes():

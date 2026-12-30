@@ -46,6 +46,20 @@ def test_sweep_keeps_going_until_pages_arrive_and_respects_skip():
     assert res["left"] == [("a", "us", 3)] and len({u.rsplit("id=9/")[1] for u in calls}) > 1
 
 
+def test_sweep_stops_asking_for_pages_that_became_too_old():
+    """第一圈取到第 1 页以后，才知道后面的页都太旧；第二圈就不该再去要。"""
+    asked, got = [], []
+
+    def get(url):
+        asked.append(int(url.split("page=")[1].split("/")[0]))
+        return {"feed": {"entry": [entry(1)]}} if asked[-1] == 1 else {"feed": {}}
+
+    t = iter(range(100))
+    res = fetch.sweep([("a", "us", 1), ("a", "us", 5)], {"a": {"app_id": "9"}}, get=get, on_page=lambda i, rows: got.append(i), workers=1,
+                      pause=0, skip=lambda x: bool(got) and x[2] > 1, clock=lambda: next(t), deadline=6, sleep=lambda s: None)
+    assert asked == [1, 5] and res["left"] == []
+
+
 CFG = {"seed": 1, "since": "2025-01-01", "max_stars": 3, "per_cell": 20}
 
 

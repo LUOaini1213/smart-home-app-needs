@@ -45,6 +45,7 @@ def test_evidence_needs_the_words_to_be_there():
     s = "My camera’s feed is GONE, again!"
     assert evidence.check("feed is GONE", s) == "exact"
     assert evidence.check("my cameras feed is gone again", s) == "loose"
+    assert evidence.check("my camera exploded", s) == "made_up"
     assert evidence.check("my doorbell is gone", s) == "made_up" and evidence.check("is", s) == "made_up" and evidence.check("", s) == "made_up"
 
 
