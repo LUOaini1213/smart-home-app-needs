@@ -2,6 +2,7 @@
 import csv
 import json
 import re
+from collections import Counter
 
 import build_docs
 import pytest
@@ -75,7 +76,10 @@ def test_requirement_page_is_about_the_first_problem_and_is_checkable():
 
 def test_breakdown_adds_up():
     b = store.read_json(ROOT / "data" / "first_problem_breakdown.json")
-    assert sum(k["n"] for k in b["kinds"]) == b["read"] == 80
+    assert sum(k["n"] for k in b["kinds"]) == b["read"] == len(b["items"]) == 80
+    assert {k["id"]: k["n"] for k in b["kinds"]} == dict(Counter(b["items"].values()))
+    part = {r["key"]: r["part"] for r in rows("data/labels.csv")}
+    assert {part[k] for k in b["items"]} <= {"explore", "choose"}
 
 
 def test_results_and_choice_agree():

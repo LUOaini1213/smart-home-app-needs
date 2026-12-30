@@ -42,6 +42,7 @@ BUGS = [
     ("scripts/analyze.py", '"enough": n >= min_n', '"enough": True', "样本太少的格子也下结论"),
     ("scripts/make_labels.py", '"model": "-" if m is None else', '"model": "" if m is None else', "没跑过的写成没有问题"),
     ("scripts/analyze.py", 'r[f"leaving_{method}"]', 'r["leaving_rules"]', "选了大模型，「说要走」却还用关键词的"),
+    ("scripts/analyze.py", 'fixed = p["share"] * fac', 'fixed = p["share"]', "分错的比例没有扣掉"),
     ("scripts/build_docs.py", 'if not other else', 'if True else', "换权重以后第一名变了也不说"),
     ("scripts/build_docs.py", "raise KeyError(", "print(", "说明里有没填上的数也照样写出去"),
 ]

@@ -146,6 +146,16 @@ def rank_words(d: dict) -> str:
     return f"{one}。{two}。"
 
 
+def corrected_words(d: dict) -> str:
+    """把分错的比例扣掉以后再排一遍，先后变不变。"""
+    c, cats, main = d["priority"]["corrected"], d["cats"], d["priority"]["orders"]["main"]
+    first = "第一名还是" if c["order"][0] == main[0] else "第一名变成"
+    gone, came = [x for x in main[:5] if x not in c["order"][:5]], [x for x in c["order"][:5] if x not in main[:5]]
+    rest = "前五类不变" if not gone else (f"前五名里{'、'.join('「' + cats[x]['name'] + '」' for x in gone)}掉出去，"
+                                      f"换成{'、'.join('「' + cats[x]['name'] + '」' for x in came)}")
+    return f"程序有的类多报、有的类少报，按{PART_NAME[c['from']]}上的出入把占比修正以后再排：{first}「{cats[c['order'][0]]['name']}」，{rest}。"
+
+
 def facts(d: dict) -> dict:
     p, s, cats, cells, a = d["priority"], d["shares"], d["cats"], d["cells"], d["accuracy_choose"]
     method, top = p["method"], top_rows(d)
@@ -166,19 +176,20 @@ def facts(d: dict) -> dict:
         "share1": cats[by_share[0]]["name"], "share1_v": pct(share(by_share[0])["share"]),
         "share2": cats[by_share[1]]["name"], "share2_v": pct(share(by_share[1])["share"]),
         "share3": cats[by_share[2]]["name"], "share3_v": pct(share(by_share[2])["share"]),
-        "rank_words": rank_words(d), "country_words": country_words(d),
+        "rank_words": rank_words(d), "corrected_words": corrected_words(d),
+        "corrected": md_table(["问题", "程序数出来的占比", "修正以后的占比"], [[v["name"], pct(share(c)["share"]), pct(p["corrected"]["share"][c])] for c, v in cats.items()]), "country_words": country_words(d),
         "judged": "、".join(d["cfg"]["countries"][c] for c in p["judged_countries"]), "n_judged": len(p["judged_countries"]),
         "n_tests": len(s["country_tests"]), "n_differs": sum(bool(t.get("differs")) for t in s["country_tests"]),
         "sg_n": s["by_country"]["sg"]["n"], "my_n": s["by_country"]["my"]["n"],
         "choose_n": a["n"], "rules_f1": f"{a['rules']['macro_f1']:.2f}", "model_f1": f"{a['model']['macro_f1']:.2f}",
         "diff": signed(a["diff"]), "diff_lo": signed(a["diff_ci"][0]), "diff_hi": signed(a["diff_ci"][1]),
         "leave_n": a["leaving"][method]["n_gold"],
-        "leave_words": "，".join(f"{METHOD_NAME[m]}查全 {pct(a['leaving'][m]['recall'])}、查准 {pct(a['leaving'][m]['precision'])}" for m in ("rules", "model")),
+        "leave_over": f"{a['leaving'][method]['n_pred']} 条，标准答案是 {a['leaving'][method]['n_gold']} 条", "leave_words": "，".join(f"{METHOD_NAME[m]}查全 {pct(a['leaving'][m]['recall'])}、查准 {pct(a['leaving'][m]['precision'])}" for m in ("rules", "model")),
         "gold_words": gold_words(a, cats),
         "weak": "、".join(f"「{cats[c]['name']}」" for c in a[method]["weak"]) or "没有",
         "accuracy_choose": accuracy_table(d, "choose"), "labels_choose": label_table(d, "choose"),
-        "top5": md_table(["先后", "哪类问题", "先做什么", "低分评论里占", "这类里说要走的"],
-                         [[i, cats[r["cat"]]["name"], d["words"][r["cat"]]["do"], pct(r["share"]), pct(r["leaving"])] for i, r in enumerate(top, 1)]),
+        "top5": md_table(["先后", "哪类问题", "先做什么", "低分评论里占", "这类里打 1 星的"],
+                         [[i, cats[r["cat"]]["name"], d["words"][r["cat"]]["do"], pct(r["share"]), pct(r["one_star"])] for i, r in enumerate(top, 1)]),
         "ranking": md_table(["先后", "问题", "条数", "占比", "1 星的", "说要走的", "进前三的国家", "多不多", "严不严重", "一不一致", "先后分", "重抽时排第一", "重抽时进前五"],
                             [[i if r["ranked"] else "—", cats[r["cat"]]["name"], r["n"], pct(r["share"]), pct(r["one_star"]), pct(r["leaving"]),
                               f"{r['countries_top3']} / {len(p['judged_countries'])}", *[f"{r[k]:.2f}" for k in ("reach_score", "severity_score", "agree_score")],
@@ -222,7 +233,7 @@ def facts(d: dict) -> dict:
 def page(d: dict, f: dict) -> str:
     cats, s, p = d["cats"], d["shares"], d["priority"]
     top = "".join(f'<li><span class="no">{i}</span><div><b>{html.escape(d["words"][r["cat"]]["do"])}</b>'
-                  f'<span class="small">对应「{html.escape(cats[r["cat"]]["name"])}」：{pct(r["share"])} 的低分评论提到，其中 {pct(r["leaving"])} 的人说要退货、换牌子或不用了。多半由{html.escape(d["words"][r["cat"]]["who"])}来定。</span></div></li>'
+                  f'<span class="small">对应「{html.escape(cats[r["cat"]]["name"])}」：{pct(r["share"])} 的低分评论提到，其中 {pct(r["one_star"])} 打了 1 星。多半由{html.escape(d["words"][r["cat"]]["who"])}来定。</span></div></li>'
                   for i, r in enumerate(top_rows(d), 1))
     rows, order = [], sorted(cats, key=lambda c: -s["all"]["cats"][c]["k"])
     big = {k: b for k, b in s["by_country"].items()}

@@ -21,7 +21,17 @@ def share_block(L, mask, cats, min_n) -> dict:
     return {"n": n, "enough": n >= min_n, "cats": cells}
 
 
-def analyze(rows, cats, cfg, method) -> tuple[dict, dict]:
+def error_factor(cats, method) -> tuple[dict, str]:
+    """标准答案有几条 ÷ 程序说有几条。程序多报的类小于 1，少报的类大于 1。有盲标结果就用盲标的，没有就用挑选份的。"""
+    for part in ("blind", "choose"):
+        f = ROOT / "results" / f"accuracy_{part}.json"
+        if f.exists():
+            per = store.read_json(f)[method]["per_label"]
+            return {c: per[c]["n_gold"] / per[c]["n_pred"] if per[c]["n_pred"] else 1.0 for c in cats}, part
+    return dict.fromkeys(cats, 1.0), ""
+
+
+def analyze(rows, cats, cfg, method, factor=None, factor_from="") -> tuple[dict, dict]:
     L = matrix([r[method] for r in rows], cats)
     app, country = np.array([r["app"] for r in rows]), np.array([r["country"] for r in rows])
     stars, leaving = np.array([int(r["stars"]) for r in rows]), np.array([r[f"leaving_{method}"] == "1" for r in rows])
@@ -42,7 +52,12 @@ def analyze(rows, cats, cfg, method) -> tuple[dict, dict]:
     keep = rank.stability(L, stars, leaving, country, np.array([f"{a}_{c}" for a, c in zip(app, country, strict=True)]), judged, min_n)
     orders = {how: [cats[j] for j in rank.order(rank.score(p, how))] for how in [*rank.WEIGHTS, "product"]}
     s = rank.score(p)
-    pri = {"method": method, "weights": rank.WEIGHTS, "judged_countries": judged, "orders": orders,
+    fac = np.array([(factor or {}).get(c, 1.0) for c in cats])
+    fixed = p["share"] * fac
+    q = {**p, "reach": np.clip(fixed / fixed[p["ranked"]].max(), 0, 1) if p["ranked"].any() else p["reach"]}
+    corrected = {"from": factor_from, "order": [cats[j] for j in rank.order(rank.score(q))],
+                 "share": {c: float(fixed[j]) for j, c in enumerate(cats)}}
+    pri = {"method": method, "weights": rank.WEIGHTS, "judged_countries": judged, "orders": orders, "corrected": corrected,
            "top1_same": len({o[0] for o in orders.values()}) == 1,
            "top5_same": len({frozenset(o[:5]) for o in orders.values()}) == 1,
            "table": [{"cat": c, "n": int(p["n"][j]), "share": float(p["share"][j]), "one_star": float(p["one_star"][j]),
@@ -68,7 +83,7 @@ def main():
         if m == method and len(have) != len(rows):
             sys.exit(f"选的是 {m}，但还有 {len(rows) - len(have)} 条没有结果")
         if len(have) == len(rows):
-            out[m] = analyze(rows, cats, cfg, m)
+            out[m] = analyze(rows, cats, cfg, m, *error_factor(cats, m))
     store.write_json(ROOT / "results" / "shares.json", out[method][0])
     store.write_json(ROOT / "results" / "priority.json", out[method][1])
     other = {"rules": "model", "model": "rules"}[method]

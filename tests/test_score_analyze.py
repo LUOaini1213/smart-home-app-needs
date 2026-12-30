@@ -101,6 +101,14 @@ def test_leaving_follows_the_chosen_method():
     assert analyze.analyze(rows, cats, cfg, "model")[1]["all_leaving"] == 1 and analyze.analyze(rows, cats, cfg, "rules")[1]["all_leaving"] == 0
 
 
+def test_known_errors_are_taken_out_of_the_ranking():
+    cfg = {"apps": {"x": 0}, "countries": {"us": 0}, "min_n": 1}
+    rows = [{"model": "ads" if i < 6 else "cost", "app": "x", "country": "us", "stars": "1", "leaving_model": "0"} for i in range(10)]
+    p = analyze.analyze(rows, ["ads", "cost", "update"], cfg, "model", {"ads": 0.5, "cost": 1.5}, "choose")[1]
+    assert p["orders"]["main"][:2] == ["ads", "cost"] and p["corrected"]["order"][0] == "cost"
+    assert p["corrected"]["share"]["ads"] == pytest.approx(0.3) and p["corrected"]["share"]["cost"] == pytest.approx(0.6)
+
+
 def test_words_say_when_the_first_place_changes():
     import build_docs
     cats = {c: {"name": c} for c in "abcdef"}

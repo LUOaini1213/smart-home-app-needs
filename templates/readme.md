@@ -15,7 +15,7 @@
 
 {{top5}}
 
-- {{rank_words}}
+- {{rank_words}}{{corrected_words}}
 - 各国差别：{{country_words}}。
 - 样本少的地方不下结论：{{cells_all}} 个「应用加国家」的格子里，只有 {{cells_enough}} 个够 {{min_n}} 条。新加坡 {{sg_n}} 条、马来西亚 {{my_n}} 条，各应用合起来才够看。
 

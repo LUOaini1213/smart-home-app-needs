@@ -96,7 +96,7 @@ let how="main";
 function rank(){
   $("#how").replaceChildren(...Object.entries(names).map(([k,v])=>{const b=el("button","",v);b.type="button";b.setAttribute("aria-pressed",k===how);b.onclick=()=>{how=k;rank()};return b}));
   const t=$("#rank"),by=Object.fromEntries(D.priority.table.map(r=>[r.cat,r]));t.replaceChildren();
-  const hd=el("tr");["名次","问题","提到的占比","这类里打 1 星的","这类里说要走的","进前三的国家","名次变化"].forEach(x=>hd.append(el("th","",x)));t.append(hd);
+  const hd=el("tr");["名次","问题","提到的占比","这类里打 1 星的","说要走的（程序数的）","进前三的国家","名次变化"].forEach(x=>hd.append(el("th","",x)));t.append(hd);
   D.priority.orders[how].forEach((c,i)=>{const r=by[c],tr=el("tr"),was=D.priority.orders.main.indexOf(c),d=was-i;
     [i+1,D.cats[c].name,pct(r.share),pct(r.one_star),pct(r.leaving),`${r.countries_top3} / ${D.priority.judged_countries.length}`,how==="main"||!d?"—":d>0?`升 ${d}`:`降 ${-d}`].forEach((x,j)=>{const td=el("td","",x);if(j===1)td.style.textAlign="left";tr.append(td)});t.append(tr)});
   hd.children[1].style.textAlign="left";
