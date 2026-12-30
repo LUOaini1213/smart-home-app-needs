@@ -1,6 +1,6 @@
 # 智能家居应用的低分评论，变成「先改哪几件」
 
-读 8 款智能家居、安防摄像头和家用路由器应用（Tapo、eufy、Ring、Reolink、Arlo、Google Home、eero、Deco）在 6 个国家的 1411 条低分公开评论，分成 10 类问题，排出先做哪几件，并把第一件写成一页产品需求。提到最多的是「闪退、功能失灵」（28%）；综合多少人提、多严重、各国是否一致，排第一的是「闪退、功能失灵」。最大的局限：写评论的只是少数人，而且准确率还没有定论：另外留了 200 条从没打开过的评论，等别人盲标完再算。
+读 8 款智能家居、安防摄像头和家用路由器应用（Tapo、eufy、Ring、Reolink、Arlo、Google Home、eero、Deco）在 6 个国家的 450 条低分公开评论，分成 10 类问题，排出先做哪几件，并把第一件写成一页产品需求。提到最多的是「难用、缺功能」（36%）；综合多少人提、多严重、各国是否一致，排第一的是「难用、缺功能」。最大的局限：写评论的只是少数人，而且准确率还没有定论：另外留了 200 条从没打开过的评论，等别人盲标完再算。
 
 | 想看什么 | 在哪里 |
 |---|---|
@@ -13,17 +13,17 @@
 
 ## 先做这五件
 
-| 先后 | 哪类问题 | 先做什么 | 低分评论里占 | 这类里说要走的 |
+| 先后 | 哪类问题 | 先做什么 | 低分评论里占 | 这类里打 1 星的 |
 | --- | --- | --- | --- | --- |
-| 1 | 闪退、功能失灵 | 列出用户每天用的几个功能，发布前逐个在旧手机和旧设备上跑一遍 | 28% | 4% |
-| 2 | 更新以后变差 | 更新前先小范围试，出事能退回去；常用功能的位置不随便动 | 26% | 4% |
-| 3 | 难用、缺功能 | 每天用的三四个动作一步到位，去掉老功能之前先问用的人 | 16% | 3% |
-| 4 | 连不上、老掉线 | 让设备掉线以后自己连回来，连不上时说清楚断在哪一段（手机、路由器、云端还是设备） | 13% | 6% |
-| 5 | 订阅收费和价格 | 把不订阅能用什么、不能用什么写在包装和购买页上，基本的提醒和录像不锁 | 9% | 8% |
+| 1 | 难用、缺功能 | 每天用的三四个动作一步到位，去掉老功能之前先问用的人 | 36% | 61% |
+| 2 | 闪退、功能失灵 | 列出用户每天用的几个功能，发布前逐个在旧手机和旧设备上跑一遍 | 34% | 72% |
+| 3 | 更新以后变差 | 更新前先小范围试，出事能退回去；常用功能的位置不随便动 | 22% | 65% |
+| 4 | 订阅收费和价格 | 把不订阅能用什么、不能用什么写在包装和购买页上，基本的提醒和录像不锁 | 16% | 72% |
+| 5 | 连不上、老掉线 | 让设备掉线以后自己连回来，连不上时说清楚断在哪一段（手机、路由器、云端还是设备） | 16% | 79% |
 
-- 换另外四套权重，第一名都不变。每套权重都进前五的有 4 类：「闪退、功能失灵」「更新以后变差」「难用、缺功能」「连不上、老掉线」。
+- 换权重以后第一名会变：「严重最重」时第一是「闪退、功能失灵」，「三个分相乘」时第一是「闪退、功能失灵」；其余几套第一名不变。前五名都是同样五类。程序有的类多报、有的类少报，按挑选份上的出入把占比修正以后再排：第一名变成「闪退、功能失灵」，前五类不变。
 - 各国差别：没有一处过得了检验。
-- 样本少的地方不下结论：48 个「应用加国家」的格子里，只有 26 个够 30 条。新加坡 91 条、马来西亚 76 条，各应用合起来才够看。
+- 样本少的地方不下结论：48 个「应用加国家」的格子里，只有 0 个够 30 条。新加坡 26 条、马来西亚 25 条，各应用合起来才够看。
 
 ## 怎么做的
 
@@ -39,9 +39,9 @@
 | 做法 | 宏平均 F1（95% 区间） | 微平均 F1 |
 | --- | --- | --- |
 | 关键词规则 | 0.62（0.55 到 0.67） | 0.62 |
-| 本机大模型 | 0.00（0.00 到 0.00） | 0.00 |
+| 本机大模型 | 0.70（0.64 到 0.74） | 0.71 |
 
-差距是 −0.62（95% 区间 −0.67 到 −0.55），按事先写好的规则，用**关键词规则**。
+差距是 +0.08（95% 区间 +0.02 到 +0.15），按事先写好的规则，用**本机大模型**。
 
 另外留了 200 条开发时从没打开过的评论，等别人盲标。标完以前，不能说准确率是多少。
 
@@ -53,7 +53,7 @@ python -m pytest                      # 测试，不联网，不用大模型
 python scripts/reproduce.py           # 从仓库里的标签重算全部结果、说明和网页
 ```
 
-从头来一遍要先取评论（取到的会是新的评论，数字会不同）：`scripts/fetch_reviews.py`，`scripts/split.py`，`scripts/run_llm.py`（要本机装 Ollama），`scripts/make_labels.py`，再运行 `scripts/reproduce.py`。大模型在 4 GB 显存的笔记本上，每条评论约 0 秒。
+从头来一遍要先取评论（取到的会是新的评论，数字会不同）：`scripts/fetch_reviews.py`，`scripts/split.py`，`scripts/run_llm.py`（要本机装 Ollama），`scripts/make_labels.py`，再运行 `scripts/reproduce.py`。大模型在 4 GB 显存的笔记本上，每条评论约 3.63 秒。
 
 盲标完成以后算分，一条命令：`python scripts/score.py blind --labels 标好的文件.jsonl --by "谁标的"`。
 
@@ -77,4 +77,4 @@ python scripts/reproduce.py           # 从仓库里的标签重算全部结果�
 
 ## English summary
 
-1411 public one-to-three-star App Store reviews of 8 smart home, security camera and router apps in 6 countries, sorted into 10 problem types and turned into a ranked list of what to fix first, a one-page product requirement and an offline web page. Shares are of low-star reviews, not of all users, and come with 95% intervals; cells with fewer than 30 reviews are not judged. Countries are compared within the same app. A keyword list and a 4B model on a laptop were compared under a rule fixed in advance; reference labels were made by an AI assistant. No review text is stored in this repository. Personal study project, not affiliated with any of the apps or with Apple.
+450 public one-to-three-star App Store reviews of 8 smart home, security camera and router apps in 6 countries, sorted into 10 problem types and turned into a ranked list of what to fix first, a one-page product requirement and an offline web page. Shares are of low-star reviews, not of all users, and come with 95% intervals; cells with fewer than 30 reviews are not judged. Countries are compared within the same app. A keyword list and a 4B model on a laptop were compared under a rule fixed in advance; reference labels were made by an AI assistant. No review text is stored in this repository. Personal study project, not affiliated with any of the apps or with Apple.

@@ -12,31 +12,31 @@
   "ads",
   "usability"
  ],
- "model_missing": 100,
+ "model_missing": 0,
  "rules": {
-  "macro_f1": 0.8608221558866168,
+  "macro_f1": 0.86082,
   "macro_ci": [
-   0.803170129466277,
-   0.9052323242819286
+   0.80317,
+   0.90523
   ],
-  "micro_f1": 0.8369230769230769,
-  "false_on_empty": 0.3333333333333333,
+  "micro_f1": 0.83692,
+  "false_on_empty": 0.33333,
   "n_empty": 3,
   "per_label": {
    "connection": {
     "n_gold": 20,
     "n_pred": 19,
     "tp": 18,
-    "precision": 0.9473684210526315,
+    "precision": 0.94737,
     "recall": 0.9,
-    "f1": 0.9230769230769231
+    "f1": 0.92308
    },
    "setup": {
     "n_gold": 3,
     "n_pred": 7,
     "tp": 2,
-    "precision": 0.2857142857142857,
-    "recall": 0.6666666666666666,
+    "precision": 0.28571,
+    "recall": 0.66667,
     "f1": 0.4
    },
    "slow": {
@@ -45,31 +45,31 @@
     "tp": 9,
     "precision": 0.9,
     "recall": 1.0,
-    "f1": 0.9473684210526315
+    "f1": 0.94737
    },
    "alerts": {
     "n_gold": 16,
     "n_pred": 12,
     "tp": 11,
-    "precision": 0.9166666666666666,
+    "precision": 0.91667,
     "recall": 0.6875,
-    "f1": 0.7857142857142857
+    "f1": 0.78571
    },
    "broken": {
     "n_gold": 26,
     "n_pred": 34,
     "tp": 23,
-    "precision": 0.6764705882352942,
-    "recall": 0.8846153846153846,
-    "f1": 0.7666666666666667
+    "precision": 0.67647,
+    "recall": 0.88462,
+    "f1": 0.76667
    },
    "update": {
     "n_gold": 28,
     "n_pred": 33,
     "tp": 28,
-    "precision": 0.8484848484848485,
+    "precision": 0.84848,
     "recall": 1.0,
-    "f1": 0.9180327868852459
+    "f1": 0.91803
    },
    "account": {
     "n_gold": 8,
@@ -77,15 +77,15 @@
     "tp": 8,
     "precision": 0.8,
     "recall": 1.0,
-    "f1": 0.8888888888888888
+    "f1": 0.88889
    },
    "cost": {
     "n_gold": 11,
     "n_pred": 15,
     "tp": 11,
-    "precision": 0.7333333333333333,
+    "precision": 0.73333,
     "recall": 1.0,
-    "f1": 0.8461538461538461
+    "f1": 0.84615
    },
    "ads": {
     "n_gold": 8,
@@ -93,126 +93,120 @@
     "tp": 8,
     "precision": 0.8,
     "recall": 1.0,
-    "f1": 0.8888888888888888
+    "f1": 0.88889
    },
    "usability": {
     "n_gold": 23,
     "n_pred": 23,
     "tp": 18,
-    "precision": 0.782608695652174,
-    "recall": 0.782608695652174,
-    "f1": 0.782608695652174
+    "precision": 0.78261,
+    "recall": 0.78261,
+    "f1": 0.78261
    }
   },
   "weak": []
  },
  "model": {
-  "macro_f1": 0.0,
+  "macro_f1": 0.76919,
   "macro_ci": [
-   0.0,
-   0.0
+   0.69956,
+   0.81935
   ],
-  "micro_f1": 0.0,
-  "false_on_empty": 0.0,
+  "micro_f1": 0.75439,
+  "false_on_empty": 0.33333,
   "n_empty": 3,
   "per_label": {
    "connection": {
     "n_gold": 20,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 18,
+    "tp": 17,
+    "precision": 0.94444,
+    "recall": 0.85,
+    "f1": 0.89474
    },
    "setup": {
     "n_gold": 3,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 8,
+    "tp": 3,
+    "precision": 0.375,
+    "recall": 1.0,
+    "f1": 0.54545
    },
    "slow": {
     "n_gold": 9,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 9,
+    "tp": 7,
+    "precision": 0.77778,
+    "recall": 0.77778,
+    "f1": 0.77778
    },
    "alerts": {
     "n_gold": 16,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 13,
+    "tp": 13,
+    "precision": 1.0,
+    "recall": 0.8125,
+    "f1": 0.89655
    },
    "broken": {
     "n_gold": 26,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 37,
+    "tp": 23,
+    "precision": 0.62162,
+    "recall": 0.88462,
+    "f1": 0.73016
    },
    "update": {
     "n_gold": 28,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 27,
+    "tp": 22,
+    "precision": 0.81481,
+    "recall": 0.78571,
+    "f1": 0.8
    },
    "account": {
     "n_gold": 8,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 13,
+    "tp": 7,
+    "precision": 0.53846,
+    "recall": 0.875,
+    "f1": 0.66667
    },
    "cost": {
     "n_gold": 11,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 16,
+    "tp": 9,
+    "precision": 0.5625,
+    "recall": 0.81818,
+    "f1": 0.66667
    },
    "ads": {
     "n_gold": 8,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 9,
+    "tp": 7,
+    "precision": 0.77778,
+    "recall": 0.875,
+    "f1": 0.82353
    },
    "usability": {
     "n_gold": 23,
-    "n_pred": 0,
-    "tp": 0,
-    "precision": null,
-    "recall": 0.0,
-    "f1": 0.0
+    "n_pred": 40,
+    "tp": 21,
+    "precision": 0.525,
+    "recall": 0.91304,
+    "f1": 0.66667
    }
   },
   "weak": [
-   "connection",
-   "slow",
-   "alerts",
-   "broken",
-   "update",
    "account",
    "cost",
-   "ads",
    "usability"
   ]
  },
- "diff": -0.8608221558866168,
+ "diff": -0.09163,
  "diff_ci": [
-  -0.9052323242819287,
-  -0.803170129466277
+  -0.15457,
+  -0.03264
  ],
  "pick": "rules",
  "good_enough": true,
@@ -227,11 +221,11 @@
   },
   "model": {
    "n_gold": 13,
-   "n_pred": 0,
-   "tp": 0,
-   "precision": null,
-   "recall": 0.0,
-   "f1": 0.0
+   "n_pred": 18,
+   "tp": 11,
+   "precision": 0.61111,
+   "recall": 0.84615,
+   "f1": 0.70968
   }
  }
 }

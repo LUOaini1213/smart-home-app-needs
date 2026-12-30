@@ -2,4 +2,4 @@
 method: model
 prompt: v3
 # 「其余」份用前多少条（抽样时已经随机打乱）。大模型一条要约 4 秒，和别的活共用一块显卡，跑不完就少用一些。
-rest_used: 961
+rest_used: 0
