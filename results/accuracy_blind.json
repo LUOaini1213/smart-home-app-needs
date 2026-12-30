@@ -1,0 +1,239 @@
+{
+ "n": 200,
+ "min_gold": 5,
+ "macro_over": [
+  "connection",
+  "setup",
+  "slow",
+  "alerts",
+  "broken",
+  "update",
+  "account",
+  "cost",
+  "ads",
+  "usability"
+ ],
+ "model_missing": 0,
+ "rules": {
+  "macro_f1": 0.66254,
+  "macro_ci": [
+   0.60423,
+   0.70742
+  ],
+  "micro_f1": 0.64394,
+  "false_on_empty": 0.28571,
+  "n_empty": 14,
+  "per_label": {
+   "connection": {
+    "n_gold": 32,
+    "n_pred": 24,
+    "tp": 20,
+    "precision": 0.83333,
+    "recall": 0.625,
+    "f1": 0.71429
+   },
+   "setup": {
+    "n_gold": 12,
+    "n_pred": 14,
+    "tp": 7,
+    "precision": 0.5,
+    "recall": 0.58333,
+    "f1": 0.53846
+   },
+   "slow": {
+    "n_gold": 20,
+    "n_pred": 23,
+    "tp": 18,
+    "precision": 0.78261,
+    "recall": 0.9,
+    "f1": 0.83721
+   },
+   "alerts": {
+    "n_gold": 23,
+    "n_pred": 19,
+    "tp": 15,
+    "precision": 0.78947,
+    "recall": 0.65217,
+    "f1": 0.71429
+   },
+   "broken": {
+    "n_gold": 48,
+    "n_pred": 54,
+    "tp": 22,
+    "precision": 0.40741,
+    "recall": 0.45833,
+    "f1": 0.43137
+   },
+   "update": {
+    "n_gold": 39,
+    "n_pred": 42,
+    "tp": 34,
+    "precision": 0.80952,
+    "recall": 0.87179,
+    "f1": 0.83951
+   },
+   "account": {
+    "n_gold": 19,
+    "n_pred": 12,
+    "tp": 10,
+    "precision": 0.83333,
+    "recall": 0.52632,
+    "f1": 0.64516
+   },
+   "cost": {
+    "n_gold": 12,
+    "n_pred": 20,
+    "tp": 9,
+    "precision": 0.45,
+    "recall": 0.75,
+    "f1": 0.5625
+   },
+   "ads": {
+    "n_gold": 14,
+    "n_pred": 18,
+    "tp": 13,
+    "precision": 0.72222,
+    "recall": 0.92857,
+    "f1": 0.8125
+   },
+   "usability": {
+    "n_gold": 53,
+    "n_pred": 30,
+    "tp": 22,
+    "precision": 0.73333,
+    "recall": 0.41509,
+    "f1": 0.53012
+   }
+  },
+  "weak": [
+   "setup",
+   "broken",
+   "account",
+   "cost",
+   "usability"
+  ]
+ },
+ "model": {
+  "macro_f1": 0.71735,
+  "macro_ci": [
+   0.66981,
+   0.75397
+  ],
+  "micro_f1": 0.72093,
+  "false_on_empty": 0.14286,
+  "n_empty": 14,
+  "per_label": {
+   "connection": {
+    "n_gold": 32,
+    "n_pred": 33,
+    "tp": 26,
+    "precision": 0.78788,
+    "recall": 0.8125,
+    "f1": 0.8
+   },
+   "setup": {
+    "n_gold": 12,
+    "n_pred": 20,
+    "tp": 11,
+    "precision": 0.55,
+    "recall": 0.91667,
+    "f1": 0.6875
+   },
+   "slow": {
+    "n_gold": 20,
+    "n_pred": 20,
+    "tp": 15,
+    "precision": 0.75,
+    "recall": 0.75,
+    "f1": 0.75
+   },
+   "alerts": {
+    "n_gold": 23,
+    "n_pred": 18,
+    "tp": 14,
+    "precision": 0.77778,
+    "recall": 0.6087,
+    "f1": 0.68293
+   },
+   "broken": {
+    "n_gold": 48,
+    "n_pred": 66,
+    "tp": 38,
+    "precision": 0.57576,
+    "recall": 0.79167,
+    "f1": 0.66667
+   },
+   "update": {
+    "n_gold": 39,
+    "n_pred": 41,
+    "tp": 33,
+    "precision": 0.80488,
+    "recall": 0.84615,
+    "f1": 0.825
+   },
+   "account": {
+    "n_gold": 19,
+    "n_pred": 21,
+    "tp": 13,
+    "precision": 0.61905,
+    "recall": 0.68421,
+    "f1": 0.65
+   },
+   "cost": {
+    "n_gold": 12,
+    "n_pred": 28,
+    "tp": 11,
+    "precision": 0.39286,
+    "recall": 0.91667,
+    "f1": 0.55
+   },
+   "ads": {
+    "n_gold": 14,
+    "n_pred": 17,
+    "tp": 13,
+    "precision": 0.76471,
+    "recall": 0.92857,
+    "f1": 0.83871
+   },
+   "usability": {
+    "n_gold": 53,
+    "n_pred": 66,
+    "tp": 43,
+    "precision": 0.65152,
+    "recall": 0.81132,
+    "f1": 0.72269
+   }
+  },
+  "weak": [
+   "setup",
+   "broken",
+   "cost"
+  ]
+ },
+ "diff": 0.05481,
+ "diff_ci": [
+  0.00259,
+  0.1105
+ ],
+ "pick": "model",
+ "good_enough": true,
+ "leaving": {
+  "rules": {
+   "n_gold": 17,
+   "n_pred": 8,
+   "tp": 6,
+   "precision": 0.75,
+   "recall": 0.35294,
+   "f1": 0.48
+  },
+  "model": {
+   "n_gold": 17,
+   "n_pred": 24,
+   "tp": 16,
+   "precision": 0.66667,
+   "recall": 0.94118,
+   "f1": 0.78049
+  }
+ },
+ "labelled_by": "另一个没有参与开发的 AI 助手"
+}
