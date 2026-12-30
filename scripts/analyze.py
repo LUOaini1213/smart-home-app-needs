@@ -62,6 +62,17 @@ def hand_only(rows, cats, cfg, parts=("choose", "blind")) -> dict | None:
             "count": dict(zip(cats, p["n"].tolist(), strict=True)), "one_star": dict(zip(cats, p["one_star"].tolist(), strict=True))}
 
 
+def gold_gaps(rows, cats, tests, parts=("choose", "blind")) -> None:
+    """过了检验的那几处，只用标准答案再比一次，看方向一不一样。条数很少，不做检验。"""
+    gold = [g for part in parts if (f := ROOT / "data" / "gold" / f"{part}.csv").exists() for g in load_csv(f)]
+    info = {r["key"]: r for r in rows}
+    G, app = matrix([g["labels"] for g in gold], cats).astype(float), np.array([info[g["key"]]["app"] for g in gold])
+    country = np.array([info[g["key"]]["country"] for g in gold])
+    for t in tests:
+        if t.get("differs"):
+            t["gap_gold"], t["n_gold"] = stats.within_app_gap(G[:, cats.index(t["cat"])], country == t["country"], app), int((country == t["country"]).sum())
+
+
 def without_each_country(L, stars, leaving, country, judged, min_n, fac) -> dict[str, int]:
     """把一个国家的评论整个拿掉再排，第一名是哪一类。返回 {国家: 类别的序号}。"""
     out = {}
@@ -113,6 +124,7 @@ def analyze(rows, cats, cfg, method, fac=None, facs=None, fixed_on=()) -> tuple[
     usable = [t for t in tests if t["p"] is not None]
     for t, ok in zip(usable, stats.benjamini_hochberg([t["p"] for t in usable]), strict=True):
         t["differs"] = ok
+        t["gap_fixed"] = t["gap"] * float(fac[cats.index(t["cat"])])      # 和占比一样，按分错的比例修正
     shares["judged_countries"], shares["country_tests"] = judged, tests
 
     p = rank.parts(L, stars, leaving, country, judged, min_n, fac)
@@ -151,6 +163,7 @@ def main():
             G, P, parts = checked(rows, cats, m)
             out[m] = analyze(rows, cats, cfg, m, *factors(G, P), parts)
             out[m][0]["factor_by_language"] = german_factors(rows, G, P, cats)
+            gold_gaps(rows, cats, out[m][0]["country_tests"])
     other = {"rules": "model", "model": "rules"}[method]
     pri = out[method][1]
     pri["hand_only"] = hand_only(rows, cats, cfg)

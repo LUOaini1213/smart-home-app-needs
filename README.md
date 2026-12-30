@@ -1,6 +1,6 @@
 # 智能家居应用的低分评论，变成「先改哪几件」
 
-读 8 款智能家居、安防摄像头和家用路由器应用（Tapo、eufy、Ring、Reolink、Arlo、Google Home、eero、Deco）在 6 个国家的 1061 条低分公开评论，分成 10 类问题，排出先做哪几件，再写成一页产品需求。最该先做的有两件，几乎并列：「闪退、功能失灵」（26% 的低分评论提到）和「难用、缺功能」（27%）；需求先写「闪退、功能失灵」，因为它惹来的 1 星更多。最大的局限：写评论的只是少数人，分类由程序做，也会分错。
+读 8 款智能家居、安防摄像头和家用路由器应用（Tapo、eufy、Ring、Reolink、Arlo、Google Home、eero、Deco）在 6 个国家的 1411 条低分公开评论，分成 10 类问题，排出先做哪几件，再写成一页产品需求。最该先做的有两件，几乎并列：「闪退、功能失灵」（26% 的低分评论提到）和「难用、缺功能」（26%）；需求先写「闪退、功能失灵」，因为它惹来的 1 星更多。最大的局限：写评论的只是少数人，分类由程序做，也会分错。
 
 | 想看什么 | 在哪里 |
 |---|---|
@@ -15,16 +15,16 @@
 
 | 先后 | 哪类问题 | 先做什么 | 低分评论里占 | 这类里打 1 星的 |
 | --- | --- | --- | --- | --- |
-| 1 | 闪退、功能失灵 | 列出用户每天用的几个功能，发布前逐个在旧手机和旧设备上跑一遍 | 26% | 73% |
-| 2 | 难用、缺功能 | 每天用的三四个动作一步到位，去掉老功能之前先问用的人 | 27% | 61% |
-| 3 | 更新以后变差 | 更新前先小范围试，出事能退回去；常用功能的位置不随便动 | 20% | 68% |
-| 4 | 连不上、老掉线 | 让设备掉线以后自己连回来，连不上时说清楚断在哪一段（手机、路由器、云端还是设备） | 17% | 77% |
-| 5 | 提醒和录像不可靠 | 把「有人来了」这一条提醒做准做快：漏了多少、晚了多久，要能量出来 | 11% | 66% |
+| 1 | 闪退、功能失灵 | 列出用户每天用的几个功能，发布前逐个在旧手机和旧设备上跑一遍 | 26% | 74% |
+| 2 | 难用、缺功能 | 每天用的三四个动作一步到位，去掉老功能之前先问用的人 | 26% | 63% |
+| 3 | 更新以后变差 | 更新前先小范围试，出事能退回去；常用功能的位置不随便动 | 21% | 71% |
+| 4 | 连不上、老掉线 | 让设备掉线以后自己连回来，连不上时说清楚断在哪一段（手机、路由器、云端还是设备） | 17% | 76% |
+| 5 | 提醒和录像不可靠 | 把「有人来了」这一条提醒做准做快：漏了多少、晚了多久，要能量出来 | 11% | 67% |
 
-- 前两名：「闪退、功能失灵」和「难用、缺功能」几乎并列，先后分只差 2 分。一共试了 16 种排法（换权重、去掉一个国家、换分类办法、只用标准答案等），11 种第一名是「闪退、功能失灵」，5 种第一名是「难用、缺功能」，没有第三种结果。每种排法的结果列在 [docs/results.md](docs/results.md)。
-- 换权重也都进前五的有 4 类：「闪退、功能失灵」「难用、缺功能」「更新以后变差」「连不上、老掉线」。第五名「提醒和录像不可靠」不稳：重抽 1,000 次，只有 46% 进前五。
-- 各国差别：没有一处过得了检验，只能说看不出可靠的差别。
-- 样本少的地方不下结论：48 个「应用加国家」的格子里，只有 24 个够 30 条。新加坡 69 条、马来西亚 56 条，各应用合起来才够看。
+- 前两名：「闪退、功能失灵」和「难用、缺功能」几乎并列，先后分只差 3 分。一共试了 16 种排法（换权重、去掉一个国家、换分类办法、只用标准答案等），11 种第一名是「闪退、功能失灵」，5 种第一名是「难用、缺功能」，没有第三种结果。每种排法的结果列在 [docs/results.md](docs/results.md)。
+- 换权重也都进前五的有 4 类：「闪退、功能失灵」「难用、缺功能」「更新以后变差」「连不上、老掉线」。第五名「提醒和录像不可靠」不稳：重抽 1,000 次，只有 64% 进前五。
+- 各国差别：同一款应用里比，60 次里有 4 处过了检验：新加坡更少提到「难用、缺功能」，更常提到「打开慢、画面卡」；马来西亚更少提到「应用里的广告和推销」；德国更常提到「更新以后变差」。新加坡只有 91 条，马来西亚只有 76 条，当线索看。
+- 样本少的地方不下结论：48 个「应用加国家」的格子里，只有 26 个够 30 条。新加坡 91 条、马来西亚 76 条，各应用合起来才够看。
 
 ## 怎么做的
 
@@ -79,4 +79,4 @@ python scripts/reproduce.py           # 从仓库里的标签重算全部结果�
 
 ## English summary
 
-1061 public one-to-three-star App Store reviews of 8 smart home, security camera and router apps in 6 countries, sorted into 10 problem types and turned into a ranked list of what to fix first, a one-page product requirement and an offline web page. Shares are of low-star reviews, not of all users; they are corrected for the measured classification error and come with 95% intervals; cells with fewer than 30 reviews are not judged. Countries are compared within the same app. A keyword list and a 4B model on a laptop were compared under a rule fixed in advance; reference labels were made by an AI assistant. No review text is stored in this repository. Personal study project, not affiliated with any of the apps or with Apple.
+1411 public one-to-three-star App Store reviews of 8 smart home, security camera and router apps in 6 countries, sorted into 10 problem types and turned into a ranked list of what to fix first, a one-page product requirement and an offline web page. Shares are of low-star reviews, not of all users; they are corrected for the measured classification error and come with 95% intervals; cells with fewer than 30 reviews are not judged. Countries are compared within the same app. A keyword list and a 4B model on a laptop were compared under a rule fixed in advance; reference labels were made by an AI assistant. No review text is stored in this repository. Personal study project, not affiliated with any of the apps or with Apple.

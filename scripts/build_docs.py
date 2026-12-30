@@ -112,21 +112,50 @@ def top_rows(d: dict) -> list[dict]:
     return [r for r in d["priority"]["table"] if r["ranked"]][:5]
 
 
+def passed(d: dict) -> list[dict]:
+    """过了检验的国家差别，从大到小。"""
+    return sorted((t for t in d["shares"]["country_tests"] if t.get("differs")), key=lambda t: -abs(t["gap_fixed"]))
+
+
+def points(x: float) -> str:
+    """0.119 写成「多 12 个百分点」。"""
+    return f"{'多' if x > 0 else '少'} {abs(x) * 100:.0f} 个百分点"
+
+
 def country_words(d: dict) -> str:
-    """哪些「某国更常或更少抱怨某事」过了检验，写成一串短句。"""
-    names, cats = d["cfg"]["countries"], d["cats"]
-    out = [f"{names[t['country']]}{'更常' if t['gap'] > 0 else '更少'}提到「{cats[t['cat']]['name']}」（同一款应用里比，差 {signed(t['gap'] * 100)[:-3]} 个百分点）"
-           for t in sorted((t for t in d["shares"]["country_tests"] if t.get("differs")), key=lambda t: -abs(t["gap"]))]
-    return "；".join(out) if out else "没有一处过得了检验，只能说看不出可靠的差别"
+    """哪些「某国更常或更少抱怨某事」过了检验，写成一两句话，给说明用。"""
+    names, cats, by = d["cfg"]["countries"], d["cats"], {}
+    for t in passed(d):
+        by.setdefault(t["country"], []).append(f"{'更常' if t['gap'] > 0 else '更少'}提到「{cats[t['cat']]['name']}」")
+    if not by:
+        return "没有一处过得了检验，只能说看不出可靠的差别。"
+    return (f"同一款应用里比，{len(d['shares']['country_tests'])} 次里有 {len(passed(d))} 处过了检验：" + "；".join(f"{names[c]}{'，'.join(v)}" for c, v in by.items()) + "。"
+            + few_words(d, by))
+
+
+def few_words(d: dict, countries) -> str:
+    """条数不到 100 的国家，提醒一句。"""
+    few = [f"{d['cfg']['countries'][c]}只有 {d['shares']['by_country'][c]['n']} 条" for c in countries if d["shares"]["by_country"][c]["n"] < 100]
+    return "，".join(few) + "，当线索看。" if few else ""
+
+
+def country_table(d: dict) -> str:
+    """过了检验的几处，每处差多少、碰巧的机会多大、只看标准答案方向一不一样。"""
+    if not passed(d):
+        return ""
+    return md_table(["国家", "问题", "和同一款应用在别国比", "碰巧出现这么大差距的机会", "只看标准答案"],
+                    [[d["cfg"]["countries"][t["country"]], d["cats"][t["cat"]]["name"], points(t["gap_fixed"]), f"{t['p'] * 100:.2f}%", f"{points(t['gap_gold'])}（只有 {t['n_gold']} 条）"] for t in passed(d)])
 
 
 def country_note(d: dict) -> str:
     """需求里讲各国差别的那一句，只说过了检验的。"""
     names, cats = d["cfg"]["countries"], d["cats"]
-    t = [x for x in d["shares"]["country_tests"] if x.get("differs") and x["cat"] in ("broken", "update")]
+    t = [x for x in passed(d) if x["cat"] in ("broken", "update")]
     if not t:
         return "「闪退、功能失灵」和「更新以后变差」在各国之间看不出可靠的差别，先用同一套说法，不为某个国家单独改。"
-    return "和同一款应用在别国的评论比，" + "；".join(f"{names[x['country']]}{'更常' if x['gap'] > 0 else '更少'}提到「{cats[x['cat']]['name']}」" for x in t) + "。更常提到的国家，更新说明要写得更细，先在那里小范围试。"
+    more = "、".join(names[x["country"]] for x in t if x["gap"] > 0)
+    return ("和同一款应用在别国的评论比，" + "；".join(f"{names[x['country']]}{'更常' if x['gap'] > 0 else '更少'}提到「{cats[x['cat']]['name']}」" for x in t) + "。"
+            + (f"所以{more}的更新说明要写得更细，分批放的时候单独看{more}的成功率。" if more else "") + "其余国家看不出可靠的差别，先用同一套说法。")
 
 
 def gold_words(a: dict, cats: dict) -> str:
@@ -292,7 +321,7 @@ def facts(d: dict) -> dict:
         "share1": cats[by_share[0]]["name"], "share1_v": pct(share(by_share[0])["share"]),
         "share2": cats[by_share[1]]["name"], "share2_v": pct(share(by_share[1])["share"]),
         "share3": cats[by_share[2]]["name"], "share3_v": pct(share(by_share[2])["share"]),
-        "rank_words": rank_words(d), "country_words": country_words(d), "raw_words": raw_words(d), "check_words": check_words(d), "check_brief": check_brief(d), "first_words": first_words(d), "stable_words": stable_words(d), "tie_reason": tie_reason(d), "lead": lead_words(d),
+        "rank_words": rank_words(d), "country_words": country_words(d), "country_table": country_table(d), "raw_words": raw_words(d), "check_words": check_words(d), "check_brief": check_brief(d), "first_words": first_words(d), "stable_words": stable_words(d), "tie_reason": tie_reason(d), "lead": lead_words(d),
         "req": cats[req["cat"]]["name"], "req_n": req["n"], "req_share": pct(req["share"]), "req_one": pct(req["one_star"]), "req_place": p["orders"]["main"].index(req["cat"]) + 1,
         "first_by": md_table(["排法", "第一名", "什么时候定的"], [[way_name(d, h), cats[c]["name"], "看评论之前" if h.startswith("weights:") else "看过结果以后"] for h, c in p["first_by"].items()]),
         "de_n": s["factor_by_language"]["n_de"], "de_factor": f"{s['factor_by_language']['de'][req['cat']]:.2f}", "other_factor": f"{s['factor_by_language']['other'][req['cat']]:.2f}",
@@ -363,7 +392,7 @@ def page(d: dict, f: dict) -> str:
     for c in order:
         cells = "".join(f"<td>{pct(b['cats'][c]['share'])}{'（' + mark[k, c] + '）' if (k, c) in mark else ''}</td>" if b["enough"] else '<td class="few2">不下结论</td>' for k, b in big.items())
         rows.append(f"<tr><td>{html.escape(cats[c]['name'])}</td>{cells}</tr>")
-    said = ("标了「多」「少」的，是和同一款应用在别的国家的评论比，差别大到不太像碰巧。没标的，只能说看不出差别。" if mark else
+    said = ("标了「多」「少」的，是和同一款应用在别的国家的评论比，差别大到不太像碰巧。没标的，只能说看不出差别。" + few_words(d, dict.fromkeys(k for k, _ in mark)) if mark else
             f"在同一款应用里比国家，一共比了 {len(s['country_tests'])} 次，没有一处差别大到不像碰巧。所以下表各国之间的高低只能参考，不能说哪国更常抱怨什么。")
     country = (f'<p>{said}</p><p class="small swipe">表格可以左右滑动。</p><div class="scroll"><table><tr><th>问题</th>'
                + "".join(f"<th>{d['cfg']['countries'][k]}<br>{b['n']} 条</th>" for k, b in big.items()) + "</tr>" + "".join(rows) + "</table></div>")

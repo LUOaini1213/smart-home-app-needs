@@ -244,3 +244,44 @@ def test_blind_result_close_to_the_line_is_said_so():
     assert "很近" not in build_docs.blind_words(d) and "只好一点" not in build_docs.accuracy_brief(d)
     b["pick"] = "rules"
     assert "用关键词" in build_docs.accuracy_brief(d)
+
+
+def country_case(gap):
+    import build_docs
+    tests = [{"country": "sg", "cat": "update", "gap": gap, "gap_fixed": gap / 2, "p": 0.001, "differs": True, "gap_gold": gap, "n_gold": 26},
+             {"country": "de", "cat": "ads", "gap": 0.3, "gap_fixed": 0.3, "p": 0.2, "differs": False}]
+    return build_docs, {"cats": {"update": {"name": "更新"}, "ads": {"name": "广告"}}, "cfg": {"countries": {"sg": "新加坡", "de": "德国"}},
+                        "shares": {"country_tests": tests, "by_country": {"sg": {"n": 91}, "de": {"n": 250}}}}
+
+
+def test_country_words_only_name_what_passed_the_check():
+    docs, d = country_case(0.2)
+    text = docs.country_words(d)
+    assert "2 次里有 1 处" in text and "新加坡更常提到「更新」" in text and "只有 91 条，当线索看" in text and "德国" not in text
+    assert "多 10 个百分点 | 0.10% | 多 20 个百分点（只有 26 条）" in docs.country_table(d) and "单独看新加坡的成功率" in docs.country_note(d)
+    docs, d = country_case(-0.2)
+    assert "更少提到" in docs.country_words(d) and "少 10 个百分点" in docs.country_table(d) and "成功率" not in docs.country_note(d)
+    d["shares"]["country_tests"][0]["differs"] = False
+    assert "没有一处" in docs.country_words(d) and docs.country_table(d) == "" and "不为某个国家单独改" in docs.country_note(d)
+    assert docs.points(0.119) == "多 12 个百分点"
+
+
+def test_country_gaps_are_corrected_and_checked_against_the_labels_only(cats):
+    """占比按分错的比例修正过，国家之间的差距也要一样修正；再只用标准答案比一次。"""
+    from conftest import ROOT
+    s = analyze.store.read_json(ROOT / "results" / "shares.json")
+    for t in s["country_tests"]:
+        assert t["gap_fixed"] == pytest.approx(t["gap"] * s["factor"][t["cat"]], abs=2e-5)
+    rows = score.load_csv(ROOT / "data" / "labels.csv")
+    tests = [{"country": "de", "cat": "update", "differs": True}, {"country": "us", "cat": "ads", "differs": False}]
+    analyze.gold_gaps([{**r, "model": ""} for r in rows], list(cats), tests)
+    info = {r["key"]: r for r in rows}
+    gold = [(info[g["key"]]["app"], info[g["key"]]["country"] == "de", "update" in g["labels"].split())
+            for p in ("choose", "blind") for g in score.load_csv(ROOT / "data" / "gold" / f"{p}.csv")]
+    top = low = 0
+    for a in {x[0] for x in gold}:
+        here, there = [h for x, c, h in gold if x == a and c], [h for x, c, h in gold if x == a and not c]
+        if here and there:
+            w = len(here) * len(there) / (len(here) + len(there))
+            top, low = top + w * (sum(here) / len(here) - sum(there) / len(there)), low + w
+    assert tests[0]["gap_gold"] == pytest.approx(top / low) and tests[0]["n_gold"] == sum(c for _, c, _ in gold) and "gap_gold" not in tests[1]

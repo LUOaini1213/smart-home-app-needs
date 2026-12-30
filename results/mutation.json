@@ -1,6 +1,6 @@
 {
- "planted": 48,
- "caught": 48,
+ "planted": 52,
+ "caught": 52,
  "rows": [
   {
    "file": "shn/fetch.py",
@@ -235,6 +235,30 @@
    "bug": "德语和其余的修正数写反了",
    "caught": true,
    "by": "FAILED tests/test_score_analyze.py::test_german_reviews_get_their_own_correction_only_for_looking"
+  },
+  {
+   "file": "scripts/analyze.py",
+   "bug": "说只用标准答案比国家，其实用了程序的结果",
+   "caught": true,
+   "by": "FAILED tests/test_score_analyze.py::test_country_gaps_are_corrected_and_checked_against_the_labels_only"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "没过检验的国家差别也说出来",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "条数少的国家不提醒",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
+  },
+  {
+   "file": "scripts/build_docs.py",
+   "bug": "国家差距没有按分错的比例修正",
+   "caught": true,
+   "by": "FAILED tests/test_repository.py::test_documents_match_the_results"
   },
   {
    "file": "scripts/build_docs.py",
