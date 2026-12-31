@@ -4,7 +4,7 @@
 
 | 想看什么 | 在哪里 |
 |---|---|
-| 结论和可以点的图表 | 下载后双击 [docs/index.html](docs/index.html)，不用联网 |
+| 结论和可以点的图表 | [在线网页](https://luoaini1213.github.io/smart-home-app-needs/)；也可以下载后双击 [docs/index.html](docs/index.html)，不用联网 |
 | 先做的那件事：一页产品需求，和「卖给谁、怎么跟人讲」 | [docs/requirement.md](docs/requirement.md) |
 | 全部数字 | [docs/results.md](docs/results.md) |
 | 看评论之前写好的设计，和后来改了什么 | [docs/design.md](docs/design.md) |
